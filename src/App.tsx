@@ -40,11 +40,24 @@ function PrechargerPages() {
 
 // Composant pour remonter en haut lors du changement de page
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    if (!hash) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    // La page peut se charger un peu après : on attend que la section existe (2 s au plus)
+    let essais = 0;
+    const minuteur = window.setInterval(() => {
+      const cible = document.getElementById(hash.slice(1));
+      if (cible || ++essais > 40) {
+        window.clearInterval(minuteur);
+        cible?.scrollIntoView({ block: 'start' });
+      }
+    }, 50);
+    return () => window.clearInterval(minuteur);
+  }, [pathname, hash]);
 
   return null;
 }

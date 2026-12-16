@@ -113,7 +113,7 @@ const Home = () => {
       </section>
 
       {/* Atouts : grandes icônes centrées */}
-      <section className="py-16 bg-cream">
+      <section className="pt-14 pb-2 bg-cream">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-10">
             {features.map((feature: Feature, index: number) => {
@@ -134,7 +134,7 @@ const Home = () => {
       </section>
 
       {/* Le gîte : titre à gauche, grande photo et deux plus petites */}
-      <section className="py-16 lg:py-24">
+      <section className="pt-12 pb-16 lg:pt-14 lg:pb-24">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-8 lg:mb-10">
             <div className="max-w-xl">
@@ -145,11 +145,11 @@ const Home = () => {
                 {t('home.gallery.subtitle')}
               </p>
             </div>
-            <Link to="/le-gite" className="lien self-start lg:self-auto">
+            <Link to="/le-gite#photos" className="lien self-start lg:self-auto">
               {t('home.gallery.button')}
             </Link>
           </div>
-          <Link to="/le-gite" className="grid grid-cols-2 lg:grid-cols-3 lg:grid-rows-2 gap-3 sm:gap-4 lg:h-[560px]" aria-label={t('home.gallery.button')}>
+          <Link to="/le-gite#photos" className="grid grid-cols-2 lg:grid-cols-3 lg:grid-rows-2 gap-3 sm:gap-4 lg:h-[560px]" aria-label={t('home.gallery.button')}>
             <img
               src={heroImageSalon}
               alt={t('home.gallery.altSalon')}

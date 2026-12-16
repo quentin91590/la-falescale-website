@@ -186,3 +186,21 @@ input.champ, select.champ { height: 3rem; }
 /* ---- Pas de mot seul en fin de paragraphe, titres équilibrés ---- */
 p, li, dd { text-wrap: pretty; }
 h1, h2, h3 { text-wrap: balance; }
+
+/* ---- Fiches des cartes (fenêtres qui s'ouvrent sur un repère) ----
+   Règles hors calque pour passer devant le style par défaut de Leaflet (liens bleus). */
+.carte-fiche { width: 240px; padding: 14px 16px 16px; font-family: 'Montserrat', sans-serif; color: #4e342e; }
+.leaflet-popup-content .carte-fiche-titre { font-family: 'Latienne Becker', serif; font-size: 1.35rem; line-height: 1.15; padding-right: 18px; margin: 0; }
+.leaflet-popup-content .carte-fiche-sous-titre { font-size: 0.8rem; color: #67663f; margin: 4px 0 0; }
+.leaflet-popup-content .carte-fiche-texte { font-size: 0.85rem; color: #4e342e; margin: 8px 0 0; line-height: 1.4; }
+.carte-fiche-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.leaflet-container a.carte-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 38px; padding: 8px 10px; border-radius: 6px;
+  border: 1px solid rgba(78, 52, 46, 0.25); background: transparent;
+  color: #4e342e; font-size: 0.8rem; font-weight: 600; line-height: 1.1;
+  text-decoration: none; text-align: center; transition: background-color .2s, color .2s;
+}
+.leaflet-container a.carte-btn:hover { background: #4e342e; color: #fdf5e6; }
+.leaflet-container a.carte-btn-primaire { background: #a62c28; border-color: #a62c28; color: #fdf5e6; }
+.leaflet-container a.carte-btn-primaire:hover { background: #c93f3a; border-color: #c93f3a; color: #fdf5e6; }

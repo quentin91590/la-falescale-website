@@ -313,7 +313,7 @@ const LeGite = () => {
       </section>
 
       {/* Galerie photos */}
-      <section className="py-16">
+      <section id="photos" className="py-16 scroll-mt-24">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="font-latienne text-4xl text-warm-brown mb-4">

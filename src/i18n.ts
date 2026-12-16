@@ -100,7 +100,8 @@ const resources = {
           },
           voirPlus: "Voir les {{n}} autres lieux",
           voirMoins: "Afficher moins",
-          gmapsItineraire: "Itinéraire Google Maps",
+          gmapsItineraire: "Itinéraire",
+          appeler: "Appeler",
           website: "Site web"
         },
         poiList: [
@@ -174,8 +175,10 @@ const resources = {
           portesDuSoleil: "Portes du Soleil",
           grandMassif: "Grand Massif",
           pisteMap: "Plan des pistes",
-          skipass: "Tarifs forfaits",
+          skipass: "Forfaits",
           itinerary: "Itinéraire",
+          fromYvoire: "depuis Yvoire",
+          campDeBase: "Votre camp de base",
           list: [
             { id: 1, name: "Les Habères", domain: "Vallée Verte", time: "35 min", desc: "Station familiale par excellence, idéale pour les débutants et les enfants.", lat: 46.242, lng: 6.452, mapUrl: "https://www.skiresort.fr/domaine-skiable/hirmentaz-les-haberes-bellevaux-habere-poche/plan-pistes/", skipassUrl: "https://leshaberes.com/hiver-j-achete-mon-forfait", skiresortUrl: "https://www.skiresort.fr/domaine-skiable/hirmentaz-les-haberes-bellevaux-habere-poche/" },
             { id: 2, name: "Hirmentaz", domain: "Vallée Verte", time: "40 min", desc: "Domaine convivial relié aux Habères, parfait pour une journée tranquille.", lat: 46.255, lng: 6.488, mapUrl: "https://www.skiresort.fr/domaine-skiable/hirmentaz-les-haberes-bellevaux-habere-poche/plan-pistes/", skipassUrl: "https://hirmentaz-bellevaux.com/tarifs_forfaits.cgi?type=alpin", skiresortUrl: "https://www.skiresort.fr/domaine-skiable/hirmentaz-les-haberes-bellevaux-habere-poche/" },
@@ -189,7 +192,6 @@ const resources = {
           title: "Logistique & Confort",
           subtitle: "Tout est pensé pour les skieurs",
           items: [
-            { icon: "Snowflake", title: "Stockage matériel", desc: "Espace sécurisé pour ranger vos skis et snowboards après votre journée." },
             { icon: "Coffee", title: "Petit-déjeuner matinal", desc: "Cuisine toute équipée pour préparer un bon petit-déjeuner avant d'être le premier sur les pistes." },
             { icon: "Car", title: "Parking facile", desc: "Place de parking privée juste devant le gîte pour charger/décharger facilement." }
           ]
@@ -410,7 +412,7 @@ const resources = {
           popup: {
             title: "Votre Gîte – La Falescale",
             home: "C’est chez vous !",
-            desc: "Gîte chaleureux pour 2 à 4 personnes.\nTerrasse panoramique & accès direct au lac.",
+            desc: "Gîte chaleureux pour 2 à 4 personnes.\nJardin, et la plage à 100 m.",
             seeGite: "Voir la page du gîte",
             phone: "+33 6 64 49 84 23"
           },
@@ -851,7 +853,8 @@ livret: {
           },
           voirPlus: "See {{n}} more places",
           voirMoins: "Show less",
-          gmapsItineraire: "Google Maps Itinerary",
+          gmapsItineraire: "Directions",
+          appeler: "Call",
           website: "Website"
         },
         poiList: [
@@ -924,8 +927,10 @@ livret: {
           portesDuSoleil: "Portes du Soleil",
           grandMassif: "Grand Massif",
           pisteMap: "Piste Map",
-          skipass: "Skipass prices",
+          skipass: "Ski passes",
           itinerary: "Directions",
+          fromYvoire: "from Yvoire",
+          campDeBase: "Your base camp",
           list: [
             { id: 1, name: "Les Habères", domain: "Vallée Verte", time: "35 min", desc: "The perfect family resort, ideal for beginners and children.", lat: 46.242, lng: 6.452, mapUrl: "https://www.skiresort.info/ski-resort/hirmentaz-les-haberes-bellevaux-habere-poche/trail-map/", skipassUrl: "https://leshaberes.com/hiver-j-achete-mon-forfait", skiresortUrl: "https://www.skiresort.info/ski-resort/hirmentaz-les-haberes-bellevaux-habere-poche/" },
             { id: 2, name: "Hirmentaz", domain: "Vallée Verte", time: "40 min", desc: "Friendly domain linked to Les Habères, perfect for a quiet day.", lat: 46.255, lng: 6.488, mapUrl: "https://www.skiresort.info/ski-resort/hirmentaz-les-haberes-bellevaux-habere-poche/trail-map/", skipassUrl: "https://hirmentaz-bellevaux.com/tarifs_forfaits.cgi?type=alpin", skiresortUrl: "https://www.skiresort.info/ski-resort/hirmentaz-les-haberes-bellevaux-habere-poche/" },
@@ -939,7 +944,6 @@ livret: {
           title: "Logistics & Comfort",
           subtitle: "Everything designed for skiers",
           items: [
-            { icon: "Snowflake", title: "Equipment Storage", desc: "Secure space to store your skis and snowboards after your day." },
             { icon: "Coffee", title: "Early Breakfast", desc: "Fully equipped kitchen to prepare a good breakfast before being the first on the slopes." },
             { icon: "Car", title: "Easy Parking", desc: "Private parking space right in front of the guest apartment for easy loading/unloading." }
           ]
@@ -1158,7 +1162,7 @@ livret: {
           popup: {
             title: "Your Guest apartment – La Falescale",
             home: "This is your place!",
-            desc: "Warm guest apartment for 2 to 4 guests.\nPanoramic terrace & direct access to the lake.",
+            desc: "Warm guest apartment for 2 to 4 guests.\nGarden, and the beach 100 m away.",
             seeGite: "See the guest apartment page",
             phone: "+33 6 64 49 84 23"
           },

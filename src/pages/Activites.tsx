@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams, useLocation, Link } from 'react-router-dom';
-import { Star, ExternalLink, Map as MapIcon, Utensils, Waves, Landmark, Trees, Sailboat } from 'lucide-react';
+import { Star, ExternalLink, Map as MapIcon, Utensils, Waves, Landmark, Trees, Sailboat, Navigation } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { iconeCategorie, iconeGite, CATEGORIES_CARTE } from '../components/marqueursCarte';
 import Icone from '../components/Icone';
@@ -431,57 +431,41 @@ const Activites: React.FC = () => {
                     zIndexOffset={0}
                   >
 <Popup>
-  <div className="min-w-[180px] bg-cream/95 rounded-xl px-4 py-3 font-savoyard text-[15px] text-warm-brown shadow-lg">
-    <div className="font-bold text-warm-brown mb-1">{p.nom}</div>
-    <div className="text-savoyard text-xs mb-0.5">{p.distance}</div>
-    <div className="text-soft-green text-sm mb-1">{p.description}</div>
-    {p.rating != null && (
-    <div className="flex items-center mb-1">
-      {[...Array(5)].map((_, ii) => (
-        <Star
-          key={ii}
-          className={`w-4 h-4 ${
-            ii < Math.round(p.rating! >= 4.5 ? 5 : p.rating!)
-              ? 'text-yellow-400 fill-current'
-              : 'text-savoyard/30'
-          }`}
-        />
-      ))}
-      <span className="ml-2 text-savoyard font-medium">{p.rating}</span>
+  <div className="carte-fiche">
+    <p className="carte-fiche-titre">{p.nom}</p>
+    <p className="carte-fiche-sous-titre">
+      {p.distance}{p.rating != null && <>, <Star className="inline w-3.5 h-3.5 -mt-0.5 text-savoyard fill-current" aria-hidden="true" /> {p.rating}</>}
+    </p>
+    {p.description && <p className="carte-fiche-texte">{p.description}</p>}
+    <div className="carte-fiche-actions">
+      {p.hasItinerary !== false && p.coord && (
+        <a
+          href={`https://www.google.com/maps/dir/?api=1&origin=130+Rue+des+Bouchets,+Yvoire&destination=${p.coord.lat},${p.coord.lng}&travelmode=${p.id === 12 ? "bicycling" : [18, 19].includes(p.id) ? "transit" : p.id === 20 ? "driving" : "walking"}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="carte-btn carte-btn-primaire"
+        >
+          <Navigation className="w-4 h-4" aria-hidden="true" />
+          {t('activitesPage.poiSection.gmapsItineraire')}
+        </a>
+      )}
+      {(p.website || p.phone) && (
+        <div className={`grid gap-2 ${p.website && p.phone ? 'grid-cols-2' : 'grid-cols-1'}`}>
+          {p.website && (
+            <a href={p.website} target="_blank" rel="noopener noreferrer" className="carte-btn">
+              <ExternalLink className="w-4 h-4" aria-hidden="true" />
+              {t('activitesPage.poiSection.website')}
+            </a>
+          )}
+          {p.phone && (
+            <a href={`tel:${p.phone}`} className="carte-btn">
+              <Phone className="w-4 h-4" aria-hidden="true" />
+              {t('activitesPage.poiSection.appeler')}
+            </a>
+          )}
+        </div>
+      )}
     </div>
-    )}
-
-    {/* Site web */}
-    {p.website && (
-      <a
-        href={p.website}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="block text-xs text-savoyard underline hover:text-warm-brown mb-1"
-      >
-        {t('activitesPage.poiSection.website')}
-      </a>
-    )}
-
-    {/* Téléphone */}
-    {p.phone && (
-      <div className="text-xs text-savoyard mt-1 mb-1">
-        <Phone className="inline w-3.5 h-3.5 mr-1 -mt-0.5" aria-hidden="true" /><a href={`tel:${p.phone}`} className="underline hover:text-warm-brown">{p.phone}</a>
-      </div>
-    )}
-
-    {/* === Itinéraire juste après site & téléphone === */}
-    {p.hasItinerary !== false && p.coord && (
-      <a
-        href={`https://www.google.com/maps/dir/?api=1&origin=130+Rue+des+Bouchets,+Yvoire&destination=${p.coord.lat},${p.coord.lng}&travelmode=${p.id === 12 ? "bicycling" : [18, 19].includes(p.id) ? "transit" : p.id === 20 ? "driving" : "walking"}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="flex items-center gap-1 text-savoyard hover:text-warm-brown font-medium text-xs mt-1 underline"
-      >
-        <ExternalLink className="w-4 h-4" />
-        <span>{t('activitesPage.poiSection.gmapsItineraire')}</span>
-      </a>
-    )}
   </div>
 </Popup>
 

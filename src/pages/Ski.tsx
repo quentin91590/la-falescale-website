@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import GestesCarte from '../components/GestesCarte';
 import { iconeGite, iconeStation } from '../components/marqueursCarte';
-import { Snowflake, ThermometerSun, Coffee, Car, Map as MapIcon, Ticket, House } from 'lucide-react';
+import { Snowflake, ThermometerSun, Coffee, Car, Map as MapIcon, Ticket, House, Navigation } from 'lucide-react';
 import { SEO } from '../components/SEO';
 
 // --- ICONES ---
@@ -77,36 +77,29 @@ interface LogisticsItem {
 
 const ResortPopupContent = ({ resort, t }: { resort: Resort, t: any }) => {
   return (
-    <div className="min-w-[180px] bg-cream/95 rounded-xl px-4 py-3 font-savoyard text-[15px] text-warm-brown shadow-lg">
-      <div className="font-bold text-warm-brown mb-1">{resort.name}</div>
-      <div className="text-savoyard text-xs mb-0.5">{resort.domain}</div>
-      <div className="text-soft-green text-sm mb-3">{resort.time} depuis Yvoire</div>
-      
-      <div className="flex flex-col gap-1">
+    <div className="carte-fiche">
+      <p className="carte-fiche-titre">{resort.name}</p>
+      <p className="carte-fiche-sous-titre">{resort.domain}, {resort.time} {t('skiPage.resorts.fromYvoire')}</p>
+      <div className="carte-fiche-actions">
         <a
-          href={`https://www.google.com/maps/dir/?api=1&destination=${resort.lat},${resort.lng}`}
+          href={`https://www.google.com/maps/dir/?api=1&origin=130+Rue+des+Bouchets,+Yvoire&destination=${resort.lat},${resort.lng}&travelmode=driving`}
           target="_blank"
           rel="noopener noreferrer"
-          className="block text-xs text-savoyard underline hover:text-warm-brown"
+          className="carte-btn carte-btn-primaire"
         >
+          <Navigation className="w-4 h-4" aria-hidden="true" />
           {t('skiPage.resorts.itinerary')}
         </a>
-        <a
-          href={resort.mapUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="block text-xs text-savoyard underline hover:text-warm-brown"
-        >
-          {t('skiPage.resorts.pisteMap')}
-        </a>
-        <a
-          href={resort.skipassUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="block text-xs text-savoyard underline hover:text-warm-brown"
-        >
-          {t('skiPage.resorts.skipass')}
-        </a>
+        <div className="grid grid-cols-2 gap-2">
+          <a href={resort.mapUrl} target="_blank" rel="noopener noreferrer" className="carte-btn">
+            <MapIcon className="w-4 h-4" aria-hidden="true" />
+            {t('skiPage.resorts.pisteMap')}
+          </a>
+          <a href={resort.skipassUrl} target="_blank" rel="noopener noreferrer" className="carte-btn">
+            <Ticket className="w-4 h-4" aria-hidden="true" />
+            {t('skiPage.resorts.skipass')}
+          </a>
+        </div>
       </div>
     </div>
   );
@@ -213,9 +206,9 @@ const Ski = () => {
               {/* Marker Yvoire */}
               <Marker position={YVOIRE_COORDS} icon={iconeGite}>
                 <Popup>
-                  <div className="min-w-[180px] bg-cream/95 rounded-xl px-4 py-3 font-savoyard text-[15px] text-warm-brown shadow-lg">
-                    <div className="font-bold text-warm-brown mb-1">La Falescale</div>
-                    <div className="text-soft-green text-sm">Votre camp de base</div>
+                  <div className="carte-fiche">
+                    <p className="carte-fiche-titre">La Falescale</p>
+                    <p className="carte-fiche-sous-titre">{t('skiPage.resorts.campDeBase')}</p>
                   </div>
                 </Popup>
               </Marker>
@@ -247,7 +240,7 @@ const Ski = () => {
             </p>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             {logisticsItems.map((item, index) => {
               const Icon = iconMap[item.icon] || Snowflake;
               return (
