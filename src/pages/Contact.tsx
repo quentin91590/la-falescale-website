@@ -4,6 +4,7 @@ import { useSearchParams, Link } from 'react-router-dom';
 import { MapPin, Phone, Mail, Send, MessageCircle, Instagram, Facebook, CheckCircle, XCircle, X, Calendar } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SEO } from '../components/SEO';
+import { prixDesNuits } from '../tarifs';
 import hostImage from '../assets/hosts.png';
 
 const Contact = () => {
@@ -106,22 +107,9 @@ const Contact = () => {
     if (!isNaN(from.getTime()) && !isNaN(to.getTime()) && from < to) {
       const nightsCount = Math.ceil((to.getTime() - from.getTime()) / (1000 * 60 * 60 * 24));
       
-      let totalNightsPrice = 0;
+      const totalNightsPrice = prixDesNuits(from, to);
       let cleaningFee = 30;
       let touristTax = nightsCount * formData.guests * 2;
-      
-      const current = new Date(from);
-      while (current < to) {
-        const month = current.getMonth();
-        if (month === 6 || month === 7) { 
-          totalNightsPrice += 110;
-        } else if (month === 4 || month === 5 || month === 8) {
-          totalNightsPrice += 90;
-        } else {
-          totalNightsPrice += 70;
-        }
-        current.setDate(current.getDate() + 1);
-      }
       
       computedTotal = totalNightsPrice + cleaningFee + touristTax;
       estimatedPriceInfo = `${nightsCount} nuits (${totalNightsPrice}€) + Frais de ménage (${cleaningFee}€) + Taxes de séjour (${touristTax}€ pour ${formData.guests} pers.) = Total estimé: ${computedTotal}€`;
@@ -144,7 +132,7 @@ const Contact = () => {
           'Accept': 'application/json'
         },
         body: JSON.stringify({
-          access_key: import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || 'VOTRE_CLE_WEB3FORMS_ICI',
+          access_key: import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '805483ad-3a20-4df8-ae0d-8163eddf2de8',
           subject: `Nouveau message de ${formData.nom} - La Falescale`,
           from_name: formData.nom,
           email: formData.email,
@@ -485,22 +473,9 @@ const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElemen
                       const to = new Date(formData.dateDepart);
                       const nightsCount = Math.ceil((to.getTime() - from.getTime()) / (1000 * 60 * 60 * 24));
                       
-                      let totalNightsPrice = 0;
+                      const totalNightsPrice = prixDesNuits(from, to);
                       let cleaningFee = 30;
                       let touristTax = nightsCount * formData.guests * 2;
-                      
-                      const current = new Date(from);
-                      while (current < to) {
-                        const month = current.getMonth();
-                        if (month === 6 || month === 7) { 
-                          totalNightsPrice += 110;
-                        } else if (month === 4 || month === 5 || month === 8) {
-                          totalNightsPrice += 90;
-                        } else {
-                          totalNightsPrice += 70;
-                        }
-                        current.setDate(current.getDate() + 1);
-                      }
                       
                       const total = totalNightsPrice + cleaningFee + touristTax;
                       

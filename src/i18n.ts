@@ -1,5 +1,6 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
+import { PRIX_NUIT } from './tarifs';
 
 const resources = {
   fr: {
@@ -574,9 +575,9 @@ const resources = {
   tarifsTitle: "Nos tarifs",
   tarifsSubtitle: "Prix par nuit, pour 2 à 4 personnes maximum",
   tarifs: [
-    { saison: "Haute saison (Juillet-Août)", prix: 160 },
-    { saison: "Moyenne saison (Mai-Juin, Septembre)", prix: 120 },
-    { saison: "Basse saison (Octobre-Avril)", prix: 100 }
+    { saison: "Haute saison (Juillet-Août)", prix: PRIX_NUIT.haute },
+    { saison: "Moyenne saison (Mai-Juin, Septembre)", prix: PRIX_NUIT.moyenne },
+    { saison: "Basse saison (Octobre-Avril)", prix: PRIX_NUIT.basse }
   ],
   night: "/ nuit",
   tax: "* Taxe de séjour non incluse (2€/personne/nuit)",
@@ -1270,9 +1271,9 @@ livret: {
   tarifsTitle: "Our rates",
   tarifsSubtitle: "Price per night, for 2 to 4 guests maximum",
   tarifs: [
-    { saison: "High season (July-August)", prix: 160 },
-    { saison: "Mid season (May-June, September)", prix: 120 },
-    { saison: "Low season (October-April)", prix: 100 }
+    { saison: "High season (July-August)", prix: PRIX_NUIT.haute },
+    { saison: "Mid season (May-June, September)", prix: PRIX_NUIT.moyenne },
+    { saison: "Low season (October-April)", prix: PRIX_NUIT.basse }
   ],
   night: "/ night",
   tax: "* Tourist tax not included (€2/guest/night)",

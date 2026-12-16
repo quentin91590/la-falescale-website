@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { Calendar as CalendarIcon, Users, Euro, Clock, CheckCircle, AlertCircle, Mail } from 'lucide-react';
 import { SEO } from '../components/SEO';
+import { prixDesNuits } from '../tarifs';
 import imageExterieur2 from '../assets/Extérieurs (2).webp';
 import { DayPicker, DateRange } from 'react-day-picker';
 import { eachDayOfInterval, format } from 'date-fns';
@@ -239,24 +240,9 @@ const Reservation = () => {
                       const to = dateRange.to;
                       const nightsCount = Math.ceil((to.getTime() - from.getTime()) / (1000 * 60 * 60 * 24));
                       
-                      // Prix par nuit lus dans le tableau des tarifs (i18n) : [haute, moyenne, basse]
-                      const [prixHaute, prixMoyenne, prixBasse] = tarifs.map((tarif) => tarif.prix);
-                      let totalNightsPrice = 0;
+                      const totalNightsPrice = prixDesNuits(from, to);
                       let cleaningFee = 30;
                       let touristTax = nightsCount * guests * 2;
-                      
-                      const current = new Date(from);
-                      while (current < to) {
-                        const month = current.getMonth();
-                        if (month === 6 || month === 7) { // July (6), August (7)
-                          totalNightsPrice += prixHaute;
-                        } else if (month === 4 || month === 5 || month === 8) { // May (4), June (5), Sept (8)
-                          totalNightsPrice += prixMoyenne;
-                        } else {
-                          totalNightsPrice += prixBasse;
-                        }
-                        current.setDate(current.getDate() + 1);
-                      }
                       
                       const total = totalNightsPrice + cleaningFee + touristTax;
                       
