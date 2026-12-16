@@ -18,6 +18,7 @@ import photoHotes from '../assets/hosts.webp';
 import { PRIX_NUIT } from '../tarifs';
 import { SEO } from '../components/SEO';
 import Icone from '../components/Icone';
+import AvisVoyageurs from '../components/AvisVoyageurs';
 
 // --- ICONES ---
 const iconMap = {
@@ -195,6 +196,9 @@ const Home = () => {
           </div>
         </div>
       </section>
+
+      {/* Vrais avis Airbnb */}
+      <AvisVoyageurs />
 
       {/* Activités : texte à gauche, liste à droite */}
       <section className="py-16 lg:py-24 bg-soft-green/10">

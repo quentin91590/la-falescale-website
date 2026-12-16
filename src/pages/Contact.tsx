@@ -88,9 +88,10 @@ const Contact = () => {
   const [submitStatus, setSubmitStatus] = useState<'success' | 'error' | null>(null);
   const [notification, setNotification] = useState<{ type: 'success' | 'error', message: string } | null>(null);
 
-  // Auto-hide notification after 5 seconds
+  // Les erreurs restent affichées : seules les confirmations disparaissent seules
+  const [envoiAvecDates, setEnvoiAvecDates] = useState(false);
   useEffect(() => {
-    if (notification) {
+    if (notification && notification.type === 'success') {
       const timer = setTimeout(() => {
         setNotification(null);
       }, 5000);
@@ -148,17 +149,19 @@ const Contact = () => {
       const data = await response.json();
 
       if (response.ok) {
+        setEnvoiAvecDates(Boolean(formData.dateArrivee && formData.dateDepart));
         setSubmitStatus('success');
         setFormData({ nom: '', email: '', telephone: '', message: '', dateArrivee: '', dateDepart: '', guests: 2 });
-        setNotification({ type: 'success', message: t('contactPage.form.success') });
+        document.getElementById('contact-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       } else {
+        console.error('Web3Forms :', data.message);
         setSubmitStatus('error');
-        setNotification({ type: 'error', message: data.message || 'Une erreur est survenue lors de l\'envoi.' });
+        setNotification({ type: 'error', message: t('contactPage.form.errorSend') });
       }
     } catch (error) {
       console.error('Erreur:', error);
       setSubmitStatus('error');
-      setNotification({ type: 'error', message: 'Erreur de connexion au service d\'envoi.' });
+      setNotification({ type: 'error', message: t('contactPage.form.errorSend') });
     } finally {
       setIsSubmitting(false);
     }
@@ -307,6 +310,21 @@ const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElemen
               </h2>
               <p className="text-soft-green mb-8">{t('contactPage.form.subtitle')}</p>
 
+              {submitStatus === 'success' ? (
+                <div role="status" className="py-4">
+                  <CheckCircle className="w-12 h-12 text-savoyard mb-4" aria-hidden="true" />
+                  <p className="font-latienne text-3xl text-warm-brown mb-3">{t('contactPage.merci.titre')}</p>
+                  <p className="text-warm-brown text-lg mb-2">{t('contactPage.merci.texte')}</p>
+                  {envoiAvecDates && <p className="text-soft-green mb-2">{t('contactPage.merci.reservation')}</p>}
+                  <p className="text-soft-green mb-8">
+                    {t('contactPage.merci.whatsapp')}{' '}
+                    <a href="https://wa.me/33664498423" target="_blank" rel="noopener noreferrer" className="lien">WhatsApp</a>
+                  </p>
+                  <button type="button" onClick={() => setSubmitStatus(null)} className="btn btn-secondaire">
+                    {t('contactPage.merci.autre')}
+                  </button>
+                </div>
+              ) : (
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
@@ -424,6 +442,7 @@ const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElemen
                   <span>{isSubmitting ? t('contactPage.form.sending') : t('contactPage.form.send')}</span>
                 </button>
               </form>
+              )}
             </div>
           </div>
         </div>

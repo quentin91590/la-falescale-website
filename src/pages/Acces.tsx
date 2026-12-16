@@ -89,14 +89,14 @@ const Acces = () => {
             referrerPolicy="no-referrer"
             fetchPriority="high"
           />
-          <div className="absolute inset-0 bg-black/45"></div>
+          <div className="absolute inset-0 bg-black/50"></div>
         </div>
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 sm:px-6 lg:px-8 z-10">
           <motion.h1
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8 }}
-            className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 leading-tight text-cream"
+            className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold mb-3 md:mb-5 leading-tight text-cream texte-photo"
           >
             {t("accesPage.header.title")}
           </motion.h1>
@@ -104,7 +104,7 @@ const Acces = () => {
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-xl md:text-2xl font-light px-2 text-cream max-w-3xl"
+            className="text-lg md:text-2xl font-medium px-2 text-cream max-w-3xl texte-photo"
           >
             {t("accesPage.header.subtitle")}
           </motion.p>
@@ -263,7 +263,7 @@ const Acces = () => {
                 </div>
                 <div className="space-y-3">
                   <div className="flex justify-between items-center text-sm">
-                    <span className="text-soft-green/80 uppercase tracking-wider text-xs font-medium">{t("accesPage.distances.time")}</span>
+                    <span className="text-soft-green text-xs font-semibold">{t("accesPage.distances.time")}</span>
                     <span className="font-semibold text-warm-brown">{destination.temps}</span>
                   </div>
                 </div>
@@ -351,7 +351,7 @@ function TransportCard({ Icon, title, list, linkText, link, link2Text, link2, ex
             href={link}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full bg-savoyard/10 text-savoyard py-2 rounded-lg hover:bg-savoyard/20 transition-colors text-center"
+            className="btn btn-secondaire w-full py-2.5 px-4 text-sm leading-snug text-center"
           >
             {linkText}
           </a>
@@ -361,7 +361,7 @@ function TransportCard({ Icon, title, list, linkText, link, link2Text, link2, ex
             href={link2}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full bg-savoyard/10 text-savoyard py-2 rounded-lg hover:bg-savoyard/20 transition-colors text-center"
+            className="btn btn-secondaire w-full py-2.5 px-4 text-sm leading-snug text-center"
           >
             {link2Text}
           </a>

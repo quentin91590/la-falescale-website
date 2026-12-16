@@ -135,14 +135,14 @@ const Ski = () => {
             referrerPolicy="no-referrer"
             fetchPriority="high"
           />
-          <div className="absolute inset-0 bg-black/45"></div>
+          <div className="absolute inset-0 bg-black/50"></div>
         </div>
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 sm:px-6 lg:px-8 z-10">
           <motion.h1
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8 }}
-            className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 leading-tight text-cream"
+            className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold mb-3 md:mb-5 leading-tight text-cream texte-photo"
           >
             {t('skiPage.header.title')}
           </motion.h1>
@@ -150,7 +150,7 @@ const Ski = () => {
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-xl md:text-2xl font-light px-2 text-cream max-w-3xl"
+            className="text-lg md:text-2xl font-medium px-2 text-cream max-w-3xl texte-photo"
           >
             {t('skiPage.header.subtitle')}
           </motion.p>
@@ -257,7 +257,7 @@ const Ski = () => {
                   whileInView={{ y: 0, opacity: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="bg-white p-6 rounded-2xl shadow-md hover:shadow-lg transition-all duration-300 flex flex-col items-center text-center group"
+                  className="bg-cream p-6 rounded-2xl shadow-md hover:shadow-lg transition-all duration-300 flex flex-col items-center text-center group"
                 >
                   <div className="w-16 h-16 bg-savoyard/10 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
                     <Icon className="w-8 h-8 text-savoyard" />

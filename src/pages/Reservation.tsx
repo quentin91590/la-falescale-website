@@ -2,8 +2,9 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import { Calendar as CalendarIcon, Users, Euro, Clock, CheckCircle, AlertCircle, Mail } from 'lucide-react';
+import { Calendar as CalendarIcon, Users, Clock, CheckCircle, AlertCircle, Mail, Star } from 'lucide-react';
 import { SEO } from '../components/SEO';
+import QuestionsFrequentes from '../components/QuestionsFrequentes';
 import { prixDesNuits } from '../tarifs';
 import imageExterieur2 from '../assets/Extérieurs (2).webp';
 import { DayPicker, DateRange } from 'react-day-picker';
@@ -22,6 +23,7 @@ const Reservation = () => {
   const [guests, setGuests] = useState(2);
   const [blockedDates, setBlockedDates] = useState<Date[]>([]);
   const [isError, setIsError] = useState(false);
+  const [datesManquantes, setDatesManquantes] = useState(false);
   const [numberOfMonths, setNumberOfMonths] = useState(1);
 
   const handleSelect = (range: DateRange | undefined) => {
@@ -59,6 +61,7 @@ const Reservation = () => {
     }
 
     setDateRange(range);
+    if (range?.from && range?.to) setDatesManquantes(false);
   };
 
   // Dynamic translated data
@@ -127,9 +130,10 @@ const Reservation = () => {
 
   const handleBookingRequest = () => {
     if (!dateRange || !dateRange.from || !dateRange.to) {
-      alert(t('reservationPage.form.missingDates'));
+      setDatesManquantes(true);
       return;
     }
+    setDatesManquantes(false);
     
     const startStr = format(dateRange.from, 'dd/MM/yyyy');
     const endStr = format(dateRange.to, 'dd/MM/yyyy');
@@ -156,14 +160,14 @@ const Reservation = () => {
             referrerPolicy="no-referrer"
             fetchPriority="high"
           />
-          <div className="absolute inset-0 bg-black/45"></div>
+          <div className="absolute inset-0 bg-black/50"></div>
         </div>
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 sm:px-6 lg:px-8 z-10">
           <motion.h1
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8 }}
-            className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 leading-tight text-cream"
+            className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold mb-3 md:mb-5 leading-tight text-cream texte-photo"
           >
             {t('reservationPage.header.title')}
           </motion.h1>
@@ -171,7 +175,7 @@ const Reservation = () => {
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-xl md:text-2xl font-light px-2 text-cream max-w-3xl"
+            className="text-lg md:text-2xl font-medium px-2 text-cream max-w-3xl texte-photo"
           >
             {t('reservationPage.header.subtitle')}
           </motion.p>
@@ -191,7 +195,7 @@ const Reservation = () => {
                 {t('reservationPage.form.subtitle')}
               </p>
               <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
-                <div className="flex justify-center mx-auto bg-white p-2 sm:p-4 rounded-xl border border-soft-green/30 overflow-x-auto max-w-full">
+                <div className="flex justify-center mx-auto overflow-x-auto max-w-full">
                   <DayPicker
                     mode="range"
                     selected={dateRange}
@@ -288,30 +292,41 @@ const Reservation = () => {
                   onClick={handleBookingRequest}
                   className="btn btn-primaire w-full"
                 >
-                  <Mail className="w-5 h-5" />
+                  <Mail className="w-5 h-5" aria-hidden="true" />
                   <span>{t('reservationPage.form.send')}</span>
                 </button>
+                <p className="text-sm text-soft-green text-center -mt-2">{t('reservationPage.form.notFirm')}</p>
+
+                {datesManquantes && (
+                  <p role="alert" className="p-4 rounded-lg text-center font-medium bg-savoyard/10 text-savoyard">
+                    {t('reservationPage.form.missingDates')}
+                  </p>
+                )}
 
                 {isError && (
-                  <div className="p-4 rounded-lg mt-4 text-center font-medium bg-red-100 text-red-800">
-                    {t('reservationPage.form.errorCheck')}
+                  <div role="status" className="p-4 rounded-lg bg-savoyard/10 text-warm-brown text-sm">
+                    <p className="font-semibold mb-1">{t('reservationPage.form.errorCheck')}</p>
+                    <p>
+                      {t('reservationPage.form.errorAlternative')}{' '}
+                      <a href="https://wa.me/33664498423" target="_blank" rel="noopener noreferrer" className="lien">WhatsApp</a>
+                      {' · '}
+                      <button type="button" onClick={openAirbnb} className="lien">Airbnb</button>
+                    </p>
                   </div>
                 )}
               </form>
-
-              <div className="mt-8 p-4 bg-soft-green/10 rounded-lg">
-                <p className="text-warm-brown text-sm">
-                  <strong>{t('reservationPage.form.noteTitle')}</strong> {t('reservationPage.form.note')}
-                </p>
-              </div>
             </div>
 
             {/* Réservation directe */}
             <div className="w-full lg:w-1/3 lg:max-w-sm flex-shrink-0 space-y-6">
               <div className="bg-cream p-6 sm:p-8 rounded-2xl shadow-lg">
-                <h3 className="font-latienne text-xl text-warm-brown mb-4">
+                <h3 className="font-latienne text-2xl text-warm-brown mb-3">
                   {t('reservationPage.direct.title')}
                 </h3>
+                <p className="flex items-center gap-2 text-warm-brown font-semibold mb-2">
+                  <Star className="w-5 h-5 text-savoyard fill-current" aria-hidden="true" />
+                  {t('avis.note')}
+                </p>
                 <p className="text-soft-green mb-6">
                   {t('reservationPage.direct.text')}
                 </p>
@@ -367,10 +382,9 @@ const Reservation = () => {
               >
                 <h3 className="font-semibold text-warm-brown text-center mb-2">{tarif.saison}</h3>
                 <div className="flex flex-col items-center justify-center mb-4">
-                  <div className="flex items-center justify-center">
-                    <Euro className="w-6 h-6 text-savoyard mr-1" />
-                    <span className="text-3xl font-bold text-savoyard">{tarif.prix}</span>
-                    <span className="text-soft-green ml-1">{t('reservationPage.night')}</span>
+                  <div className="flex items-baseline justify-center gap-1">
+                    <span className="text-3xl font-bold text-savoyard">{t('reservationPage.prixNuit', { prix: tarif.prix })}</span>
+                    <span className="text-soft-green">{t('reservationPage.night')}</span>
                   </div>
                   <p className="text-xs text-warm-brown font-medium opacity-80 mt-1">{t('reservationPage.cleaningFee')}</p>
                 </div>
@@ -412,6 +426,7 @@ const Reservation = () => {
           </div>
         </div>
       </section>
+      <QuestionsFrequentes />
     </main>
   );
 };

@@ -8,6 +8,7 @@ import { iconeCategorie, iconeGite, CATEGORIES_CARTE } from '../components/marqu
 import Icone from '../components/Icone';
 import { House, Phone } from 'lucide-react';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
+import photoJardin from '../assets/Extérieurs (1).webp';
 import GestesCarte from '../components/GestesCarte';
 import L from 'leaflet';
 import { SEO } from '../components/SEO';
@@ -65,6 +66,7 @@ function PastilleCategorie({ type, taille = 26 }: { type: string; taille?: numbe
   );
 }
 
+const LIEUX_VISIBLES = 6;
 const GITE_COORDS: [number, number] = [46.368858, 6.329471];
 
 // ----------- Composant FitBounds ----------- //
@@ -173,6 +175,9 @@ const Activites: React.FC = () => {
   const [selectedActCat, setSelectedActCat] = useState<string>(categoryParam || actCategories[0]);
   const [selectedPOIFilter, setSelectedPOIFilter] = useState<string>(poiParam || 'all');
   const [mapReady, setMapReady] = useState(false);
+  // Liste des lieux : 6 au départ, le reste sur demande
+  const [tousLesLieux, setTousLesLieux] = useState(false);
+  useEffect(() => { setTousLesLieux(false); }, [selectedPOIFilter]);
   const location = useLocation();
   
   useEffect(() => {
@@ -207,6 +212,15 @@ const Activites: React.FC = () => {
     ? pointsInteret
     : pointsInteret.filter((p: POI) => p.type === selectedPOIFilter);
 
+  // Lieux triés du plus proche au plus loin du gîte
+  const lieuxTries = [...filteredPOI].sort((a, b) => {
+    if (!a.coord) return 1;
+    if (!b.coord) return -1;
+    const distA = L.latLng(GITE_COORDS[0], GITE_COORDS[1]).distanceTo(L.latLng(a.coord.lat, a.coord.lng));
+    const distB = L.latLng(GITE_COORDS[0], GITE_COORDS[1]).distanceTo(L.latLng(b.coord.lat, b.coord.lng));
+    return distA - distB;
+  });
+
   const coordsList: [number, number][] = React.useMemo(() => [
     GITE_COORDS,
     ...filteredPOI
@@ -224,20 +238,20 @@ const Activites: React.FC = () => {
       <section className="relative w-full h-[36vh] sm:h-[50vh] overflow-hidden">
         <div className="absolute inset-0">
           <img
-            src="https://images.pexels.com/photos/1632790/pexels-photo-1632790.jpeg?auto=compress&cs=tinysrgb&w=1920"
-            alt="Vue magnifique sur le Lac Léman, activités nautiques et paysages autour d'Yvoire"
+            src={photoJardin}
+            alt="Table dressée dans le jardin du gîte La Falescale à Yvoire"
             className="w-full h-full object-cover object-center"
             referrerPolicy="no-referrer"
             fetchPriority="high"
           />
-          <div className="absolute inset-0 bg-black/45"></div>
+          <div className="absolute inset-0 bg-black/50"></div>
         </div>
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 sm:px-6 lg:px-8 z-10">
           <motion.h1
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8 }}
-            className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 leading-tight text-cream"
+            className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold mb-3 md:mb-5 leading-tight text-cream texte-photo"
           >
             {t('activitesPage.header.title')}
           </motion.h1>
@@ -245,7 +259,7 @@ const Activites: React.FC = () => {
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-xl md:text-2xl font-light px-2 text-cream max-w-3xl"
+            className="text-lg md:text-2xl font-medium px-2 text-cream max-w-3xl texte-photo"
           >
             {t('activitesPage.header.subtitle')}
           </motion.p>
@@ -279,47 +293,48 @@ const Activites: React.FC = () => {
               </button>
             ))}
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-8">
             {filteredActs.map((a: ActiviteSurPlace, i: number) => {
               const content = (
-                <div className="bg-cream p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col h-full">
-                  <div className="w-14 h-14 bg-savoyard/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                    <Icone nom={a.icon} className="w-8 h-8 text-savoyard" />
+                <div className="bg-cream p-4 sm:p-6 rounded-xl shadow-md sm:shadow-lg hover:shadow-xl transition-all duration-300 flex flex-row sm:flex-col items-start sm:items-stretch gap-4 sm:gap-0 h-full">
+                  <div className="w-12 h-12 sm:w-14 sm:h-14 bg-savoyard/10 rounded-2xl flex items-center justify-center sm:mx-auto sm:mb-4 flex-shrink-0">
+                    <Icone nom={a.icon} className="w-7 h-7 sm:w-8 sm:h-8 text-savoyard" />
                   </div>
-                  <h3 className="font-semibold text-warm-brown text-xl mb-2 text-center">
+                  <div className="flex-1 flex flex-col">
+                  <h3 className="font-semibold text-warm-brown text-lg sm:text-xl mb-1 sm:mb-2 text-left sm:text-center">
                     {a.title}
                   </h3>
-                  <div className="min-h-[4rem] flex flex-col items-center justify-center mb-2">
+                  <div className="sm:min-h-[4rem] flex flex-col items-start sm:items-center justify-center mb-1 sm:mb-2">
                     {a.description && (
-                      <p className="text-soft-green text-center text-sm leading-snug">{a.description}</p>
+                      <p className="text-soft-green text-left sm:text-center text-sm leading-snug">{a.description}</p>
                     )}
                     { (a.title === 'Randonnée' || a.title === 'Hiking') && (
                       <a
                         href="https://www.alltrails.com/fr/explore?b_br_lat=46.34716116966035&b_br_lng=6.381883553082446&b_tl_lat=46.38103641554329&b_tl_lng=6.287947133239612"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="block text-center text-savoyard font-semibold hover:underline text-sm"
+                        className="block mt-1 text-left sm:text-center text-savoyard font-semibold underline underline-offset-2 text-sm"
                       >
                         {t('activitesPage.onSite.allTrails')}
                       </a>
                     )}
                     { (a.title === 'Vélos' || a.title === 'Bikes') && (
-                      <div className="space-y-3 mt-4">
-                        <p className="text-xs text-soft-green text-center">
+                      <div className="space-y-1 sm:space-y-3 mt-1 sm:mt-4">
+                        <p className="text-xs text-soft-green text-left sm:text-center">
                           {t('activitesPage.onSite.bikeCaution')}
                         </p>
                         <a
                           href="https://www.komoot.com/fr-fr/discover/Lieu_s%C3%A9lectionn%C3%A9_sur_la_carte/@46.3655512,6.3324458/tours?sport=touringbicycle&max_distance=4820&pageNumber=1&openSendToDialog=true"
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="block text-center text-savoyard font-semibold hover:underline text-sm"
+                          className="block text-left sm:text-center text-savoyard font-semibold underline underline-offset-2 text-sm"
                         >
                           {t('activitesPage.onSite.komoot')}
                         </a>
                       </div>
                     )}
                   </div>
-                  <div className="text-center mt-auto">
+                  <div className="text-left sm:text-center mt-1 sm:mt-auto">
                     <span
                       className={`inline-block text-sm font-semibold ${
                         a.option
@@ -335,6 +350,7 @@ const Activites: React.FC = () => {
                           ? t('activitesPage.onSite.compris')
                           : t('activitesPage.onSite.surDemande')}
                     </span>
+                  </div>
                   </div>
                 </div>
               );
@@ -514,13 +530,7 @@ const Activites: React.FC = () => {
           </div>
           {/* Cartes POI en dessous */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[...filteredPOI].sort((a, b) => {
-              if (!a.coord) return 1;
-              if (!b.coord) return -1;
-              const distA = L.latLng(GITE_COORDS[0], GITE_COORDS[1]).distanceTo(L.latLng(a.coord.lat, a.coord.lng));
-              const distB = L.latLng(GITE_COORDS[0], GITE_COORDS[1]).distanceTo(L.latLng(b.coord.lat, b.coord.lng));
-              return distA - distB;
-            }).map((p: POI) => (
+            {lieuxTries.slice(0, tousLesLieux ? undefined : LIEUX_VISIBLES).map((p: POI) => (
               <div
                 key={p.id}
                 className="bg-cream p-6 rounded-xl shadow-md hover:shadow-lg transition-all duration-300"
@@ -582,6 +592,15 @@ const Activites: React.FC = () => {
               </div>
             ))}
           </div>
+          {lieuxTries.length > LIEUX_VISIBLES && (
+            <div className="text-center mt-8">
+              <button type="button" onClick={() => setTousLesLieux(!tousLesLieux)} className="btn btn-secondaire">
+                {tousLesLieux
+                  ? t('activitesPage.poiSection.voirMoins')
+                  : t('activitesPage.poiSection.voirPlus', { n: lieuxTries.length - LIEUX_VISIBLES })}
+              </button>
+            </div>
+          )}
         </div>
       </section>
 

@@ -100,14 +100,14 @@ const LeGite = () => {
             referrerPolicy="no-referrer"
             fetchPriority="high"
           />
-          <div className="absolute inset-0 bg-black/45"></div>
+          <div className="absolute inset-0 bg-black/50"></div>
         </div>
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 sm:px-6 lg:px-8 z-10">
           <motion.h1
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8 }}
-            className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 leading-tight text-cream"
+            className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold mb-3 md:mb-5 leading-tight text-cream texte-photo"
           >
             {t('leGite.header.title')}
           </motion.h1>
@@ -115,7 +115,7 @@ const LeGite = () => {
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-xl md:text-2xl font-light px-2 text-cream max-w-3xl"
+            className="text-lg md:text-2xl font-medium px-2 text-cream max-w-3xl texte-photo"
           >
             {t('leGite.header.desc')}
           </motion.p>
@@ -130,7 +130,7 @@ const LeGite = () => {
               <h2 className="font-latienne text-4xl text-warm-brown mb-6">
                 {t('leGite.ambiance.title')}
               </h2>
-              <div className="space-y-4 text-soft-green leading-relaxed text-left">
+              <div className="space-y-4 text-soft-green leading-relaxed text-left max-w-[60ch] mx-auto">
                 <p dangerouslySetInnerHTML={{ __html: t('leGite.ambiance.p1') }}></p>
                 <p dangerouslySetInnerHTML={{ __html: t('leGite.ambiance.p2') }}></p>
                 

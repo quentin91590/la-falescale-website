@@ -5,6 +5,32 @@ import { PRIX_NUIT } from './tarifs';
 const resources = {
   fr: {
     translation: {
+      avis: {
+        titre: "Ce qu'en disent nos voyageurs",
+        note: "5,0 sur 5 sur Airbnb, 21 avis",
+        badge: "Coup de cœur voyageurs : parmi les 1 % de logements préférés sur Airbnb",
+        lien: "Lire tous les avis sur Airbnb",
+        traduit: "",
+        liste: [
+          { texte: "Deux nuits très agréables dans ce logement impeccable, cosy et fidèle aux photos. Tout est bien pensé et bien équipé, on s'y sent vite comme à la maison.", nom: "Nicolas", date: "octobre 2026" },
+          { texte: "L'appartement est charmant, propre, neuf, cosy et conforme aux photos. La cuisine est très fonctionnelle et bien équipée ; la literie très confortable.", nom: "Francoise", date: "octobre 2026" },
+          { texte: "Nous avons passé un superbe séjour, le logement est bien équipé et agréablement aménagé.", nom: "Lucile", date: "novembre 2026" },
+          { texte: "Vraiment top ! Logement agréable et propre, et fonctionnel. Notre prochaine visite à Yvoire se fera dans ce même logement si bien sûr il est dispo !", nom: "Virginia", date: "octobre 2026" }
+        ]
+      },
+      faq: {
+        titre: "Questions fréquentes",
+        liste: [
+          { q: "Comment se passe la réservation ?", r: "Choisissez vos dates dans le calendrier et envoyez votre demande. Nous vous confirmons la disponibilité sous 24 h, puis un acompte de 30 % valide la réservation." },
+          { q: "Y a-t-il une durée minimum ?", r: "Oui, 2 nuits minimum." },
+          { q: "Puis-je annuler ?", r: "L'annulation est gratuite jusqu'à 30 jours avant l'arrivée. Entre 30 et 15 jours, 50 % sont remboursés ; à moins de 15 jours, rien n'est remboursé. En cas de circonstances exceptionnelles, nous étudions chaque demande." },
+          { q: "À quelle heure arriver et partir ?", r: "Arrivée à partir de 15 h, départ avant 11 h. Nous vous envoyons les instructions d'arrivée avant votre séjour." },
+          { q: "Y a-t-il des frais en plus du prix de la nuit ?", r: "Des frais de ménage de 30 € par séjour, et la taxe de séjour de 2 € par personne et par nuit." },
+          { q: "Le linge de maison est-il fourni ?", r: "Oui, les draps et les serviettes sont inclus." },
+          { q: "Peut-on venir avec un animal ?", r: "Oui, sur demande et avec un supplément. Écrivez-nous avant de réserver." },
+          { q: "Où se garer ?", r: "Une place de parking privée et gratuite vous attend au gîte. Le village d'Yvoire est piéton." }
+        ]
+      },
       barreReservation: {
         aPartirDe: "À partir de",
         prix: "{{prix}} € la nuit",
@@ -27,7 +53,7 @@ const resources = {
       activitesPage: {
         header: {
           title: "Activités",
-          subtitle: "Découvrez les activités sur place et explorez Yvoire & le Léman"
+          subtitle: "Sur place, au village et autour du Léman"
         },
         onSite: {
           title: "Activités sur place",
@@ -72,6 +98,8 @@ const resources = {
             seeGitePage: "Voir la page du gîte",
             call: "06 64 49 84 23"
           },
+          voirPlus: "Voir les {{n}} autres lieux",
+          voirMoins: "Afficher moins",
           gmapsItineraire: "Itinéraire Google Maps",
           website: "Site web"
         },
@@ -131,7 +159,7 @@ const resources = {
       skiPage: {
         header: {
           title: "Votre Camp de Base Hivernal",
-          subtitle: "Skiez en toute liberté : choisissez votre station chaque matin selon la météo et vos envies."
+          subtitle: "Une station différente chaque jour, selon la neige"
         },
         concept: {
           title: "Yvoire : Le choix stratégique",
@@ -254,7 +282,7 @@ const resources = {
       leGite: {
         header: {
           title: "Le Gîte",
-          desc: "Découvrez notre gîte de charme à Yvoire, authentique et chaleureuse, où chaque détail a été pensé pour votre confort et votre bien-être"
+          desc: "Un appartement chaleureux de 50 m², à 100 m du lac"
         },
         ambiance: {
           title: "Une ambiance authentique",
@@ -374,7 +402,7 @@ const resources = {
       accesPage: {
         header: {
           title: "Comment nous rejoindre",
-          subtitle: "Découvrez tous les moyens de transport pour venir à La Falescale, à Yvoire au bord du lac Léman"
+          subtitle: "En voiture, en train, en bus ou en bateau"
         },
         localisation: {
           title: "Notre localisation",
@@ -485,6 +513,13 @@ const resources = {
         }
       },
       contactPage: {
+        merci: {
+          titre: "Merci, votre message est bien parti !",
+          texte: "Nous vous répondons sous 24 h, par e-mail ou sur WhatsApp.",
+          reservation: "Pour une réservation : nous vous confirmons les dates, puis un acompte de 30 % valide votre séjour.",
+          whatsapp: "Besoin d'une réponse plus rapide ? Écrivez-nous sur",
+          autre: "Envoyer un autre message"
+        },
         hosts: {
           names: "Quentin & Taïna",
           role: "Vos hôtes, sur place à Yvoire",
@@ -531,6 +566,7 @@ const resources = {
           send: "Envoyer le message",
           success: "Message envoyé ! Nous vous répondrons dans les plus brefs délais.",
           checkCalendar: "Consulter le calendrier",
+          errorSend: "L'envoi n'a pas abouti. Vos informations sont conservées : réessayez, ou écrivez-nous sur WhatsApp au +33 6 64 49 84 23.",
           datesAvailable: "Ces dates semblent disponibles !",
           datesUnavailable: "Ces dates ne sont malheureusement plus disponibles."
         }
@@ -538,7 +574,7 @@ const resources = {
       reservationPage: {
   header: {
     title: "Réservation",
-    subtitle: "Réservez votre séjour à La Falescale et profitez d'un moment magique au bord du lac Léman"
+    subtitle: "Choisissez vos dates, nous confirmons sous 24 h"
   },
   form: {
     title: "Vérifier les disponibilités",
@@ -558,7 +594,9 @@ const resources = {
     missingDates: "Veuillez sélectionner les dates d'arrivée et de départ",
     success: "Dates disponibles ! Vous pouvez procéder à la réservation via notre partenaire.",
     unavailable: "Ces dates ne sont malheureusement plus disponibles.",
-    errorCheck: "Erreur lors de la vérification. Veuillez réessayer.",
+    errorCheck: "Le calendrier des disponibilités n'a pas pu être chargé.",
+    errorAlternative: "Vous pouvez quand même choisir vos dates et envoyer la demande, nous vérifierons. Ou écrivez-nous :",
+    notFirm: "Ce n'est pas encore une réservation ferme : nous vous confirmons les dates sous 24 h.",
     goodToKnow: "Bon à savoir",
     allConditions: "Voir toutes les conditions"
   },
@@ -571,8 +609,8 @@ const resources = {
     total: "Total estimé"
   },
   direct: {
-    title: "Partenaire",
-    text: "Vous pouvez également passer par notre plateforme partenaire :",
+    title: "Vous préférez Airbnb ?",
+    text: "La Falescale est aussi réservable sur Airbnb, avec paiement en ligne.",
     airbnb: "Réserver sur Airbnb"
   },
   capacity: {
@@ -590,6 +628,7 @@ const resources = {
     { saison: "Haute saison (Juillet-Août)", prix: PRIX_NUIT.haute }
   ],
   night: "/ nuit",
+  prixNuit: "{{prix}} €",
   tax: "* Taxe de séjour non incluse (2€/personne/nuit)",
   cleaningFee: "+ 30€ de frais de ménage par séjour",
   conditionsTitle: "Conditions de séjour",
@@ -718,6 +757,32 @@ livret: {
   },
   en: {
     translation: {
+      avis: {
+        titre: "What our guests say",
+        note: "5.0 out of 5 on Airbnb, 21 reviews",
+        badge: "Guest favourite: among the top 1% of homes on Airbnb",
+        lien: "Read all reviews on Airbnb",
+        traduit: "Translated from French",
+        liste: [
+          { texte: "Two very pleasant nights in this spotless, cosy place that looks just like the photos. Everything is well thought out and well equipped; you quickly feel at home.", nom: "Nicolas", date: "October 2026" },
+          { texte: "The apartment is charming, clean, new, cosy and true to the photos. The kitchen is very practical and well equipped; the bed is very comfortable.", nom: "Francoise", date: "October 2026" },
+          { texte: "We had a superb stay; the place is well equipped and nicely furnished.", nom: "Lucile", date: "November 2026" },
+          { texte: "Really great! A pleasant, clean and practical place. Our next visit to Yvoire will be in this same apartment, if it's available of course!", nom: "Virginia", date: "October 2026" }
+        ]
+      },
+      faq: {
+        titre: "Frequently asked questions",
+        liste: [
+          { q: "How does booking work?", r: "Pick your dates in the calendar and send your request. We confirm availability within 24 hours, then a 30% deposit secures the booking." },
+          { q: "Is there a minimum stay?", r: "Yes, 2 nights minimum." },
+          { q: "Can I cancel?", r: "Cancellation is free up to 30 days before arrival. Between 30 and 15 days, 50% is refunded; less than 15 days before, nothing is refunded. In exceptional circumstances, we look at each request." },
+          { q: "What time can I arrive and leave?", r: "Check-in from 3 pm, check-out before 11 am. We send you the arrival instructions before your stay." },
+          { q: "Are there fees on top of the nightly rate?", r: "A €30 cleaning fee per stay, and the tourist tax of €2 per person per night." },
+          { q: "Are linens provided?", r: "Yes, sheets and towels are included." },
+          { q: "Can I bring a pet?", r: "Yes, on request and for an extra fee. Message us before booking." },
+          { q: "Where can I park?", r: "A free private parking space is waiting for you at the apartment. Yvoire village is pedestrian." }
+        ]
+      },
       barreReservation: {
         aPartirDe: "From",
         prix: "€{{prix}} per night",
@@ -739,7 +804,7 @@ livret: {
       activitesPage: {
         header: {
           title: "Activities",
-          subtitle: "Discover on-site activities and explore Yvoire & Lake Geneva"
+          subtitle: "On site, in the village and around Lake Geneva"
         },
         onSite: {
           title: "On-site activities",
@@ -784,6 +849,8 @@ livret: {
             seeGitePage: "See the guest apartment page",
             call: "+33 6 64 49 84 23"
           },
+          voirPlus: "See {{n}} more places",
+          voirMoins: "Show less",
           gmapsItineraire: "Google Maps Itinerary",
           website: "Website"
         },
@@ -842,7 +909,7 @@ livret: {
       skiPage: {
         header: {
           title: "Your Winter Base Camp",
-          subtitle: "Ski with total freedom: choose your resort every morning based on weather and mood."
+          subtitle: "A different resort every day, depending on the snow"
         },
         concept: {
           title: "Yvoire: The strategic choice",
@@ -964,7 +1031,7 @@ livret: {
       leGite: {
         header: {
           title: "The Guest apartment",
-          desc: "Discover our authentic and charming guest apartment in Yvoire, where every detail is designed for your comfort and well-being"
+          desc: "A warm 50 m² apartment, 100 m from the lake"
         },
         ambiance: {
           title: "An authentic atmosphere",
@@ -1083,7 +1150,7 @@ livret: {
       accesPage: {
         header: {
           title: "How to reach us",
-          subtitle: "Discover all transport options to get to La Falescale, in Yvoire by Lake Geneva"
+          subtitle: "By car, train, bus or boat"
         },
         localisation: {
           title: "Our location",
@@ -1194,6 +1261,13 @@ livret: {
         }
       },
       contactPage: {
+        merci: {
+          titre: "Thank you, your message is on its way!",
+          texte: "We will reply within 24 hours, by email or on WhatsApp.",
+          reservation: "For a booking: we confirm your dates, then a 30% deposit secures your stay.",
+          whatsapp: "Need a faster answer? Message us on",
+          autre: "Send another message"
+        },
         hosts: {
           names: "Quentin & Taïna",
           role: "Your hosts, living on site in Yvoire",
@@ -1240,6 +1314,7 @@ livret: {
           send: "Send message",
           success: "Message sent! We will reply as soon as possible.",
           checkCalendar: "View the calendar",
+          errorSend: "Your message could not be sent. Your details are kept: try again, or message us on WhatsApp at +33 6 64 49 84 23.",
           datesAvailable: "These dates appear to be available!",
           datesUnavailable: "These dates are unfortunately no longer available."
         }
@@ -1247,7 +1322,7 @@ livret: {
       reservationPage: {
   header: {
     title: "Booking",
-    subtitle: "Book your stay at La Falescale and enjoy a magical moment by Lake Geneva"
+    subtitle: "Pick your dates, we confirm within 24 hours"
   },
   form: {
     title: "Check availability",
@@ -1267,7 +1342,9 @@ livret: {
     missingDates: "Please select arrival and departure dates",
     success: "Dates available! You can proceed to book via our partner.",
     unavailable: "These dates are unfortunately no longer available.",
-    errorCheck: "Error checking availability. Please try again.",
+    errorCheck: "The availability calendar could not be loaded.",
+    errorAlternative: "You can still pick your dates and send the request, we will check them. Or message us:",
+    notFirm: "This is not a firm booking yet: we confirm your dates within 24 hours.",
     goodToKnow: "Good to know",
     allConditions: "See all conditions"
   },
@@ -1280,8 +1357,8 @@ livret: {
     total: "Estimated total"
   },
   direct: {
-    title: "Partner",
-    text: "You can also book through our partner platform:",
+    title: "Prefer Airbnb?",
+    text: "La Falescale can also be booked on Airbnb, with online payment.",
     airbnb: "Book on Airbnb"
   },
   capacity: {
@@ -1299,6 +1376,7 @@ livret: {
     { saison: "High season (July-August)", prix: PRIX_NUIT.haute }
   ],
   night: "/ night",
+  prixNuit: "€{{prix}}",
   tax: "* Tourist tax not included (€2/guest/night)",
   cleaningFee: "+ €30 cleaning fee per stay",
   conditionsTitle: "Stay conditions",

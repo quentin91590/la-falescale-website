@@ -53,9 +53,9 @@ const Header = () => {
   const langueActive = i18n.language === 'en' ? 'en' : 'fr';
   const selecteurLangue = (
     <span className="text-sm font-semibold tracking-wide" aria-hidden="true">
-      <span className={langueActive === 'fr' ? 'text-savoyard' : 'text-warm-brown/70'}>FR</span>
+      <span className={langueActive === 'fr' ? 'text-savoyard' : 'text-warm-brown/85'}>FR</span>
       <span className="text-warm-brown/40 mx-1.5">/</span>
-      <span className={langueActive === 'en' ? 'text-savoyard' : 'text-warm-brown/70'}>EN</span>
+      <span className={langueActive === 'en' ? 'text-savoyard' : 'text-warm-brown/85'}>EN</span>
     </span>
   );
   const toggleLanguage = () => {

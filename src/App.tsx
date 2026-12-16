@@ -15,6 +15,28 @@ const Ski = lazy(() => import('./pages/Ski'));
 const Contact = lazy(() => import('./pages/Contact'));
 const Acces = lazy(() => import('./pages/Acces'));
 const LivretAccueil = lazy(() => import('./pages/LivretAccueil'));
+const MentionsLegales = lazy(() => import('./pages/PagesLegales').then((m) => ({ default: m.MentionsLegales })));
+const Confidentialite = lazy(() => import('./pages/PagesLegales').then((m) => ({ default: m.Confidentialite })));
+const PageIntrouvable = lazy(() => import('./pages/PagesLegales').then((m) => ({ default: m.PageIntrouvable })));
+
+// Une fois l'accueil affiché, on charge les autres pages en arrière-plan :
+// plus d'écran d'attente quand on change de page.
+function PrechargerPages() {
+  useEffect(() => {
+    const charger = () => {
+      import('./pages/Reservation');
+      import('./pages/LeGite');
+      import('./pages/Activites');
+      import('./pages/Ski');
+      import('./pages/Contact');
+      import('./pages/Acces');
+    };
+    const ric = (window as Window & { requestIdleCallback?: (cb: () => void) => number }).requestIdleCallback;
+    const id = ric ? ric(charger) : window.setTimeout(charger, 1500);
+    return () => { if (!ric) window.clearTimeout(id); };
+  }, []);
+  return null;
+}
 
 // Composant pour remonter en haut lors du changement de page
 function ScrollToTop() {
@@ -35,19 +57,22 @@ function AutresPages() {
   if (pathname.startsWith(PREFIXE_LIVRET)) {
     return <LivretAccueil cle={pathname.slice(PREFIXE_LIVRET.length)} />;
   }
-  return null;
+  return <PageIntrouvable />;
 }
 
 function App() {
   return (
-    <Suspense fallback={<div className="flex items-center justify-center h-screen bg-cream text-warm-brown font-playfair text-2xl">Chargement...</div>}>
+    <>
       {/* Les animations suivent le réglage « réduire les animations » de l'appareil */}
       <MotionConfig reducedMotion="user">
       <Router>
         <ScrollToTop />
+        <PrechargerPages />
         <div className="min-h-screen bg-cream font-montserrat text-warm-brown">
           <Header />
           <main>
+            {/* En attendant une page : l'en-tête reste, la zone de contenu reste simplement vide */}
+            <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/reservation" element={<Reservation />} />
@@ -56,15 +81,18 @@ function App() {
               <Route path="/ski" element={<Ski />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/acces" element={<Acces />} />
+              <Route path="/mentions-legales" element={<MentionsLegales />} />
+              <Route path="/confidentialite" element={<Confidentialite />} />
               <Route path="*" element={<AutresPages />} />
             </Routes>
+            </Suspense>
           </main>
           <Footer />
           <ReservationButton />
         </div>
       </Router>
       </MotionConfig>
-    </Suspense>
+    </>
   );
 }
 

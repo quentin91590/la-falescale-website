@@ -172,10 +172,17 @@ html { caret-color: #a62c28; scrollbar-color: #a62c28 #fdf5e6; }
   }
   .champ {
     @apply w-full rounded-lg border border-soft-green/30 bg-transparent px-3 py-3 text-warm-brown
-      placeholder:text-warm-brown/45 focus:outline-none focus:border-savoyard focus:ring-1 focus:ring-savoyard;
+      placeholder:text-warm-brown/75 focus:outline-none focus:border-savoyard focus:ring-1 focus:ring-savoyard;
   }
   .etiquette { @apply block text-sm font-semibold text-warm-brown mb-1.5; }
 }
 
 /* Champs d'une ligne : même hauteur pour les dates, les listes et le texte */
 input.champ, select.champ { height: 3rem; }
+
+/* ---- Texte posé sur une photo : ombre douce pour rester lisible sur les zones claires ---- */
+.texte-photo { text-shadow: 0 1px 2px rgba(0,0,0,0.55), 0 0 18px rgba(0,0,0,0.45); }
+
+/* ---- Pas de mot seul en fin de paragraphe, titres équilibrés ---- */
+p, li, dd { text-wrap: pretty; }
+h1, h2, h3 { text-wrap: balance; }
