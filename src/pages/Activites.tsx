@@ -230,14 +230,14 @@ const Activites: React.FC = () => {
             referrerPolicy="no-referrer"
             fetchPriority="high"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-black/10"></div>
+          <div className="absolute inset-0 bg-black/45"></div>
         </div>
-        <div className="absolute inset-0 container mx-auto flex flex-col items-start justify-end text-left px-4 sm:px-6 lg:px-8 pb-8 sm:pb-12 z-10">
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 sm:px-6 lg:px-8 z-10">
           <motion.h1
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8 }}
-            className="font-latienne text-5xl md:text-6xl lg:text-7xl leading-[0.95] mb-3 text-cream"
+            className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 leading-tight text-cream"
           >
             {t('activitesPage.header.title')}
           </motion.h1>
@@ -245,7 +245,7 @@ const Activites: React.FC = () => {
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-lg md:text-xl text-cream/95 max-w-2xl"
+            className="text-xl md:text-2xl font-light px-2 text-cream max-w-3xl"
           >
             {t('activitesPage.header.subtitle')}
           </motion.p>
@@ -282,7 +282,7 @@ const Activites: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredActs.map((a: ActiviteSurPlace, i: number) => {
               const content = (
-                <div className="bg-white border border-warm-brown/10 p-6 rounded-xl flex flex-col h-full">
+                <div className="bg-cream p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col h-full">
                   <div className="w-14 h-14 bg-savoyard/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
                     <Icone nom={a.icon} className="w-8 h-8 text-savoyard" />
                   </div>
@@ -392,7 +392,7 @@ const Activites: React.FC = () => {
             ))}
           </div>
           {/* Carte OSM */}
-          <div className="bg-white border border-warm-brown/10 rounded-xl p-3 sm:p-4 mb-8 relative">
+          <div className="bg-cream rounded-2xl shadow-lg p-4 sm:p-8 mb-8 relative">
             <div className="rounded-xl overflow-hidden w-full h-[550px] z-10 relative">
               <MapContainer
                 center={GITE_COORDS}
@@ -523,7 +523,7 @@ const Activites: React.FC = () => {
             }).map((p: POI) => (
               <div
                 key={p.id}
-                className="bg-white border border-warm-brown/10 p-6 rounded-xl transition-all duration-300"
+                className="bg-cream p-6 rounded-xl shadow-md hover:shadow-lg transition-all duration-300"
               >
                 <div className="flex justify-between items-start mb-3 gap-3">
                   <div className="flex items-center gap-2">
@@ -598,7 +598,7 @@ const Activites: React.FC = () => {
             {excursions.map((ex: Excursion, idx: number) => (
               <div
                 key={idx}
-                className="bg-white border border-warm-brown/10 rounded-xl overflow-hidden"
+                className="bg-cream rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow"
                 style={{ animationDelay: `${idx * 0.2}s` }}
               >
                 {ex.image && (

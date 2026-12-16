@@ -119,7 +119,7 @@ const ImageCarousel = ({ images, altPrefix }: { images: string[], altPrefix: str
   if (!images || images.length === 0) return null;
   if (images.length === 1) {
     return (
-      <div className="w-full aspect-[4/3] rounded-xl overflow-hidden bg-white border border-savoyard/10 relative">
+      <div className="w-full aspect-[4/3] rounded-xl overflow-hidden bg-cream shadow-sm border border-savoyard/10 relative">
         <img src={images[0]} alt={altPrefix} className="w-full h-full object-cover" />
       </div>
     );
@@ -127,7 +127,7 @@ const ImageCarousel = ({ images, altPrefix }: { images: string[], altPrefix: str
 
   return (
     <div 
-      className="relative w-full aspect-[4/3] rounded-xl overflow-hidden group bg-white border border-savoyard/10"
+      className="relative w-full aspect-[4/3] rounded-xl overflow-hidden group bg-cream shadow-sm border border-savoyard/10"
       onTouchStart={onTouchStart}
       onTouchMove={onTouchMove}
       onTouchEnd={onTouchEnd}
@@ -223,14 +223,14 @@ const LivretAccueil = ({ cle }: { cle: string }) => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.05 }}
-            className="bg-white rounded-xl p-6 border border-savoyard/10"
+            className="bg-white rounded-2xl p-6 shadow-sm border border-savoyard/10"
           >
             <div className="flex items-center gap-3 mb-4">
               <MapPin className="text-savoyard w-6 h-6" />
               <h2 className="font-latienne text-3xl font-semibold text-warm-brown">{t('livret.localisation.title')}</h2>
             </div>
             <p className="text-sm text-soft-green mb-4">{t('livret.localisation.desc')}</p>
-            <div className="bg-white border border-warm-brown/10 rounded-xl p-3 sm:p-4 font-savoyard text-[14px] text-warm-brown mb-6">
+            <div className="bg-cream/95 rounded-xl p-4 font-savoyard text-[14px] text-warm-brown shadow-lg mb-6">
               <div className="rounded-xl overflow-hidden w-full h-[300px] relative">
                 <MapContainer
                   center={GITE_COORDS}
@@ -300,7 +300,7 @@ const LivretAccueil = ({ cle }: { cle: string }) => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="bg-white rounded-xl p-6 border border-savoyard/10"
+            className="bg-white rounded-2xl p-6 shadow-sm border border-savoyard/10"
           >
             <div className="flex items-center gap-3 mb-4">
               <Car className="text-savoyard w-6 h-6" />
@@ -343,7 +343,7 @@ const LivretAccueil = ({ cle }: { cle: string }) => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="bg-white rounded-xl p-6 border border-savoyard/10"
+            className="bg-white rounded-2xl p-6 shadow-sm border border-savoyard/10"
           >
             <div className="flex items-center gap-3 mb-4">
               <Wifi className="text-savoyard w-6 h-6" />
@@ -378,7 +378,7 @@ const LivretAccueil = ({ cle }: { cle: string }) => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className="bg-white rounded-xl p-6 border border-savoyard/10"
+            className="bg-white rounded-2xl p-6 shadow-sm border border-savoyard/10"
           >
             <div className="flex items-center gap-3 mb-4">
               <ShieldCheck className="text-savoyard w-6 h-6" />
@@ -406,7 +406,7 @@ const LivretAccueil = ({ cle }: { cle: string }) => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
-            className="bg-white rounded-xl p-6 border border-savoyard/10"
+            className="bg-white rounded-2xl p-6 shadow-sm border border-savoyard/10"
           >
             <div className="flex items-center gap-3 mb-4">
               <ListChecks className="text-savoyard w-6 h-6" />
@@ -454,7 +454,7 @@ const LivretAccueil = ({ cle }: { cle: string }) => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5 }}
-            className="bg-white rounded-xl p-6 border border-savoyard/10"
+            className="bg-white rounded-2xl p-6 shadow-sm border border-savoyard/10"
           >
             <div className="flex items-center gap-3 mb-4">
               <ShoppingBag className="text-savoyard w-6 h-6" />
@@ -496,7 +496,7 @@ const LivretAccueil = ({ cle }: { cle: string }) => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6 }}
-            className="bg-white rounded-xl p-6 border border-savoyard/10"
+            className="bg-white rounded-2xl p-6 shadow-sm border border-savoyard/10"
           >
             <h2 className="font-latienne text-3xl font-semibold text-warm-brown mb-4">{t('livret.equipements.title')}</h2>
             
@@ -524,7 +524,7 @@ const LivretAccueil = ({ cle }: { cle: string }) => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.7 }}
-            className="bg-white rounded-xl p-6 border border-savoyard/10"
+            className="bg-white rounded-2xl p-6 shadow-sm border border-savoyard/10"
           >
             <div className="flex items-center gap-3 mb-4">
               <Phone className="text-savoyard w-6 h-6" />

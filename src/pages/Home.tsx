@@ -111,23 +111,24 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Atouts : une bande simple, icône fine + texte */}
-      <section className="border-b border-warm-brown/10">
+      {/* Atouts : grandes icônes centrées */}
+      <section className="py-16 bg-cream">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <ul className="grid grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6 gap-x-4 lg:gap-x-10 gap-y-5 py-6 lg:py-8">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-10">
             {features.map((feature: Feature, index: number) => {
               const Icon = iconMap[feature.icon] || MapPin;
               return (
-                <li
-                  key={index}
-                  className="flex items-center gap-3 lg:whitespace-nowrap"
-                >
-                  <Icon className="w-6 h-6 text-savoyard flex-shrink-0" strokeWidth={1.6} aria-hidden="true" />
-                  <span className="text-warm-brown font-medium leading-snug">{feature.text}</span>
-                </li>
+                <div key={index} className="flex flex-col items-center text-center">
+                  <div className="w-16 h-16 bg-savoyard/10 rounded-2xl flex items-center justify-center mb-3 shadow-md">
+                    <Icon className="w-9 h-9 text-savoyard" aria-hidden="true" />
+                  </div>
+                  <p className="text-warm-brown font-semibold text-base sm:text-lg leading-snug mt-1">
+                    {feature.text}
+                  </p>
+                </div>
               );
             })}
-          </ul>
+          </div>
         </div>
       </section>
 
@@ -171,7 +172,7 @@ const Home = () => {
       </section>
 
       {/* Vos hôtes */}
-      <section className="py-16 lg:py-24 border-t border-warm-brown/10">
+      <section className="py-16 lg:py-24">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-12 gap-8 md:gap-12 items-center">
             <img

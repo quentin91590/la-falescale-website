@@ -301,7 +301,7 @@ const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElemen
             </div>
 
             {/* Formulaire */}
-            <div id="contact-form" className="lg:col-span-7 bg-white border border-warm-brown/10 rounded-xl p-6 sm:p-10 scroll-mt-28">
+            <div id="contact-form" className="lg:col-span-7 bg-cream rounded-2xl shadow-lg p-6 sm:p-10 scroll-mt-28">
               <h2 className="font-latienne text-3xl md:text-4xl text-warm-brown mb-2">
                 {t('contactPage.form.title')}
               </h2>

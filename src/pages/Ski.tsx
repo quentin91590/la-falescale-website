@@ -135,14 +135,14 @@ const Ski = () => {
             referrerPolicy="no-referrer"
             fetchPriority="high"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-black/10"></div>
+          <div className="absolute inset-0 bg-black/45"></div>
         </div>
-        <div className="absolute inset-0 container mx-auto flex flex-col items-start justify-end text-left px-4 sm:px-6 lg:px-8 pb-8 sm:pb-12 z-10">
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 sm:px-6 lg:px-8 z-10">
           <motion.h1
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8 }}
-            className="font-latienne text-5xl md:text-6xl lg:text-7xl leading-[0.95] mb-3 text-cream"
+            className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 leading-tight text-cream"
           >
             {t('skiPage.header.title')}
           </motion.h1>
@@ -150,7 +150,7 @@ const Ski = () => {
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-lg md:text-xl text-cream/95 max-w-2xl"
+            className="text-xl md:text-2xl font-light px-2 text-cream max-w-3xl"
           >
             {t('skiPage.header.subtitle')}
           </motion.p>
@@ -174,7 +174,7 @@ const Ski = () => {
               <img
                 src="https://images.pexels.com/photos/848618/pexels-photo-848618.jpeg?auto=compress&cs=tinysrgb&w=800"
                 alt="Paysage de montagne enneigé et liberté du ski"
-                className="w-full h-96 object-cover rounded-xl"
+                className="w-full h-96 object-cover rounded-2xl shadow-lg"
                 referrerPolicy="no-referrer"
                 loading="lazy"
               />
@@ -195,7 +195,7 @@ const Ski = () => {
             </p>
           </div>
 
-          <div className="bg-white border border-warm-brown/10 rounded-xl p-8 mb-8 relative">
+          <div className="bg-cream rounded-2xl shadow-lg p-8 mb-8 relative">
             <div className="rounded-xl overflow-hidden w-full h-[550px] z-10 relative">
               <MapContainer
                 center={YVOIRE_COORDS}
@@ -257,7 +257,7 @@ const Ski = () => {
                   whileInView={{ y: 0, opacity: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="bg-white border border-warm-brown/10 p-6 rounded-xl transition-all duration-300 flex flex-col items-center text-center group"
+                  className="bg-white p-6 rounded-2xl shadow-md hover:shadow-lg transition-all duration-300 flex flex-col items-center text-center group"
                 >
                   <div className="w-16 h-16 bg-savoyard/10 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
                     <Icon className="w-8 h-8 text-savoyard" />
@@ -283,7 +283,7 @@ const Ski = () => {
               <img
                 src="https://images.pexels.com/photos/3178786/pexels-photo-3178786.jpeg?auto=compress&cs=tinysrgb&w=800"
                 alt="Ambiance chaleureuse d'après-ski avec boisson chaude, idéale après une journée sur les pistes"
-                className="rounded-xl w-full h-[400px] object-cover"
+                className="rounded-2xl shadow-xl w-full h-[400px] object-cover"
                 referrerPolicy="no-referrer"
                 loading="lazy"
               />
