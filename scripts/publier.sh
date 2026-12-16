@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Publie lafalescale.fr depuis Cloud Shell (Google Cloud).
 #
-# Le service Cloud Run créé par AI Studio a deux conteneurs :
-#   - nginx-container : relais d'AI Studio, à ne pas toucher
-#   - app-container   : le site (Express + Vite), mis à jour par ce script
+# Service Cloud Run « la-falescale-g-te-yvoire » (créé par AI Studio, région us-west1),
+# relié au domaine lafalescale.fr. Depuis le 16/12/2026 il n'a plus qu'un conteneur,
+# « app-container » (le site Express + Vite) : le relais nginx d'AI Studio a été retiré.
+# Ne plus publier depuis AI Studio : cela remettrait l'ancienne version.
 # Si la nouvelle version ne démarre pas, Cloud Run garde l'ancienne en ligne.
 #
 # Usage, dans Cloud Shell, depuis le dossier du dépôt :
@@ -57,6 +58,6 @@ fi
 
 echo "== Publication sur Cloud Run ($SERVICE)"
 gcloud run deploy "$SERVICE" --region "$REGION" --quiet \
-  --container "$CONTAINER" --image "$IMAGE" --clear-base-image "${ENV_ARGS[@]}"
+  --container "$CONTAINER" --image "$IMAGE" --port 3000 "${ENV_ARGS[@]}"
 
 echo "== Terminé : https://lafalescale.fr"
