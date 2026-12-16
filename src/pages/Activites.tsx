@@ -22,7 +22,7 @@ type POI = {
   type: string;
   distance: string;
   description: string;
-  rating: number;
+  rating?: number; // note sur 5, facultative
   coord?: { lat: number; lng: number };
   website?: string;
   phone?: string;
@@ -159,6 +159,7 @@ const Activites: React.FC = () => {
     19: { lat: 46.394444, lng: 6.252222 },
     20: { lat: 46.4005, lng: 6.5908 },
     21: { lat: 46.368748, lng: 6.326588 },
+    22: { lat: 46.370232, lng: 6.325725 },
   };
   
   const poiListI18n = t('activitesPage.poiList', { returnObjects: true }) as Omit<POI, 'coord'>[];
@@ -417,12 +418,13 @@ const Activites: React.FC = () => {
     <div className="font-bold text-warm-brown mb-1">{p.nom}</div>
     <div className="text-savoyard text-xs mb-0.5">{p.distance}</div>
     <div className="text-soft-green text-sm mb-1">{p.description}</div>
+    {p.rating != null && (
     <div className="flex items-center mb-1">
       {[...Array(5)].map((_, ii) => (
         <Star
           key={ii}
           className={`w-4 h-4 ${
-            ii < Math.round(p.rating >= 4.5 ? 5 : p.rating)
+            ii < Math.round(p.rating! >= 4.5 ? 5 : p.rating!)
               ? 'text-yellow-400 fill-current'
               : 'text-savoyard/30'
           }`}
@@ -430,6 +432,7 @@ const Activites: React.FC = () => {
       ))}
       <span className="ml-2 text-savoyard font-medium">{p.rating}</span>
     </div>
+    )}
 
     {/* Site web */}
     {p.website && (
@@ -526,15 +529,17 @@ const Activites: React.FC = () => {
                     {p.distance}
                   </span>
                 </div>
+                {p.rating != null && (
                 <div className="flex items-center mb-3">
                   {[...Array(5)].map((_, ii) => (
                     <Star
                       key={ii}
-                      className={`w-4 h-4 ${ii < Math.round(p.rating) ? 'text-yellow-400 fill-current' : 'text-gray-300'}`}
+                      className={`w-4 h-4 ${ii < Math.round(p.rating!) ? 'text-yellow-400 fill-current' : 'text-gray-300'}`}
                     />
                   ))}
                   <span className="ml-2 text-sm text-soft-green">{p.rating}</span>
                 </div>
+                )}
                 <p className="text-soft-green text-sm mb-4">{p.description}</p>
                 {/* Si restaurant (site web & téléphone) */}
                 {p.type === 'restaurant' && (
