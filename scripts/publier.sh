@@ -45,8 +45,10 @@ if [ "$code" != "200" ]; then
 fi
 echo "OK : le site répond (HTTP 200)"
 
-echo "== Envoi de l'image"
-docker push -q "$IMAGE"
+echo "== Construction et envoi de l'image par Cloud Build"
+# (le moteur Docker de Cloud Shell ne peut pas joindre le registre d'images)
+gcloud services enable cloudbuild.googleapis.com --quiet
+gcloud builds submit --tag "$IMAGE" --quiet .
 
 ENV_ARGS=()
 if [ -n "${AIRBNB_ICAL_URL:-}" ]; then
