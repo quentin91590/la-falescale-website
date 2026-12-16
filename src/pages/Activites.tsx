@@ -8,6 +8,7 @@ import { iconeCategorie, iconeGite, CATEGORIES_CARTE } from '../components/marqu
 import Icone from '../components/Icone';
 import { House, Phone } from 'lucide-react';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
+import GestesCarte from '../components/GestesCarte';
 import L from 'leaflet';
 import { SEO } from '../components/SEO';
 
@@ -229,14 +230,14 @@ const Activites: React.FC = () => {
             referrerPolicy="no-referrer"
             fetchPriority="high"
           />
-          <div className="absolute inset-0 bg-black/40"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-black/10"></div>
         </div>
-        <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 sm:px-6 lg:px-8 z-10">
+        <div className="absolute inset-0 container mx-auto flex flex-col items-start justify-end text-left px-4 sm:px-6 lg:px-8 pb-8 sm:pb-12 z-10">
           <motion.h1
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8 }}
-            className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 leading-tight text-cream"
+            className="font-latienne text-5xl md:text-6xl lg:text-7xl leading-[0.95] mb-3 text-cream"
           >
             {t('activitesPage.header.title')}
           </motion.h1>
@@ -244,7 +245,7 @@ const Activites: React.FC = () => {
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-xl md:text-2xl font-light px-2 text-cream max-w-3xl"
+            className="text-lg md:text-xl text-cream/95 max-w-2xl"
           >
             {t('activitesPage.header.subtitle')}
           </motion.p>
@@ -256,22 +257,22 @@ const Activites: React.FC = () => {
       <section className="py-16">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="font-playfair text-3xl font-bold text-warm-brown mb-4">
+            <h2 className="font-latienne text-4xl text-warm-brown mb-4">
               {t('activitesPage.onSite.title')}
             </h2>
             <p className="text-soft-green text-lg max-w-2xl mx-auto">
               {t('activitesPage.onSite.subtitle')}
             </p>
           </div>
-          <div className="flex flex-wrap justify-center gap-4 mb-8">
+          <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8">
             {actCategories.map((cat: string) => (
               <button
                 key={cat}
                 onClick={() => setSelectedActCat(cat)}
-                className={`cursor-pointer px-4 py-2 rounded-full transition ${
+                className={`cursor-pointer min-h-[44px] px-4 py-2 rounded-md border font-medium transition-colors ${
                   selectedActCat === cat
-                    ? 'bg-savoyard text-cream shadow-lg'
-                    : 'bg-cream text-warm-brown hover:bg-savoyard/10'
+                    ? 'bg-warm-brown border-warm-brown text-cream'
+                    : 'bg-transparent border-warm-brown/20 text-warm-brown hover:border-warm-brown/50'
                 }`}
               >
                 {cat}
@@ -281,7 +282,7 @@ const Activites: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredActs.map((a: ActiviteSurPlace, i: number) => {
               const content = (
-                <div className="bg-cream p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col h-full">
+                <div className="bg-white border border-warm-brown/10 p-6 rounded-xl flex flex-col h-full">
                   <div className="w-14 h-14 bg-savoyard/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
                     <Icone nom={a.icon} className="w-8 h-8 text-savoyard" />
                   </div>
@@ -320,12 +321,12 @@ const Activites: React.FC = () => {
                   </div>
                   <div className="text-center mt-auto">
                     <span
-                      className={`inline-block px-3 py-1 rounded-full text-sm font-medium ${
+                      className={`inline-block text-sm font-semibold ${
                         a.option
-                          ? 'bg-orange-100 text-orange-800'
+                          ? 'text-savoyard'
                           : a.disponibilite
-                            ? 'bg-green-100 text-green-800'
-                            : 'bg-red-100 text-red-800'
+                            ? 'text-soft-green'
+                            : 'text-red-800'
                       }`}
                     >
                       {a.option
@@ -367,22 +368,22 @@ const Activites: React.FC = () => {
       <section id="map-section" className="py-16 bg-soft-green/5">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="font-playfair text-3xl font-bold text-warm-brown mb-4">
+            <h2 className="font-latienne text-4xl text-warm-brown mb-4">
               {t('activitesPage.poiSection.title')}
             </h2>
             <p className="text-soft-green text-lg">
               {t('activitesPage.poiSection.subtitle')}
             </p>
           </div>
-          <div className="flex flex-wrap justify-center gap-4 mb-8">
+          <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8">
             {poiFilters.map((f: Filter) => (
               <button
                 key={f.id}
                 onClick={() => setSelectedPOIFilter(f.id)}
-                className={`cursor-pointer flex items-center space-x-2 px-4 py-2 rounded-full transition ${
+                className={`cursor-pointer min-h-[44px] flex items-center gap-2 px-4 py-2 rounded-md border transition-colors ${
                   selectedPOIFilter === f.id
-                    ? 'bg-savoyard text-cream shadow-lg'
-                    : 'bg-cream text-warm-brown hover:bg-savoyard/10'
+                    ? 'bg-warm-brown border-warm-brown text-cream'
+                    : 'bg-transparent border-warm-brown/20 text-warm-brown hover:border-warm-brown/50'
                 }`}
               >
                 <PastilleCategorie type={f.id} />
@@ -391,13 +392,13 @@ const Activites: React.FC = () => {
             ))}
           </div>
           {/* Carte OSM */}
-          <div className="bg-cream rounded-2xl shadow-lg p-8 mb-8 relative">
+          <div className="bg-white border border-warm-brown/10 rounded-xl p-3 sm:p-4 mb-8 relative">
             <div className="rounded-xl overflow-hidden w-full h-[550px] z-10 relative">
               <MapContainer
                 center={GITE_COORDS}
                 zoom={15}
                 style={{ width: "100%", height: "100%" }}
-                scrollWheelZoom={true}
+                scrollWheelZoom={false}
                 className="rounded-xl"
                 whenReady={() => setMapReady(true)}
               >
@@ -507,6 +508,7 @@ const Activites: React.FC = () => {
                   maxZoom={selectedPOIFilter === 'detente' ? 17 : 16}
                 />
                 <CenterHomeButton />
+                <GestesCarte />
               </MapContainer>
             </div>
           </div>
@@ -521,7 +523,7 @@ const Activites: React.FC = () => {
             }).map((p: POI) => (
               <div
                 key={p.id}
-                className="bg-cream p-6 rounded-xl shadow-md hover:shadow-lg transition-all duration-300"
+                className="bg-white border border-warm-brown/10 p-6 rounded-xl transition-all duration-300"
               >
                 <div className="flex justify-between items-start mb-3 gap-3">
                   <div className="flex items-center gap-2">
@@ -587,7 +589,7 @@ const Activites: React.FC = () => {
       <section className="py-16">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="font-playfair text-3xl font-bold text-warm-brown mb-4">
+            <h2 className="font-latienne text-4xl text-warm-brown mb-4">
               {t('activitesPage.excursionsSection.title')}
             </h2>
             <p className="text-soft-green text-lg">{t('activitesPage.excursionsSection.subtitle')}</p>
@@ -596,7 +598,7 @@ const Activites: React.FC = () => {
             {excursions.map((ex: Excursion, idx: number) => (
               <div
                 key={idx}
-                className="bg-cream rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow"
+                className="bg-white border border-warm-brown/10 rounded-xl overflow-hidden"
                 style={{ animationDelay: `${idx * 0.2}s` }}
               >
                 {ex.image && (

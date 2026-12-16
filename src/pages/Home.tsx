@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from "framer-motion";
 import {
+  MapPin,
   Gamepad2,
   Castle,
   Waves,
@@ -20,6 +21,7 @@ import Icone from '../components/Icone';
 
 // --- ICONES ---
 const iconMap = {
+  MapPin,
   Waves,
   Castle,
   Sparkles,
@@ -74,7 +76,7 @@ const Home = () => {
         jsonLd={jsonLd}
       />
       {/* Bandeau d'accueil : la plage du gîte, avec un zoom très lent (seul effet fort de la page) */}
-      <section className="relative w-full h-[68vh] sm:h-[75vh] overflow-hidden">
+      <section className="relative w-full h-[72svh] min-h-[480px] sm:h-[80vh] overflow-hidden">
         <motion.img
           src={heroLac}
           alt={t('home.hero.alt')}
@@ -84,148 +86,108 @@ const Home = () => {
           transition={{ duration: 14, ease: 'easeOut' }}
           fetchPriority="high"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/30 to-black/55"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/10"></div>
 
-        {/* Texte + bouton superposés (Mobile + Desktop) */}
-        <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 sm:px-6 lg:px-8 z-10 pointer-events-none">
-          <div className="pointer-events-auto flex flex-col items-center justify-center">
-            <motion.h1 
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.8 }}
-              className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 leading-tight text-cream"
-            >
-              {t('home.hero.title')}
-            </motion.h1>
-            <motion.p 
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="text-xl md:text-2xl mb-4 md:mb-6 font-light px-2 text-cream"
-            >
-              {t('home.hero.subtitle')}
-            </motion.p>
-            <motion.p 
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-              className="text-sm sm:text-lg px-2 max-w-2xl mx-auto text-cream"
-            >
-              {t('home.hero.desc')}
-            </motion.p>
-            <motion.p
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.35 }}
-              className="mt-4 inline-block bg-cream/90 text-warm-brown font-semibold px-4 py-1.5 rounded-full text-sm sm:text-base"
-            >
-              {t('home.hero.priceFrom', { prix: PRIX_NUIT.basse })}
-            </motion.p>
-            <motion.div
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-            >
-              <Link
-                to="/reservation"
-                className="mt-4 inline-flex items-center justify-center text-center
-                 bg-savoyard hover:bg-light-savoyard text-cream
-                 px-6 py-3 sm:px-8 sm:py-4 rounded-full
-                 font-semibold text-lg
-                 transition-all duration-300 hover:shadow-xl hover:scale-105"
-              >
-                {t('home.hero.button')}
-              </Link>
-            </motion.div>
+        <div className="absolute inset-x-0 bottom-0 z-10">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 pb-10 sm:pb-16">
+            <div className="max-w-2xl text-cream">
+              <h1 className="font-latienne text-6xl sm:text-7xl lg:text-8xl leading-[0.95] mb-4">
+                {t('home.hero.title')}
+              </h1>
+              <p className="text-xl sm:text-2xl leading-snug mb-8 text-cream/95">
+                {t('home.hero.subtitle')}
+              </p>
+              <div className="flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8">
+                <Link to="/reservation" className="btn btn-primaire text-lg px-7 py-4 self-start">
+                  {t('home.hero.button')}
+                </Link>
+                <p className="hidden sm:block leading-tight">
+                  <span className="block text-lg font-semibold">{t('home.hero.priceFrom', { prix: PRIX_NUIT.basse })}</span>
+                  <span className="text-sm text-cream/85">{t('home.hero.guests')}</span>
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Features Section */}
-      <section className="py-16 bg-cream">
+      {/* Atouts : une bande simple, icône fine + texte */}
+      <section className="border-b border-warm-brown/10">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-10">
+          <ul className="grid grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6 gap-x-4 lg:gap-x-10 gap-y-5 py-6 lg:py-8">
             {features.map((feature: Feature, index: number) => {
-              const Icon = iconMap[feature.icon] || Waves;
+              const Icon = iconMap[feature.icon] || MapPin;
               return (
-                <div key={index} className="flex flex-col items-center text-center">
-                  <div className="w-16 h-16 bg-savoyard/10 rounded-2xl flex items-center justify-center mb-3">
-                    <Icon className="w-9 h-9 text-savoyard" aria-hidden="true" />
-                  </div>
-                  <p className="text-warm-brown font-semibold text-base sm:text-lg leading-snug mt-1">
-                    {feature.text}
-                  </p>
-                </div>
+                <li
+                  key={index}
+                  className="flex items-center gap-3 lg:whitespace-nowrap"
+                >
+                  <Icon className="w-6 h-6 text-savoyard flex-shrink-0" strokeWidth={1.6} aria-hidden="true" />
+                  <span className="text-warm-brown font-medium leading-snug">{feature.text}</span>
+                </li>
               );
             })}
-          </div>
+          </ul>
         </div>
       </section>
 
-      {/* Gallery Preview */}
-      <section className="py-16">
+      {/* Le gîte : titre à gauche, grande photo et deux plus petites */}
+      <section className="py-16 lg:py-24">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="font-playfair text-3xl md:text-4xl font-bold text-warm-brown mb-4">
-              {t('home.gallery.title')}
-            </h2>
-            <p className="text-soft-green text-lg max-w-2xl mx-auto">
-              {t('home.gallery.subtitle')}
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              { src: heroImageSalon, alt: "Salon" },
-              { src: heroImageChambre, alt: "Chambre" },
-              { src: heroExterieurs, alt: "Extérieurs" }
-            ].map((img, i) => (
-              <div
-                key={i}
-                className="relative group overflow-hidden rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300"
-              >
-                <img
-                  src={img.src}
-                  alt={img.alt}
-                  className="w-full aspect-[3/2] object-cover transition-transform duration-500 group-hover:scale-110"
-                  referrerPolicy="no-referrer"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-              </div>
-            ))}
-          </div>
-          <div className="text-center mt-8">
-            <Link
-              to="/le-gite"
-              className="inline-block bg-warm-brown hover:bg-dark-brown text-cream px-6 py-3 rounded-full font-medium transition-colors"
-            >
+          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-8 lg:mb-10">
+            <div className="max-w-xl">
+              <h2 className="font-latienne text-4xl md:text-5xl text-warm-brown mb-3">
+                {t('home.gallery.title')}
+              </h2>
+              <p className="text-soft-green text-lg leading-relaxed">
+                {t('home.gallery.subtitle')}
+              </p>
+            </div>
+            <Link to="/le-gite" className="lien self-start lg:self-auto">
               {t('home.gallery.button')}
             </Link>
           </div>
+          <Link to="/le-gite" className="grid grid-cols-2 lg:grid-cols-3 lg:grid-rows-2 gap-3 sm:gap-4 lg:h-[560px]" aria-label={t('home.gallery.button')}>
+            <img
+              src={heroImageSalon}
+              alt={t('home.gallery.altSalon')}
+              className="col-span-2 lg:row-span-2 w-full h-full aspect-[3/2] lg:aspect-auto object-cover rounded-xl"
+              loading="lazy"
+            />
+            <img
+              src={heroImageChambre}
+              alt={t('home.gallery.altChambre')}
+              className="w-full h-full aspect-[4/3] lg:aspect-auto object-cover rounded-xl"
+              loading="lazy"
+            />
+            <img
+              src={heroExterieurs}
+              alt={t('home.gallery.altJardin')}
+              className="w-full h-full aspect-[4/3] lg:aspect-auto object-cover rounded-xl"
+              loading="lazy"
+            />
+          </Link>
         </div>
       </section>
 
       {/* Vos hôtes */}
-      <section className="py-16 bg-cream">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
-          <div className="flex flex-col sm:flex-row items-center gap-8 sm:gap-12">
+      <section className="py-16 lg:py-24 border-t border-warm-brown/10">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-12 gap-8 md:gap-12 items-center">
             <img
               src={photoHotes}
               alt={t('home.hosts.alt')}
-              className="w-40 h-40 sm:w-48 sm:h-48 rounded-full object-cover object-[center_30%] shadow-lg border-4 border-white flex-shrink-0"
+              className="md:col-span-4 w-full max-w-[260px] md:max-w-none aspect-square rounded-xl object-cover object-[center_30%]"
               loading="lazy"
             />
-            <div className="text-center sm:text-left">
-              <h2 className="font-playfair text-3xl md:text-4xl font-bold text-warm-brown mb-3">
+            <div className="md:col-span-7 md:col-start-6">
+              <h2 className="font-latienne text-4xl md:text-5xl text-warm-brown mb-4">
                 {t('home.hosts.title')}
               </h2>
-              <p className="text-soft-green text-lg leading-relaxed mb-5">
+              <p className="text-soft-green text-lg leading-relaxed mb-6 max-w-xl">
                 {t('home.hosts.text')}
               </p>
-              <Link
-                to="/contact"
-                className="inline-block border-2 border-warm-brown/30 text-warm-brown hover:bg-warm-brown hover:text-cream px-6 py-2.5 rounded-full font-medium transition-colors"
-              >
+              <Link to="/contact" className="btn btn-secondaire">
                 {t('home.hosts.button')}
               </Link>
             </div>
@@ -233,72 +195,54 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Activities Preview */}
-      <section className="py-16 bg-soft-green/10">
+      {/* Activités : texte à gauche, liste à droite */}
+      <section className="py-16 lg:py-24 bg-soft-green/10">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="font-playfair text-3xl md:text-4xl font-bold text-warm-brown mb-4">
-              {t('home.activities.title')}
-            </h2>
-            <p className="text-soft-green text-lg max-w-2xl mx-auto">
-              {t('home.activities.subtitle')}
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {activities.map((activity: Activity, index: number) => {
-              const content = (
-                <div
-                  className="bg-cream p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow text-center"
-                >
-                  <div className="w-14 h-14 bg-savoyard/10 rounded-2xl flex items-center justify-center mx-auto mb-3">
-                    <Icone nom={activity.icone} className="w-8 h-8 text-savoyard" />
-                  </div>
-                  <h3 className="font-semibold text-warm-brown mb-3">
-                    {activity.title}
-                  </h3>
-                  {activity.status && (
-                    <div className="flex flex-col items-center gap-2">
-                      <span
-                        className={`inline-block px-3 py-1 rounded-full text-sm font-medium ${
-                          activity.status === 'optionnel'
-                            ? 'bg-orange-100 text-orange-800'
-                            : 'bg-green-100 text-green-800'
-                        }`}
-                      >
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
+            <div className="lg:col-span-5">
+              <h2 className="font-latienne text-4xl md:text-5xl text-warm-brown mb-4">
+                {t('home.activities.title')}
+              </h2>
+              <p className="text-soft-green text-lg leading-relaxed mb-6">
+                {t('home.activities.subtitle')}
+              </p>
+              <Link to="/activites" className="btn btn-primaire hidden lg:inline-flex">
+                {t('home.activities.button')}
+              </Link>
+            </div>
+            <ul className="lg:col-span-7 border-t border-warm-brown/15">
+              {activities.map((activity: Activity, index: number) => {
+                const estVelo = activity.icone === 'velo';
+                const ligne = (
+                  <div className="flex items-center gap-4 py-5">
+                    <Icone nom={activity.icone} className="w-7 h-7 text-savoyard flex-shrink-0" strokeWidth={1.6} />
+                    <div className="flex-1">
+                      <p className="text-lg font-semibold text-warm-brown">{activity.title}</p>
+                      {estVelo && (
+                        <p className="text-sm text-soft-green">{t('activitesPage.onSite.bikeCaution')}</p>
+                      )}
+                    </div>
+                    {activity.status && (
+                      <span className={`text-sm font-semibold ${activity.status === 'optionnel' ? 'text-savoyard' : 'text-soft-green'}`}>
                         {activity.status === 'optionnel'
                           ? t('activitesPage.onSite.optionnel')
                           : t('activitesPage.onSite.compris')}
                       </span>
-                      {(activity.title === 'Vélos' || activity.title === 'Vélo' || activity.title === 'Bikes') && (
-                        <p className="text-xs text-soft-green mt-2">
-                          {t('activitesPage.onSite.bikeCaution')}
-                        </p>
-                      )}
-                    </div>
-                  )}
-                </div>
-              );
-
-              if (activity.title === 'Baignade' || activity.title === 'Swimming') {
-                return (
-                  <Link key={index} to="/activites?poi=detente#map-section">
-                    {content}
-                  </Link>
+                    )}
+                  </div>
                 );
-              }
-
-              return (
-                <div key={index}>
-                  {content}
-                </div>
-              );
-            })}
-          </div>
-          <div className="text-center mt-8">
-            <Link
-              to="/activites"
-              className="inline-block bg-savoyard hover:bg-light-savoyard text-cream px-6 py-3 rounded-full font-medium transition-colors"
-            >
+                return (
+                  <li key={index} className="border-b border-warm-brown/15">
+                    {activity.icone === 'baignade' ? (
+                      <Link to="/activites?poi=detente#map-section" className="block hover:bg-warm-brown/5 transition-colors">
+                        {ligne}
+                      </Link>
+                    ) : ligne}
+                  </li>
+                );
+              })}
+            </ul>
+            <Link to="/activites" className="btn btn-primaire lg:hidden self-start">
               {t('home.activities.button')}
             </Link>
           </div>

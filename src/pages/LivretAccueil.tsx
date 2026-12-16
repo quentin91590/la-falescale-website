@@ -23,6 +23,7 @@ import {
   ChevronRight, House } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
+import GestesCarte from '../components/GestesCarte';
 import { iconeGite } from "../components/marqueursCarte";
 import type { LatLngTuple } from "leaflet";
 import { Link } from "react-router-dom";
@@ -118,7 +119,7 @@ const ImageCarousel = ({ images, altPrefix }: { images: string[], altPrefix: str
   if (!images || images.length === 0) return null;
   if (images.length === 1) {
     return (
-      <div className="w-full aspect-[4/3] rounded-xl overflow-hidden bg-cream shadow-sm border border-savoyard/10 relative">
+      <div className="w-full aspect-[4/3] rounded-xl overflow-hidden bg-white border border-savoyard/10 relative">
         <img src={images[0]} alt={altPrefix} className="w-full h-full object-cover" />
       </div>
     );
@@ -126,7 +127,7 @@ const ImageCarousel = ({ images, altPrefix }: { images: string[], altPrefix: str
 
   return (
     <div 
-      className="relative w-full aspect-[4/3] rounded-xl overflow-hidden group bg-cream shadow-sm border border-savoyard/10"
+      className="relative w-full aspect-[4/3] rounded-xl overflow-hidden group bg-white border border-savoyard/10"
       onTouchStart={onTouchStart}
       onTouchMove={onTouchMove}
       onTouchEnd={onTouchEnd}
@@ -208,7 +209,7 @@ const LivretAccueil = ({ cle }: { cle: string }) => {
           <div className="w-16 h-16 bg-savoyard/10 rounded-full flex items-center justify-center mx-auto mb-4">
             <HeartHandshake className="w-8 h-8 text-savoyard" />
           </div>
-          <h1 className="font-playfair text-3xl md:text-4xl font-bold text-warm-brown mb-3">
+          <h1 className="font-latienne text-4xl md:text-4xl text-warm-brown mb-3">
             {t('livret.welcome.title')}
           </h1>
           <p className="text-soft-green text-lg">
@@ -222,20 +223,20 @@ const LivretAccueil = ({ cle }: { cle: string }) => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.05 }}
-            className="bg-white rounded-2xl p-6 shadow-sm border border-savoyard/10"
+            className="bg-white rounded-xl p-6 border border-savoyard/10"
           >
             <div className="flex items-center gap-3 mb-4">
               <MapPin className="text-savoyard w-6 h-6" />
-              <h2 className="font-playfair text-2xl font-semibold text-warm-brown">{t('livret.localisation.title')}</h2>
+              <h2 className="font-latienne text-3xl font-semibold text-warm-brown">{t('livret.localisation.title')}</h2>
             </div>
             <p className="text-sm text-soft-green mb-4">{t('livret.localisation.desc')}</p>
-            <div className="bg-cream/95 rounded-xl p-4 font-savoyard text-[14px] text-warm-brown shadow-lg mb-6">
+            <div className="bg-white border border-warm-brown/10 rounded-xl p-3 sm:p-4 font-savoyard text-[14px] text-warm-brown mb-6">
               <div className="rounded-xl overflow-hidden w-full h-[300px] relative">
                 <MapContainer
                   center={GITE_COORDS}
                   zoom={16}
                   style={{ width: "100%", height: "100%" }}
-                  scrollWheelZoom={true}
+                  scrollWheelZoom={false}
                   className="rounded-xl"
                 >
                   <TileLayer
@@ -275,7 +276,8 @@ const LivretAccueil = ({ cle }: { cle: string }) => {
                     </Popup>
                   </Marker>
                   <RecenterButton coords={GITE_COORDS} />
-                </MapContainer>
+                  <GestesCarte />
+              </MapContainer>
               </div>
               <div className="text-center mt-6">
                 <button
@@ -285,7 +287,7 @@ const LivretAccueil = ({ cle }: { cle: string }) => {
                       "_blank"
                     );
                   }}
-                  className="bg-savoyard text-cream px-6 py-3 rounded-full font-medium hover:bg-light-savoyard transition-colors text-sm"
+                  className="btn btn-primaire text-sm"
                 >
                   {t("livret.localisation.openGmaps")}
                 </button>
@@ -298,11 +300,11 @@ const LivretAccueil = ({ cle }: { cle: string }) => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="bg-white rounded-2xl p-6 shadow-sm border border-savoyard/10"
+            className="bg-white rounded-xl p-6 border border-savoyard/10"
           >
             <div className="flex items-center gap-3 mb-4">
               <Car className="text-savoyard w-6 h-6" />
-              <h2 className="font-playfair text-2xl font-semibold text-warm-brown">{t('livret.arrivee.title')}</h2>
+              <h2 className="font-latienne text-3xl font-semibold text-warm-brown">{t('livret.arrivee.title')}</h2>
             </div>
             
             <div className="space-y-6 text-soft-green">
@@ -341,11 +343,11 @@ const LivretAccueil = ({ cle }: { cle: string }) => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="bg-white rounded-2xl p-6 shadow-sm border border-savoyard/10"
+            className="bg-white rounded-xl p-6 border border-savoyard/10"
           >
             <div className="flex items-center gap-3 mb-4">
               <Wifi className="text-savoyard w-6 h-6" />
-              <h2 className="font-playfair text-2xl font-semibold text-warm-brown">{t('livret.wifi.title')}</h2>
+              <h2 className="font-latienne text-3xl font-semibold text-warm-brown">{t('livret.wifi.title')}</h2>
             </div>
             <div className="space-y-3">
               <div>
@@ -376,11 +378,11 @@ const LivretAccueil = ({ cle }: { cle: string }) => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className="bg-white rounded-2xl p-6 shadow-sm border border-savoyard/10"
+            className="bg-white rounded-xl p-6 border border-savoyard/10"
           >
             <div className="flex items-center gap-3 mb-4">
               <ShieldCheck className="text-savoyard w-6 h-6" />
-              <h2 className="font-playfair text-2xl font-semibold text-warm-brown">{t('livret.securite.title')}</h2>
+              <h2 className="font-latienne text-3xl font-semibold text-warm-brown">{t('livret.securite.title')}</h2>
             </div>
             
             <div className="space-y-4">
@@ -404,11 +406,11 @@ const LivretAccueil = ({ cle }: { cle: string }) => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
-            className="bg-white rounded-2xl p-6 shadow-sm border border-savoyard/10"
+            className="bg-white rounded-xl p-6 border border-savoyard/10"
           >
             <div className="flex items-center gap-3 mb-4">
               <ListChecks className="text-savoyard w-6 h-6" />
-              <h2 className="font-playfair text-2xl font-semibold text-warm-brown">{t('livret.instructions.title')}</h2>
+              <h2 className="font-latienne text-3xl font-semibold text-warm-brown">{t('livret.instructions.title')}</h2>
             </div>
             
             <div className="space-y-4 text-soft-green">
@@ -439,7 +441,7 @@ const LivretAccueil = ({ cle }: { cle: string }) => {
                   href="https://www.google.com/maps/dir/?api=1&origin=130+Rue+des+Bouchets,+74140+Yvoire&destination=46.368906,6.328321&travelmode=walking"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-warm-brown hover:bg-dark-brown text-cream px-4 py-2 rounded-full font-medium transition-colors text-sm shadow-sm"
+                  className="btn btn-secondaire text-sm py-2"
                 >
                   <MapPin className="inline w-4 h-4 mr-1 -mt-0.5" aria-hidden="true" />{t('livret.instructions.poubellesBtn')}
                 </a>
@@ -452,11 +454,11 @@ const LivretAccueil = ({ cle }: { cle: string }) => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5 }}
-            className="bg-white rounded-2xl p-6 shadow-sm border border-savoyard/10"
+            className="bg-white rounded-xl p-6 border border-savoyard/10"
           >
             <div className="flex items-center gap-3 mb-4">
               <ShoppingBag className="text-savoyard w-6 h-6" />
-              <h2 className="font-playfair text-2xl font-semibold text-warm-brown">{t('livret.commerces.title')}</h2>
+              <h2 className="font-latienne text-3xl font-semibold text-warm-brown">{t('livret.commerces.title')}</h2>
             </div>
             
             <div className="bg-cream p-4 rounded-xl flex flex-col md:flex-row gap-4">
@@ -467,7 +469,7 @@ const LivretAccueil = ({ cle }: { cle: string }) => {
                   href="https://www.google.com/maps/dir/?api=1&origin=130+Rue+des+Bouchets,+74140+Yvoire&destination=54+Rue+des+Terroz,+74140+Yvoire&travelmode=walking"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block bg-warm-brown text-cream px-4 py-2 rounded-full text-xs font-medium hover:bg-dark-brown transition-colors"
+                  className="btn btn-secondaire text-sm py-2"
                 >
                   <MapPin className="inline w-4 h-4 mr-1 -mt-0.5" aria-hidden="true" />Itinéraire à pied
                 </a>
@@ -494,9 +496,9 @@ const LivretAccueil = ({ cle }: { cle: string }) => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6 }}
-            className="bg-white rounded-2xl p-6 shadow-sm border border-savoyard/10"
+            className="bg-white rounded-xl p-6 border border-savoyard/10"
           >
-            <h2 className="font-playfair text-2xl font-semibold text-warm-brown mb-4">{t('livret.equipements.title')}</h2>
+            <h2 className="font-latienne text-3xl font-semibold text-warm-brown mb-4">{t('livret.equipements.title')}</h2>
             
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="bg-cream p-4 rounded-xl text-center">
@@ -522,11 +524,11 @@ const LivretAccueil = ({ cle }: { cle: string }) => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.7 }}
-            className="bg-white rounded-2xl p-6 shadow-sm border border-savoyard/10"
+            className="bg-white rounded-xl p-6 border border-savoyard/10"
           >
             <div className="flex items-center gap-3 mb-4">
               <Phone className="text-savoyard w-6 h-6" />
-              <h2 className="font-playfair text-2xl font-semibold text-warm-brown">{t('livret.contacts.title')}</h2>
+              <h2 className="font-latienne text-3xl font-semibold text-warm-brown">{t('livret.contacts.title')}</h2>
             </div>
             
             <div className="space-y-4">

@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { motion } from 'framer-motion';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
+import GestesCarte from '../components/GestesCarte';
 import { iconeGite } from "../components/marqueursCarte";
 import { Bus, Car, Train, Plane, Ship, Clock, Phone, Navigation, House } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -88,14 +89,14 @@ const Acces = () => {
             referrerPolicy="no-referrer"
             fetchPriority="high"
           />
-          <div className="absolute inset-0 bg-black/40"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-black/10"></div>
         </div>
-        <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 sm:px-6 lg:px-8 z-10">
+        <div className="absolute inset-0 container mx-auto flex flex-col items-start justify-end text-left px-4 sm:px-6 lg:px-8 pb-8 sm:pb-12 z-10">
           <motion.h1
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8 }}
-            className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 leading-tight text-cream"
+            className="font-latienne text-5xl md:text-6xl lg:text-7xl leading-[0.95] mb-3 text-cream"
           >
             {t("accesPage.header.title")}
           </motion.h1>
@@ -103,7 +104,7 @@ const Acces = () => {
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-xl md:text-2xl font-light px-2 text-cream max-w-3xl"
+            className="text-lg md:text-xl text-cream/95 max-w-2xl"
           >
             {t("accesPage.header.subtitle")}
           </motion.p>
@@ -114,20 +115,20 @@ const Acces = () => {
       <section className="py-16">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="font-playfair text-3xl font-bold text-warm-brown mb-4">
+            <h2 className="font-latienne text-4xl text-warm-brown mb-4">
               {t("accesPage.localisation.title")}
             </h2>
             <p className="text-soft-green text-lg">
               {t("accesPage.localisation.desc")}
             </p>
           </div>
-          <div className="bg-cream/95 rounded-xl p-4 font-savoyard text-[14px] text-warm-brown shadow-lg">
+          <div className="bg-white border border-warm-brown/10 rounded-xl p-3 sm:p-4 font-savoyard text-[14px] text-warm-brown">
             <div className="rounded-xl overflow-hidden w-full h-[400px] relative">
               <MapContainer
                 center={GITE_COORDS}
                 zoom={16}
                 style={{ width: "100%", height: "100%" }}
-                scrollWheelZoom={true}
+                scrollWheelZoom={false}
                 className="rounded-xl"
               >
                 <TileLayer
@@ -168,12 +169,13 @@ const Acces = () => {
 
                 </Marker>
                 <RecenterButton coords={GITE_COORDS} />
+                <GestesCarte />
               </MapContainer>
             </div>
             <div className="text-center mt-6">
               <button
                 onClick={openGoogleMaps}
-                className="bg-savoyard text-cream px-6 py-3 rounded-full font-medium hover:bg-light-savoyard transition-colors"
+                className="btn btn-primaire"
               >
                 {t("accesPage.localisation.openGmaps")}
               </button>
@@ -186,7 +188,7 @@ const Acces = () => {
       <section className="py-16 bg-soft-green/5">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="font-playfair text-3xl font-bold text-warm-brown mb-4">
+            <h2 className="font-latienne text-4xl text-warm-brown mb-4">
               {t("accesPage.transport.title")}
             </h2>
           </div>
@@ -244,7 +246,7 @@ const Acces = () => {
       <section className="py-16">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="font-playfair text-3xl font-bold text-warm-brown mb-4">
+            <h2 className="font-latienne text-4xl text-warm-brown mb-4">
               {t("accesPage.distances.title")}
             </h2>
           </div>
@@ -252,7 +254,7 @@ const Acces = () => {
             {distances.map((destination, index) => (
               <div
                 key={index}
-                className="bg-cream p-5 rounded-xl shadow-sm border border-savoyard/5 hover:shadow-md transition-all animate-slide-up"
+                className="bg-white p-5 rounded-xl border border-savoyard/5 transition-all"
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
                 <div className="flex justify-between items-center mb-4">
@@ -282,7 +284,7 @@ const Acces = () => {
       <section className="py-16 bg-warm-brown text-cream">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="font-playfair text-3xl font-bold mb-4">
+            <h2 className="font-latienne text-4xl mb-4">
               {t("accesPage.infos.title")}
             </h2>
           </div>
@@ -314,7 +316,7 @@ const Acces = () => {
               <p className="text-cream/80 mb-4">{t("accesPage.infos.helpBlock.desc")}</p>
               <Link
                 to="/contact"
-                className="inline-block bg-savoyard hover:bg-light-savoyard text-cream px-6 py-3 rounded-full font-medium transition-colors"
+                className="btn btn-primaire"
               >
                 {t("accesPage.infos.helpBlock.contactBtn")}
               </Link>
@@ -328,7 +330,7 @@ const Acces = () => {
 
 function TransportCard({ Icon, title, list, linkText, link, link2Text, link2, extraText }: any) {
   return (
-    <div className="flex flex-col bg-cream p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow animate-slide-up h-full min-h-[380px]">
+    <div className="flex flex-col bg-white border border-warm-brown/10 p-6 rounded-xl h-full min-h-[380px]">
       <div className="w-16 h-16 bg-savoyard/10 rounded-full flex items-center justify-center mx-auto mb-4">
         <Icon className="w-8 h-8 text-savoyard" />
       </div>

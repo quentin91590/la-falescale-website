@@ -5,6 +5,15 @@ import { PRIX_NUIT } from './tarifs';
 const resources = {
   fr: {
     translation: {
+      barreReservation: {
+        aPartirDe: "À partir de",
+        prix: "{{prix}} € la nuit",
+        bouton: "Voir les dates"
+      },
+      carte: {
+        cliquerPourZoomer: "Cliquez sur la carte pour zoomer, ou utilisez Ctrl + molette",
+        deuxDoigts: "Utilisez deux doigts pour déplacer la carte"
+      },
       // Navigation / Menu (toujours label à la racine)
       accueil: 'Accueil',
       gite: 'Le Gîte',
@@ -203,6 +212,7 @@ const resources = {
           desc: "Gîte de charme à Yvoire, pour 2 à 4 personnes, à 100m de la plage",
           button: "Voir les disponibilités",
           priceFrom: "Dès {{prix}} € la nuit",
+          guests: "pour 2 à 4 personnes",
           alt: "Le lac Léman vu de la plage, à 100 m du gîte La Falescale"
         },
         hosts: {
@@ -222,7 +232,10 @@ const resources = {
         gallery: {
           title: "Découvrez notre gîte",
           subtitle: "Un cadre authentique et chaleureux à Yvoire au bord du lac Léman",
-          button: "Voir plus de photos"
+          button: "Voir toutes les photos",
+          altSalon: "Le salon du gîte, canapé blanc et touches de rouge",
+          altChambre: "La chambre avec lit double",
+          altJardin: "Table dressée dans le jardin"
         },
         activities: {
           title: "Nos activités",
@@ -474,11 +487,12 @@ const resources = {
       contactPage: {
         hosts: {
           names: "Quentin & Taïna",
+          role: "Vos hôtes, sur place à Yvoire",
           welcome: "Nous avons hâte de vous accueillir à Yvoire !"
         },
         header: {
           title: "Contact",
-          subtitle: "Nous sommes là pour vous accompagner dans l'organisation de votre séjour et répondre à toutes vos questions"
+          subtitle: "Une question sur le gîte, vos dates ou la région ? Appelez-nous, écrivez-nous sur WhatsApp ou par e-mail : nous répondons vite."
         },
         info: {
           title: "Nos coordonnées",
@@ -495,18 +509,23 @@ const resources = {
             title: "Téléphone / WhatsApp",
             response: "Réponse rapide"
           },
-          social: { title: "Suivez-nous" }
+          social: { title: "Suivez-nous" },
+          whatsappAction: "Écrire sur WhatsApp",
+          directions: "Itinéraire"
         },
         form: {
           title: "Envoyez-nous un message",
+          subtitle: "Pour une demande de réservation, indiquez vos dates : nous vérifions et vous répondons sous 24 h.",
+          stay: "Votre séjour",
+          sending: "Envoi en cours…",
           name: "Nom complet *",
           namePlaceholder: "Votre nom",
           email: "Email *",
           emailPlaceholder: "votre@email.com",
           phone: "Téléphone / WhatsApp",
           phonePlaceholder: "+33 6 12 34 56 78",
-          arrival: "Date d'arrivée souhaitée",
-          departure: "Date de départ souhaitée",
+          arrival: "Arrivée",
+          departure: "Départ",
           message: "Message (facultatif)",
           messagePlaceholder: "Parlez-nous de votre projet de séjour, vos questions, besoins spécifiques...",
           send: "Envoyer le message",
@@ -699,6 +718,15 @@ livret: {
   },
   en: {
     translation: {
+      barreReservation: {
+        aPartirDe: "From",
+        prix: "€{{prix}} per night",
+        bouton: "See dates"
+      },
+      carte: {
+        cliquerPourZoomer: "Click the map to zoom, or use Ctrl + scroll",
+        deuxDoigts: "Use two fingers to move the map"
+      },
       // Header/Footer navigation
       accueil: 'Home',
       gite: 'The Guest apartment',
@@ -895,6 +923,7 @@ livret: {
           desc: "Charming guest apartment in Yvoire for 2 to 4 guests, 100m from the beach",
           button: "Check availability",
           priceFrom: "From €{{prix}} per night",
+          guests: "for 2 to 4 guests",
           alt: "Lake Geneva seen from the beach, 100 m from La Falescale"
         },
         hosts: {
@@ -914,7 +943,10 @@ livret: {
         gallery: {
           title: "Discover our guest apartment",
           subtitle: "An authentic and warm setting in Yvoire for your lakeside holiday",
-          button: "See more photos"
+          button: "See all photos",
+          altSalon: "The living room, white sofa with touches of red",
+          altChambre: "The bedroom with a double bed",
+          altJardin: "A table set in the garden"
         },
         activities: {
           title: "Our activities",
@@ -1164,11 +1196,12 @@ livret: {
       contactPage: {
         hosts: {
           names: "Quentin & Taïna",
+          role: "Your hosts, living on site in Yvoire",
           welcome: "We look forward to welcoming you to Yvoire!"
         },
         header: {
           title: "Contact",
-          subtitle: "We are here to help organize your stay and answer all your questions"
+          subtitle: "A question about the apartment, your dates or the area? Call us, message us on WhatsApp or by email: we reply quickly."
         },
         info: {
           title: "Contact details",
@@ -1185,18 +1218,23 @@ livret: {
             title: "Phone / WhatsApp",
             response: "Quick reply"
           },
-          social: { title: "Follow us" }
+          social: { title: "Follow us" },
+          whatsappAction: "Message on WhatsApp",
+          directions: "Directions"
         },
         form: {
           title: "Send us a message",
+          subtitle: "For a booking request, add your dates: we check them and reply within 24 hours.",
+          stay: "Your stay",
+          sending: "Sending…",
           name: "Full name *",
           namePlaceholder: "Your name",
           email: "Email *",
           emailPlaceholder: "your@email.com",
           phone: "Phone",
           phonePlaceholder: "+1 555 123 4567",
-          arrival: "Desired arrival date",
-          departure: "Desired departure date",
+          arrival: "Arrival",
+          departure: "Departure",
           message: "Message (optional)",
           messagePlaceholder: "Tell us about your project, your questions or special needs...",
           send: "Send message",

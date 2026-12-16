@@ -155,3 +155,27 @@ html { caret-color: #a62c28; scrollbar-color: #a62c28 #fdf5e6; }
 @media (min-width: 768px) {
   .rdp-root { --rdp-day-width: 38px; --rdp-day-height: 38px; --rdp-day_button-width: 36px; --rdp-day_button-height: 36px; }
 }
+
+/* ---- Boutons et liens : formes nettes, petit arrondi (plus de pilules) ---- */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 min-h-[44px]
+      font-semibold text-base leading-none transition-colors duration-200 cursor-pointer
+      disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+  .btn-primaire { @apply bg-savoyard text-cream hover:bg-light-savoyard; }
+  .btn-secondaire { @apply border border-warm-brown/35 text-warm-brown hover:bg-warm-brown hover:text-cream; }
+  .btn-clair { @apply border border-cream/70 text-cream hover:bg-cream hover:text-warm-brown; }
+  .lien {
+    @apply font-semibold text-savoyard underline underline-offset-4 decoration-savoyard/35
+      hover:decoration-savoyard transition-colors;
+  }
+  .champ {
+    @apply w-full rounded-md border border-warm-brown/20 bg-white px-3 py-3 text-warm-brown
+      placeholder:text-warm-brown/45 focus:outline-none focus:border-savoyard focus:ring-1 focus:ring-savoyard;
+  }
+  .etiquette { @apply block text-sm font-semibold text-warm-brown mb-1.5; }
+}
+
+/* Champs d'une ligne : même hauteur pour les dates, les listes et le texte */
+input.champ, select.champ { height: 3rem; }

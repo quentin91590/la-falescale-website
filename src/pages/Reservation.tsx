@@ -156,14 +156,14 @@ const Reservation = () => {
             referrerPolicy="no-referrer"
             fetchPriority="high"
           />
-          <div className="absolute inset-0 bg-black/40"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-black/10"></div>
         </div>
-        <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 sm:px-6 lg:px-8 z-10">
+        <div className="absolute inset-0 container mx-auto flex flex-col items-start justify-end text-left px-4 sm:px-6 lg:px-8 pb-8 sm:pb-12 z-10">
           <motion.h1
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8 }}
-            className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 leading-tight text-cream"
+            className="font-latienne text-5xl md:text-6xl lg:text-7xl leading-[0.95] mb-3 text-cream"
           >
             {t('reservationPage.header.title')}
           </motion.h1>
@@ -171,7 +171,7 @@ const Reservation = () => {
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-xl md:text-2xl font-light px-2 text-cream max-w-3xl"
+            className="text-lg md:text-xl text-cream/95 max-w-2xl"
           >
             {t('reservationPage.header.subtitle')}
           </motion.p>
@@ -183,8 +183,8 @@ const Reservation = () => {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
           <div className="flex flex-col lg:flex-row gap-8 lg:gap-12">
             {/* Formulaire */}
-            <div className="flex-1 bg-cream p-5 sm:p-8 rounded-2xl shadow-lg w-full overflow-hidden">
-              <h2 className="font-playfair text-2xl font-bold text-warm-brown mb-6">
+            <div className="flex-1 bg-white border border-warm-brown/10 p-5 sm:p-8 rounded-xl w-full overflow-hidden">
+              <h2 className="font-latienne text-3xl text-warm-brown mb-6">
                 {t('reservationPage.form.title')}
               </h2>
               <p className="text-soft-green mb-6">
@@ -286,7 +286,7 @@ const Reservation = () => {
                 <button
                   type="button"
                   onClick={handleBookingRequest}
-                  className="w-full bg-savoyard hover:bg-light-savoyard text-cream py-3 px-6 rounded-lg font-semibold transition-colors flex items-center justify-center space-x-2"
+                  className="btn btn-primaire w-full"
                 >
                   <Mail className="w-5 h-5" />
                   <span>{t('reservationPage.form.send')}</span>
@@ -308,8 +308,8 @@ const Reservation = () => {
 
             {/* Réservation directe */}
             <div className="w-full lg:w-1/3 lg:max-w-sm flex-shrink-0 space-y-6">
-              <div className="bg-cream p-6 sm:p-8 rounded-2xl shadow-lg">
-                <h3 className="font-playfair text-xl font-bold text-warm-brown mb-4">
+              <div className="bg-white border border-warm-brown/10 p-6 sm:p-8 rounded-xl">
+                <h3 className="font-latienne text-xl text-warm-brown mb-4">
                   {t('reservationPage.direct.title')}
                 </h3>
                 <p className="text-soft-green mb-6">
@@ -318,15 +318,15 @@ const Reservation = () => {
                 <div className="space-y-4">
                   <button
                     onClick={openAirbnb}
-                    className="block w-full border-2 border-warm-brown/30 text-warm-brown bg-white py-3 px-6 rounded-lg font-semibold text-center hover:bg-warm-brown hover:text-cream transition-colors cursor-pointer"
+                    className="btn btn-secondaire w-full bg-white"
                   >
                     {t('reservationPage.direct.airbnb')}
                   </button>
                 </div>
               </div>
 
-              <div className="bg-cream p-8 rounded-2xl shadow-lg">
-                <h3 className="font-playfair text-xl font-bold text-warm-brown mb-4">
+              <div className="bg-white border border-warm-brown/10 p-8 rounded-xl">
+                <h3 className="font-latienne text-xl text-warm-brown mb-4">
                   {t('reservationPage.capacity.title')}
                 </h3>
                 <div className="grid grid-cols-2 gap-4 text-center">
@@ -351,7 +351,7 @@ const Reservation = () => {
       <section className="py-16 bg-soft-green/10">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="font-playfair text-3xl font-bold text-warm-brown mb-4">
+            <h2 className="font-latienne text-4xl text-warm-brown mb-4">
               {t('reservationPage.tarifsTitle')}
             </h2>
             <p className="text-soft-green text-lg">
@@ -362,7 +362,7 @@ const Reservation = () => {
             {tarifs.map((tarif, index) => (
               <div
                 key={index}
-                className="bg-cream p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow animate-slide-up"
+                className="bg-white border border-warm-brown/10 p-6 rounded-xl"
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
                 <h3 className="font-semibold text-warm-brown text-center mb-2">{tarif.saison}</h3>
@@ -389,13 +389,13 @@ const Reservation = () => {
       <section id="conditions" className="py-16 scroll-mt-24">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="font-playfair text-3xl font-bold text-warm-brown mb-4">
+            <h2 className="font-latienne text-4xl text-warm-brown mb-4">
               {t('reservationPage.conditionsTitle')}
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
             {conditions.map((condition, index) => (
-              <div key={index} className="bg-cream p-6 rounded-xl shadow-md text-center animate-slide-up">
+              <div key={index} className="bg-white border border-warm-brown/10 p-6 rounded-xl text-center">
                 {getIcon(condition.icon)}
                 <h3 className="font-semibold text-warm-brown mb-2">{condition.title}</h3>
                 <p className="text-sm text-soft-green">{condition.detail}</p>
@@ -403,7 +403,7 @@ const Reservation = () => {
             ))}
           </div>
           <div className="max-w-3xl mx-auto mt-12 bg-cream p-8 rounded-xl">
-            <h3 className="font-playfair text-xl font-bold text-warm-brown mb-4">
+            <h3 className="font-latienne text-xl text-warm-brown mb-4">
               {t('reservationPage.cancellationTitle')}
             </h3>
             <ul className="space-y-2 text-soft-green">

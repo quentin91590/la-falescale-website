@@ -100,14 +100,14 @@ const LeGite = () => {
             referrerPolicy="no-referrer"
             fetchPriority="high"
           />
-          <div className="absolute inset-0 bg-black/40"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-black/10"></div>
         </div>
-        <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 sm:px-6 lg:px-8 z-10">
+        <div className="absolute inset-0 container mx-auto flex flex-col items-start justify-end text-left px-4 sm:px-6 lg:px-8 pb-8 sm:pb-12 z-10">
           <motion.h1
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8 }}
-            className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 leading-tight text-cream"
+            className="font-latienne text-5xl md:text-6xl lg:text-7xl leading-[0.95] mb-3 text-cream"
           >
             {t('leGite.header.title')}
           </motion.h1>
@@ -115,7 +115,7 @@ const LeGite = () => {
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-xl md:text-2xl font-light px-2 text-cream max-w-3xl"
+            className="text-lg md:text-xl text-cream/95 max-w-2xl"
           >
             {t('leGite.header.desc')}
           </motion.p>
@@ -126,8 +126,8 @@ const LeGite = () => {
       {/* Ambiance Authentique */}
       <section className="py-16">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl text-center">
-            <div className="animate-slide-in">
-              <h2 className="font-playfair text-3xl font-bold text-warm-brown mb-6">
+            <div className="">
+              <h2 className="font-latienne text-4xl text-warm-brown mb-6">
                 {t('leGite.ambiance.title')}
               </h2>
               <div className="space-y-4 text-soft-green leading-relaxed text-left">
@@ -174,7 +174,7 @@ const LeGite = () => {
       <section className="py-16 bg-soft-green/5">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="font-playfair text-3xl font-bold text-warm-brown mb-4">
+            <h2 className="font-latienne text-4xl text-warm-brown mb-4">
               {t('leGite.plan.title')}
             </h2>
             <p className="text-soft-green text-lg">
@@ -184,7 +184,7 @@ const LeGite = () => {
 
           <div className="max-w-4xl mx-auto flex justify-center">
             <div 
-              className="bg-cream p-4 rounded-2xl shadow-lg inline-block relative group cursor-pointer"
+              className="bg-white border border-warm-brown/10 p-4 rounded-xl inline-block relative group cursor-pointer"
               onClick={() => setIsPlanOpen(true)}
             >
               <img
@@ -195,7 +195,7 @@ const LeGite = () => {
                 loading="lazy"
               />
               <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/10 rounded-2xl">
-                <div className="bg-white/80 text-warm-brown px-4 py-2 rounded-full flex items-center gap-2 font-medium shadow-md">
+                <div className="bg-cream text-warm-brown px-4 py-2.5 rounded-md flex items-center gap-2 font-semibold">
                   <ZoomIn size={20} />
                   <span>Cliquez pour zoomer</span>
                 </div>
@@ -248,7 +248,7 @@ const LeGite = () => {
       <section className="py-16">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="font-playfair text-3xl font-bold text-warm-brown mb-4">
+            <h2 className="font-latienne text-4xl text-warm-brown mb-4">
               {t('leGite.interieurs.title')}
             </h2>
             <p className="text-soft-green text-lg">
@@ -261,7 +261,7 @@ const LeGite = () => {
               return (
                 <div
                   key={index}
-                  className="bg-cream p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow text-center animate-slide-up"
+                  className="bg-white border border-warm-brown/10 p-6 rounded-xl text-center"
                   style={{ animationDelay: `${index * 0.1}s` }}
                 >
                   <Icon className="w-8 h-8 text-savoyard mx-auto mb-4" />
@@ -282,7 +282,7 @@ const LeGite = () => {
       <section className="py-16 bg-savoyard/5">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="font-playfair text-3xl font-bold text-warm-brown mb-4">
+            <h2 className="font-latienne text-4xl text-warm-brown mb-4">
               {t('leGite.exterieurs.title')}
             </h2>
             <p className="text-soft-green text-lg">
@@ -295,7 +295,7 @@ const LeGite = () => {
               return (
                 <div
                   key={index}
-                  className="bg-cream p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow text-center animate-slide-up"
+                  className="bg-white border border-warm-brown/10 p-6 rounded-xl text-center"
                   style={{ animationDelay: `${index * 0.1}s` }}
                 >
                   <Icon className="w-8 h-8 text-savoyard mx-auto mb-4" />
@@ -316,7 +316,7 @@ const LeGite = () => {
       <section className="py-16">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="font-playfair text-3xl font-bold text-warm-brown mb-4">
+            <h2 className="font-latienne text-4xl text-warm-brown mb-4">
               {t('leGite.galerie.title')}
             </h2>
             <p className="text-soft-green text-lg">
@@ -327,7 +327,7 @@ const LeGite = () => {
             {galerie.map((photo, index) => (
               <div
                 key={index}
-                className="relative group overflow-hidden rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 animate-slide-up"
+                className="relative group overflow-hidden rounded-xl transition-all duration-300"
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
                 <img
