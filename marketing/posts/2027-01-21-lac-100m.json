@@ -1,0 +1,66 @@
+{
+  "id": "2027-01-21-lac-100m",
+  "date": "2027-01-21",
+  "heure": "18:00",
+  "statut": "planifie",
+  "pilier": "lac-nature",
+  "sujet": "Les plages autour du gîte",
+  "legende": "L'eau à 100 mètres. Et trois plages à choisir selon l'humeur du jour.\n\nLa Garritte, juste en contrebas du gîte : galets et pelouse. La plage de Rovorée, plus discrète, au bout d'une balade en forêt. Et Excenevex, à 4 km, avec son sable fin et ses dunes, une rareté au bord d'un lac.\n\nEn janvier, on y vient pour marcher au bord de l'eau. Dès les beaux jours, pour se baigner : masque de snorkeling et vélos sont inclus au gîte, kayak et paddle sur demande.\n\nRéservation : lien en bio.\n\nEN: Three beaches around La Falescale, the closest one just 100 m away.",
+  "hashtags": [
+    "yvoire",
+    "lacleman",
+    "hautesavoie",
+    "plage",
+    "excenevex",
+    "lakegeneva",
+    "baignade",
+    "paddle",
+    "chablais",
+    "nature"
+  ],
+  "slides": [
+    {
+      "modele": "photo-titre",
+      "photo": "lac-plage-rochers.jpg",
+      "titre": "L'eau à 100 mètres",
+      "sous_titre": "Trois plages à choisir selon l'humeur du jour.",
+      "cadrage": "50% 55%"
+    },
+    {
+      "modele": "liste",
+      "fond": "lac",
+      "titre": "Nos trois plages",
+      "illustration": "vague",
+      "elements": [
+        {
+          "repere": "100 m",
+          "texte": "La Garritte<small>galets et pelouse, juste en contrebas</small>"
+        },
+        {
+          "repere": "1,7 km",
+          "texte": "Plage de Rovorée<small>discrète, au bout d'une balade en forêt</small>"
+        },
+        {
+          "repere": "4,4 km",
+          "texte": "Excenevex<small>sable fin et dunes</small>"
+        }
+      ]
+    },
+    {
+      "modele": "texte-illustre",
+      "fond": "sable",
+      "illustration": "velo",
+      "titre": "Inclus au gîte",
+      "texte": "Un masque de snorkeling et deux vélos adultes. Kayak et paddle sur demande."
+    },
+    {
+      "modele": "reserver",
+      "fond": "savoyard",
+      "titre": "L'été se prépare maintenant"
+    }
+  ],
+  "canaux": [
+    "instagram",
+    "google"
+  ]
+}

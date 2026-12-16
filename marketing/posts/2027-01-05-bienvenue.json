@@ -1,0 +1,66 @@
+{
+  "id": "2027-01-05-bienvenue",
+  "date": "2027-01-05",
+  "heure": "18:00",
+  "statut": "planifie",
+  "pilier": "gite",
+  "sujet": "Présentation du gîte",
+  "legende": "Bienvenue à La Falescale, notre gîte aux portes d'Yvoire.\n\nUn appartement de 50 m² de plain-pied, pour 2 à 4 personnes, dans une maison des années 60 entourée d'un jardin fleuri. La cité médiévale est à quelques minutes à pied, la plage à 100 m.\n\nSur ce compte, on vous emmène surtout dehors : l'histoire d'Yvoire, le lac, les balades et les bonnes idées de saison. Le gîte, c'est votre point de départ.\n\nRéservation : lien en bio.\n\nEN: Welcome to La Falescale, a quiet holiday flat for 2 to 4 guests at the gates of medieval Yvoire, 100 m from Lake Geneva.",
+  "hashtags": [
+    "yvoire",
+    "lacleman",
+    "hautesavoie",
+    "lakegeneva",
+    "gite",
+    "plusbeauxvillagesdefrance",
+    "escapadeenfrance",
+    "weekendgeneve",
+    "chablais",
+    "slowtravel"
+  ],
+  "slides": [
+    {
+      "modele": "photo-titre",
+      "photo": "maison-jardin-lac.jpg",
+      "titre": "Bienvenue à La&nbsp;Falescale",
+      "sous_titre": "Un gîte au calme, aux portes d'Yvoire, à 100 m du Léman.",
+      "cadrage": "50% 40%"
+    },
+    {
+      "modele": "photo-texte",
+      "photo": "salon-2.jpg",
+      "fond": "papier",
+      "titre": "Un salon lumineux",
+      "texte": "20 m², canapé convertible, livres, jeux de société et console rétro."
+    },
+    {
+      "modele": "photo-texte",
+      "photo": "chambre.jpg",
+      "fond": "papier",
+      "titre": "Des nuits au calme",
+      "texte": "Un lit double, ou deux lits simples si vous préférez."
+    },
+    {
+      "modele": "photo-texte",
+      "photo": "jardin-table.jpg",
+      "fond": "papier",
+      "titre": "Le jardin fleuri",
+      "texte": "Une table dehors, un barbecue, et des rosiers aux beaux jours."
+    },
+    {
+      "modele": "photo-titre",
+      "photo": "lac-plage-rochers.jpg",
+      "titre": "Le lac à 100 m",
+      "sous_titre": "Par le parc des Bouchets, jusqu'à la plage de la Garritte.",
+      "cadrage": "50% 60%"
+    },
+    {
+      "modele": "reserver",
+      "fond": "savoyard"
+    }
+  ],
+  "canaux": [
+    "instagram",
+    "google"
+  ]
+}

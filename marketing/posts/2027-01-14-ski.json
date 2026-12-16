@@ -1,0 +1,70 @@
+{
+  "id": "2027-01-14-ski",
+  "date": "2027-01-14",
+  "heure": "18:00",
+  "statut": "planifie",
+  "pilier": "pratique",
+  "sujet": "Camp de base pour skier",
+  "legende": "Skier le jour, dormir au bord du lac le soir.\n\nDepuis Yvoire, plusieurs stations sont à moins d'une heure de route. Vous choisissez chaque matin selon la neige et la météo : la Vallée Verte pour une journée en famille, les Portes du Soleil ou le Grand Massif pour les grands domaines.\n\nLe soir, retour au calme du village, loin des bouchons de station. La cuisine équipée est parfaite pour une raclette.\n\nTemps de route indicatifs, à vérifier selon les conditions.\n\nRéservation : lien en bio.\n\nEN: Ski a different resort every day (35 min to 1 h 10 by car), then come back to the calm of Lake Geneva.",
+  "hashtags": [
+    "yvoire",
+    "hautesavoie",
+    "ski",
+    "skihautesavoie",
+    "portesdusoleil",
+    "lesgets",
+    "morzine",
+    "valleeverte",
+    "lacleman",
+    "hiver"
+  ],
+  "slides": [
+    {
+      "modele": "texte-illustre",
+      "fond": "lac",
+      "illustration": "montagne",
+      "titre": "Skier, puis dormir au bord du lac",
+      "texte": "Choisissez votre station chaque matin, selon la neige et la météo."
+    },
+    {
+      "modele": "liste",
+      "fond": "lac",
+      "titre": "Les stations en voiture",
+      "elements": [
+        {
+          "repere": "35 min",
+          "texte": "Les Habères<small>Vallée Verte, idéal en famille</small>"
+        },
+        {
+          "repere": "55 min",
+          "texte": "Les Gets et Morzine<small>Portes du Soleil</small>"
+        },
+        {
+          "repere": "1 h",
+          "texte": "Praz de Lys-Sommand<small>plateau ensoleillé, ski de fond</small>"
+        },
+        {
+          "repere": "1 h 10",
+          "texte": "Samoëns<small>Grand Massif</small>"
+        }
+      ]
+    },
+    {
+      "modele": "photo-texte",
+      "photo": "cuisine.jpg",
+      "fond": "papier",
+      "titre": "Le soir, au chaud",
+      "texte": "Une raclette dans la cuisine équipée, puis le salon cosy.",
+      "cadrage": "50% 50%"
+    },
+    {
+      "modele": "reserver",
+      "fond": "savoyard",
+      "titre": "Votre camp de base d'hiver"
+    }
+  ],
+  "canaux": [
+    "instagram",
+    "google"
+  ]
+}

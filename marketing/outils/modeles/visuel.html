@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "Latienne"; src: url("{{ racine }}/src/assets/latienne-becker-swash-med-italic.ttf"); }
+  @font-face { font-family: "Poppins"; font-weight: 400; src: url("{{ racine }}/marketing/outils/polices/Poppins-Regular.ttf"); }
+  @font-face { font-family: "Poppins"; font-weight: 500; src: url("{{ racine }}/marketing/outils/polices/Poppins-Medium.ttf"); }
+  @font-face { font-family: "Poppins"; font-weight: 700; src: url("{{ racine }}/marketing/outils/polices/Poppins-Bold.ttf"); }
+
+  :root {
+    --fond: #133C4B; --texte: #F3ECE0; --accent: #E3B66E; --doux: rgba(243,236,224,.78);
+  }
+  .fond-lac      { --fond: #133C4B; --texte: #F3ECE0; --accent: #E3B66E; --doux: rgba(243,236,224,.80); }
+  .fond-papier   { --fond: #F3ECE0; --texte: #133C4B; --accent: #A62C28; --doux: rgba(19,60,75,.80); }
+  .fond-savoyard { --fond: #A62C28; --texte: #FBF3E8; --accent: #F3D9A4; --doux: rgba(251,243,232,.86); }
+  .fond-sapin    { --fond: #24473A; --texte: #F1ECDD; --accent: #E3B66E; --doux: rgba(241,236,221,.82); }
+  .fond-sable    { --fond: #E8D3AE; --texte: #1F3440; --accent: #A62C28; --doux: rgba(31,52,64,.82); }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1350px; }
+  body { background: var(--fond); color: var(--texte); font-family: "Poppins", sans-serif; overflow: hidden; }
+  .cadre { position: relative; width: 1080px; height: 1350px; overflow: hidden; }
+
+  .titre { font-family: "Latienne", serif; font-weight: normal; line-height: 1.02; letter-spacing: -0.005em; }
+  .texte { font-size: 36px; line-height: 1.5; color: var(--doux); }
+  .texte p + p { margin-top: 22px; }
+  .texte strong { color: var(--texte); font-weight: 500; }
+
+  .pied { position: absolute; left: 84px; right: 84px; bottom: 64px; display: flex; align-items: baseline; justify-content: space-between; }
+  .marque { font-family: "Latienne", serif; font-size: 44px; color: var(--texte); }
+  .marque small { font-family: "Poppins", sans-serif; font-size: 22px; font-weight: 500; color: var(--doux); margin-left: 16px; letter-spacing: .02em; }
+  .compteur { font-size: 22px; font-weight: 500; color: var(--doux); font-variant-numeric: tabular-nums; }
+
+  .illu { color: var(--accent); }
+  .illu svg { width: 100%; height: 100%; display: block; }
+  .illu .accent { color: var(--accent); }
+
+  /* photo-titre */
+  .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .voile { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,32,41,0) 38%, rgba(10,32,41,.55) 62%, rgba(10,32,41,.92) 100%); }
+  .pt-bloc { position: absolute; left: 84px; right: 84px; bottom: 170px; color: #F6F0E6; }
+  .pt-bloc .titre { font-size: 112px; color: #FBF6EE; }
+  .pt-bloc .sous { margin-top: 26px; font-size: 38px; line-height: 1.4; color: rgba(246,240,230,.9); max-width: 860px; }
+  .sur-photo .marque, .sur-photo .marque small, .sur-photo .compteur { color: rgba(251,246,238,.92); }
+
+  /* photo-texte */
+  .ptx-photo { position: absolute; left: 0; right: 0; top: 0; height: 720px; width: 100%; object-fit: cover; }
+  .ptx-bloc { position: absolute; left: 84px; right: 84px; top: 790px; }
+  .ptx-bloc .titre { font-size: 84px; color: var(--texte); }
+  .ptx-bloc .texte { margin-top: 26px; font-size: 36px; }
+
+  /* zone centrée commune (grand-chiffre, texte-illustre) */
+  .centre { position: absolute; left: 84px; right: 84px; top: 70px; bottom: 170px; display: flex; flex-direction: column; justify-content: center; }
+  .centre .texte { font-size: 38px; margin-top: 30px; }
+
+  /* grand-chiffre */
+  .gc-illu { width: 170px; height: 170px; margin-bottom: 18px; margin-left: -10px; }
+  .gc-chiffre { font-family: "Latienne", serif; font-size: 300px; line-height: 1; color: var(--accent); margin-left: -12px; white-space: nowrap; }
+  .gc-chiffre.long { font-size: 230px; }
+  .gc-titre { font-size: 92px; margin-top: 40px; }
+
+  /* texte-illustre */
+  .centre.milieu { align-items: center; text-align: center; }
+  .ti-illu { width: 380px; height: 380px; margin-bottom: 40px; }
+  .ti-titre { font-size: 96px; max-width: 900px; }
+  .centre.milieu .texte { max-width: 860px; }
+
+  /* liste */
+  .li-tete { position: absolute; left: 84px; right: 84px; top: 110px; display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; }
+  .li-tete .titre { font-size: 92px; max-width: 700px; }
+  .li-illu { width: 170px; height: 170px; flex: none; }
+  .li-lignes { position: absolute; left: 84px; right: 84px; top: {{ 420 if slide.titre|length > 22 else 360 }}px; }
+  .li-ligne { display: grid; grid-template-columns: 250px 1fr; gap: 32px; padding: 30px 0; border-top: 2px solid color-mix(in srgb, var(--texte) 18%, transparent); align-items: baseline; }
+  .li-ligne:last-child { border-bottom: 2px solid color-mix(in srgb, var(--texte) 18%, transparent); }
+  .li-repere { font-size: 40px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .li-texte { font-size: 36px; line-height: 1.4; color: var(--texte); }
+  .li-texte small { display: block; font-size: 28px; color: var(--doux); margin-top: 4px; }
+
+  /* reserver */
+  .rs-bloc { position: absolute; left: 96px; right: 96px; top: 50%; transform: translateY(-56%); text-align: center; }
+  .rs-bloc .titre { font-size: 108px; }
+  .rs-bloc .texte { margin: 34px auto 0; max-width: 820px; font-size: 38px; }
+  .rs-bouton { display: inline-block; margin-top: 64px; padding: 26px 54px; border-radius: 999px; background: var(--texte); color: var(--fond); font-size: 36px; font-weight: 500; }
+  .rs-url { margin-top: 28px; font-size: 28px; color: var(--doux); letter-spacing: .02em; }
+  .rs-voile { position: absolute; inset: 0; background: rgba(12,36,46,.72); }
+</style>
+</head>
+<body class="fond-{{ slide.fond or defaut_fond }}">
+<div class="cadre {% if slide.modele == 'photo-titre' or (slide.modele == 'reserver' and slide.photo) %}sur-photo{% endif %}">
+
+{% if slide.modele == 'photo-titre' %}
+  <img class="photo" src="{{ photo }}" style="object-position: {{ slide.cadrage or '50% 50%' }}">
+  <div class="voile"></div>
+  <div class="pt-bloc">
+    <h1 class="titre">{{ slide.titre | safe }}</h1>
+    {% if slide.sous_titre %}<p class="sous">{{ slide.sous_titre | safe }}</p>{% endif %}
+  </div>
+
+{% elif slide.modele == 'photo-texte' %}
+  <img class="ptx-photo" src="{{ photo }}" style="object-position: {{ slide.cadrage or '50% 50%' }}">
+  <div class="ptx-bloc">
+    <h1 class="titre">{{ slide.titre | safe }}</h1>
+    <div class="texte">{{ slide.texte | safe }}</div>
+  </div>
+
+{% elif slide.modele == 'grand-chiffre' %}
+  <div class="centre">
+    {% if illustration %}<div class="illu gc-illu">{{ illustration | safe }}</div>{% endif %}
+    <div class="gc-chiffre {% if slide.chiffre|length > 4 %}long{% endif %}">{{ slide.chiffre }}</div>
+    <h1 class="titre gc-titre">{{ slide.titre | safe }}</h1>
+    <div class="texte">{{ slide.texte | safe }}</div>
+  </div>
+
+{% elif slide.modele == 'texte-illustre' %}
+  <div class="centre milieu">
+    <div class="illu ti-illu">{{ illustration | safe }}</div>
+    <h1 class="titre ti-titre">{{ slide.titre | safe }}</h1>
+    <div class="texte">{{ slide.texte | safe }}</div>
+  </div>
+
+{% elif slide.modele == 'liste' %}
+  <div class="li-tete">
+    <h1 class="titre">{{ slide.titre | safe }}</h1>
+    {% if illustration %}<div class="illu li-illu">{{ illustration | safe }}</div>{% endif %}
+  </div>
+  <div class="li-lignes">
+    {% for e in slide.elements %}
+    <div class="li-ligne"><div class="li-repere">{{ e.repere }}</div><div class="li-texte">{{ e.texte | safe }}</div></div>
+    {% endfor %}
+  </div>
+
+{% elif slide.modele == 'reserver' %}
+  {% if photo %}<img class="photo" src="{{ photo }}" style="object-position: {{ slide.cadrage or '50% 50%' }}"><div class="rs-voile"></div>{% endif %}
+  <div class="rs-bloc" {% if photo %}style="color:#FBF6EE"{% endif %}>
+    <h1 class="titre">{{ (slide.titre or "Votre escale au bord du Léman") | safe }}</h1>
+    <div class="texte" {% if photo %}style="color:rgba(251,246,238,.9)"{% endif %}>{{ (slide.texte or "Gîte pour 2 à 4 personnes, aux portes d'Yvoire, à 100 m du lac.") | safe }}</div>
+    <div class="rs-bouton" {% if photo %}style="background:#FBF6EE;color:#133C4B"{% endif %}>Réservation : lien en bio</div>
+    <div class="rs-url" {% if photo %}style="color:rgba(251,246,238,.85)"{% endif %}>lafalescale.fr</div>
+  </div>
+{% endif %}
+
+  <div class="pied">
+    <div class="marque">La Falescale<small>Yvoire, lac Léman</small></div>
+    {% if total > 1 %}<div class="compteur">{{ numero }} / {{ total }}</div>{% endif %}
+  </div>
+</div>
+</body>
+</html>

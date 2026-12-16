@@ -1,0 +1,63 @@
+{
+  "id": "2027-01-07-1306",
+  "date": "2027-01-07",
+  "heure": "18:00",
+  "statut": "planifie",
+  "pilier": "patrimoine",
+  "sujet": "Yvoire, forteresse depuis 1306",
+  "legende": "1306 : l'année où Yvoire est devenu une forteresse.\n\nLe comte Amédée V de Savoie fait fortifier ce village posé sur une pointe, entre le Petit Lac et le Grand Lac. Une position idéale pour surveiller le Léman pendant la guerre entre la Savoie et le Dauphiné.\n\nAu XVIe siècle, les Bernois incendient le château, qui restera sans toit pendant 350 ans. En 2006, le village a fêté ses 700 ans. Il fait aujourd'hui partie des Plus Beaux Villages de France.\n\nPortes fortifiées, remparts et ruelles pavées se découvrent à pied, en accès libre, toute l'année.\n\nRéservation : lien en bio.\n\nEN: In 1306, Count Amadeus V of Savoy turned Yvoire into a fortress. Seven centuries later, it is one of the Most Beautiful Villages of France.",
+  "hashtags": [
+    "yvoire",
+    "lacleman",
+    "hautesavoie",
+    "villagemedieval",
+    "plusbeauxvillagesdefrance",
+    "histoire",
+    "savoie",
+    "patrimoine",
+    "lakegeneva",
+    "chablais"
+  ],
+  "slides": [
+    {
+      "modele": "grand-chiffre",
+      "fond": "lac",
+      "chiffre": "1306",
+      "titre": "Yvoire devient forteresse",
+      "texte": "Cette année-là, le comte Amédée V de Savoie fait fortifier le village.",
+      "illustration": "tour"
+    },
+    {
+      "modele": "texte-illustre",
+      "fond": "lac",
+      "illustration": "vague",
+      "titre": "Pourquoi ici&nbsp;?",
+      "texte": "Le village occupe une pointe entre le Petit Lac et le Grand Lac. Idéal pour surveiller le Léman pendant la guerre contre le Dauphiné."
+    },
+    {
+      "modele": "grand-chiffre",
+      "fond": "savoyard",
+      "chiffre": "350",
+      "titre": "ans sans toit",
+      "texte": "Au XVIe siècle, les Bernois incendient le château. Il restera sans toit pendant 350 ans."
+    },
+    {
+      "modele": "grand-chiffre",
+      "fond": "lac",
+      "chiffre": "2006",
+      "titre": "700 ans de fête",
+      "texte": "Le village a célébré ses 700 ans. Il fait partie des Plus Beaux Villages de France.",
+      "illustration": "fleur"
+    },
+    {
+      "modele": "reserver",
+      "fond": "papier",
+      "titre": "Dormir aux portes de l'histoire",
+      "texte": "La Falescale est juste à l'extérieur des remparts : le calme, et le village à pied."
+    }
+  ],
+  "canaux": [
+    "instagram",
+    "google"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "id": "2027-01-26-belle-epoque",
+  "date": "2027-01-26",
+  "heure": "18:00",
+  "statut": "planifie",
+  "pilier": "patrimoine",
+  "sujet": "Les bateaux Belle Époque",
+  "legende": "Des roues à aubes sur le Léman, comme au début du XXe siècle.\n\nLa CGN entretient une flotte de huit bateaux historiques Belle Époque, mis en service entre 1904 et 1927. Les voyages Belle Époque figurent sur la liste des traditions vivantes en Suisse.\n\nÀ la belle saison, des croisières relient chaque jour Genève à Yvoire. Arriver au village par le lac, c'est une entrée en matière inoubliable.\n\nHoraires et saison : sur le site de la CGN.\n\nRéservation : lien en bio.\n\nEN: Historic Belle Époque paddle steamers sail from Geneva to Yvoire every day in the warmer months.",
+  "hashtags": [
+    "yvoire",
+    "lacleman",
+    "hautesavoie",
+    "belleepoque",
+    "cgn",
+    "bateau",
+    "lakegeneva",
+    "geneve",
+    "patrimoine",
+    "croisiere"
+  ],
+  "slides": [
+    {
+      "modele": "texte-illustre",
+      "fond": "lac",
+      "illustration": "bateau",
+      "titre": "Les bateaux Belle Époque",
+      "texte": "Des roues à aubes sur le Léman, comme il y a cent ans."
+    },
+    {
+      "modele": "liste",
+      "fond": "lac",
+      "titre": "À savoir",
+      "elements": [
+        {
+          "repere": "8",
+          "texte": "Bateaux historiques dans la flotte de la CGN"
+        },
+        {
+          "repere": "1904",
+          "texte": "Les premiers mis en service<small>les derniers en 1927</small>"
+        },
+        {
+          "repere": "Tradition",
+          "texte": "Les voyages Belle Époque sont une tradition vivante de Suisse"
+        }
+      ]
+    },
+    {
+      "modele": "texte-illustre",
+      "fond": "sable",
+      "illustration": "vague",
+      "titre": "Rendez-vous au printemps",
+      "texte": "À la belle saison, des croisières relient Genève à Yvoire chaque jour."
+    },
+    {
+      "modele": "reserver",
+      "fond": "savoyard"
+    }
+  ],
+  "canaux": [
+    "instagram",
+    "google"
+  ]
+}

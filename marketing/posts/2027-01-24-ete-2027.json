@@ -1,0 +1,63 @@
+{
+  "id": "2027-01-24-ete-2027",
+  "date": "2027-01-24",
+  "heure": "18:00",
+  "statut": "planifie",
+  "pilier": "pratique",
+  "sujet": "Dates de vacances 2027",
+  "legende": "Vous rêvez déjà de l'été au bord du Léman ?\n\nVoici les dates de vacances 2027 à garder en tête :\n- Pâques à Genève : du 26 mars au 9 avril\n- Pont de l'Ascension : jeudi 6 mai\n- Été en France : à partir du 3 juillet\n- Été à Genève : du 5 juillet au 25 août\n\nSi vous visez juillet ou août, on vous conseille de réserver tôt. Le gîte accueille 2 à 4 personnes, pour 2 nuits minimum.\n\nRéservation : lien en bio.\n\nEN: Planning a summer by Lake Geneva? Here are the 2027 school holiday dates for France and Geneva.",
+  "hashtags": [
+    "yvoire",
+    "lacleman",
+    "hautesavoie",
+    "vacances",
+    "ete2027",
+    "lakegeneva",
+    "gite",
+    "weekendgeneve",
+    "escapadeenfrance",
+    "chablais"
+  ],
+  "slides": [
+    {
+      "modele": "texte-illustre",
+      "fond": "savoyard",
+      "illustration": "soleil",
+      "titre": "Votre été au bord du Léman",
+      "texte": "Les dates de vacances 2027 à garder en tête."
+    },
+    {
+      "modele": "liste",
+      "fond": "papier",
+      "titre": "Vacances 2027",
+      "elements": [
+        {
+          "repere": "26 mars",
+          "texte": "Pâques à Genève<small>jusqu'au 9 avril</small>"
+        },
+        {
+          "repere": "6 mai",
+          "texte": "Pont de l'Ascension"
+        },
+        {
+          "repere": "3 juil.",
+          "texte": "Début de l'été en France"
+        },
+        {
+          "repere": "5 juil.",
+          "texte": "Début de l'été à Genève<small>jusqu'au 25 août</small>"
+        }
+      ]
+    },
+    {
+      "modele": "reserver",
+      "fond": "lac",
+      "titre": "Réservez vos dates",
+      "texte": "Pour 2 à 4 personnes, 2 nuits minimum."
+    }
+  ],
+  "canaux": [
+    "instagram",
+    "google"
+  ]
+}

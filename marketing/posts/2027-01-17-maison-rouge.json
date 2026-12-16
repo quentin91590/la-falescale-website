@@ -1,0 +1,56 @@
+{
+  "id": "2027-01-17-maison-rouge",
+  "date": "2027-01-17",
+  "heure": "18:00",
+  "statut": "planifie",
+  "pilier": "gite",
+  "sujet": "L'histoire de la maison",
+  "legende": "Pourquoi tant de rouge sur notre maison ?\n\nElle a été construite dans les années 60 par la famille Gervais, l'une des premières familles de la région. Son toit à demi-pans a été pensé pour affronter les vents du lac.\n\nLes volets et la charpente rouges rendent hommage aux couleurs du drapeau de la Haute-Savoie. À l'intérieur, on a gardé ces tons rouge et blanc, avec une touche plus joyeuse.\n\nRéservation : lien en bio.\n\nEN: Our 1960s house wears red shutters as a tribute to the colours of the Haute-Savoie flag.",
+  "hashtags": [
+    "yvoire",
+    "hautesavoie",
+    "lacleman",
+    "gite",
+    "architecture",
+    "maisondefamille",
+    "decoration",
+    "dopaminedecor",
+    "chablais",
+    "savoie"
+  ],
+  "slides": [
+    {
+      "modele": "photo-titre",
+      "photo": "maison-facade.jpg",
+      "titre": "Pourquoi tant de rouge&nbsp;?",
+      "sous_titre": "L'histoire de notre maison, en quatre images.",
+      "cadrage": "50% 45%"
+    },
+    {
+      "modele": "photo-texte",
+      "photo": "volets-rouges.jpg",
+      "fond": "papier",
+      "titre": "Un hommage savoyard",
+      "texte": "Volets et charpente rouges rappellent les couleurs du drapeau de la Haute-Savoie."
+    },
+    {
+      "modele": "texte-illustre",
+      "fond": "papier",
+      "illustration": "maison",
+      "titre": "Un toit contre le vent",
+      "texte": "Construite dans les années 60 par la famille Gervais, la maison a un toit à demi-pans, pensé pour les vents du lac."
+    },
+    {
+      "modele": "photo-texte",
+      "photo": "chambre.jpg",
+      "fond": "papier",
+      "titre": "Et à l'intérieur",
+      "texte": "Tons rouge et blanc, avec une touche de Dopamine décor.",
+      "cadrage": "50% 50%"
+    }
+  ],
+  "canaux": [
+    "instagram",
+    "google"
+  ]
+}

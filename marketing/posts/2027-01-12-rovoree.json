@@ -1,0 +1,70 @@
+{
+  "id": "2027-01-12-rovoree",
+  "date": "2027-01-12",
+  "heure": "18:00",
+  "statut": "planifie",
+  "pilier": "lac-nature",
+  "sujet": "Domaine de Rovorée - La Châtaignière",
+  "legende": "24 hectares de nature au bord du Léman, à pied depuis Yvoire.\n\nLe domaine de Rovorée - La Châtaignière est l'un des plus grands espaces naturels ouverts au public sur la rive française du lac. Forêt ancienne, rives sauvages, vieilles bâtisses et vue sur l'eau.\n\nL'accès est libre et gratuit toute l'année, par la voie verte depuis le village. L'hiver, c'est une balade au calme ; l'été, la Châtaignière accueille des expositions.\n\nNotre conseil : de bonnes chaussures, et un thermos de thé chaud.\n\nRéservation : lien en bio.\n\nEN: Rovorée is a free, year-round 24-hectare nature estate on the lake shore, a short walk from Yvoire.",
+  "hashtags": [
+    "yvoire",
+    "lacleman",
+    "hautesavoie",
+    "rovoree",
+    "excenevex",
+    "nature",
+    "randonnee",
+    "balade",
+    "chablais",
+    "lakegeneva",
+    "conservatoiredulittoral"
+  ],
+  "slides": [
+    {
+      "modele": "grand-chiffre",
+      "fond": "sapin",
+      "chiffre": "24 ha",
+      "titre": "de nature au bord du lac",
+      "texte": "Le domaine de Rovorée - La Châtaignière, à pied depuis Yvoire.",
+      "illustration": "foret"
+    },
+    {
+      "modele": "liste",
+      "fond": "sapin",
+      "titre": "Pourquoi y aller",
+      "elements": [
+        {
+          "repere": "Gratuit",
+          "texte": "Accès libre, toute l'année"
+        },
+        {
+          "repere": "À pied",
+          "texte": "Depuis Yvoire, par la voie verte"
+        },
+        {
+          "repere": "Rare",
+          "texte": "L'un des plus grands espaces naturels ouverts au public sur la rive française"
+        },
+        {
+          "repere": "L'été",
+          "texte": "Des expositions à la Châtaignière"
+        }
+      ]
+    },
+    {
+      "modele": "texte-illustre",
+      "fond": "papier",
+      "illustration": "soleil",
+      "titre": "Notre conseil",
+      "texte": "Une balade d'hiver au calme : forêt ancienne, rives sauvages et vue sur le lac. Prévoyez de bonnes chaussures."
+    },
+    {
+      "modele": "reserver",
+      "fond": "lac"
+    }
+  ],
+  "canaux": [
+    "instagram",
+    "google"
+  ]
+}

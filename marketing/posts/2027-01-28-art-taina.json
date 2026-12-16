@@ -1,0 +1,54 @@
+{
+  "id": "2027-01-28-art-taina",
+  "date": "2027-01-28",
+  "heure": "18:00",
+  "statut": "planifie",
+  "pilier": "gite",
+  "sujet": "Les œuvres de Taïna dans le gîte",
+  "legende": "Au gîte, les murs racontent des histoires.\n\nCollages, dessins et planches de bande dessinée : plusieurs créations de Taïna, votre hôte, habillent les pièces. Avec les tons rouge et blanc de la maison et quelques couleurs vives, ça donne un décor qui fait sourire dès l'entrée.\n\nOn est Quentin et Taïna, et on vit sur place : on sera ravis de vous donner nos adresses à Yvoire.\n\nRéservation : lien en bio.\n\nEN: Collages, drawings and comic pages by Taïna, your host, decorate the flat.",
+  "hashtags": [
+    "yvoire",
+    "hautesavoie",
+    "lacleman",
+    "gite",
+    "decoration",
+    "dopaminedecor",
+    "illustration",
+    "bandedessinee",
+    "collage",
+    "artiste"
+  ],
+  "slides": [
+    {
+      "modele": "photo-titre",
+      "photo": "salon-1.jpg",
+      "titre": "Des œuvres aux murs",
+      "sous_titre": "Collages, dessins et planches de BD de Taïna, votre hôte.",
+      "cadrage": "70% 50%"
+    },
+    {
+      "modele": "photo-texte",
+      "photo": "salon-2.jpg",
+      "fond": "papier",
+      "titre": "Un décor qui fait sourire",
+      "texte": "Rouge et blanc, des couleurs vives : une touche Dopamine décor, assumée.",
+      "cadrage": "50% 40%"
+    },
+    {
+      "modele": "photo-texte",
+      "photo": "hotes.jpg",
+      "fond": "papier",
+      "titre": "Quentin et Taïna",
+      "texte": "On vit sur place : demandez-nous nos adresses à Yvoire.",
+      "cadrage": "50% 35%"
+    },
+    {
+      "modele": "reserver",
+      "fond": "savoyard"
+    }
+  ],
+  "canaux": [
+    "instagram",
+    "google"
+  ]
+}
