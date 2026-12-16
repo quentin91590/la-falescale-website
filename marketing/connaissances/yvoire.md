@@ -45,6 +45,8 @@ Dernière vérification générale : décembre 2026.
   et la Savoie, pour sa position stratégique sur le lac.
   Sources : https://hautesavoiemontblanc-tourisme.com/notre-destination/hautement-verte/mythique-en-haute-savoie/cite-medievale-dyvoire/ ;
   https://jardin5sens.net/en/yvoire-lake-geneva-most-beautiful-villages-in-france
+- Le village occupe une pointe entre le « Petit Lac » et le « Grand Lac », d'où sa position stratégique.
+  Source : https://jardin5sens.net/en/yvoire-lake-geneva-most-beautiful-villages-in-france
 - Au XVIe siècle, le village perd ses remparts et le château est incendié par les Bernois ;
   il reste sans toit pendant 350 ans.
   Source : https://www.gites-de-france.com/es/node/30488
@@ -78,6 +80,8 @@ Dernière vérification générale : décembre 2026.
   Source : https://www.geneve.ch/faire-geneve/decouvrir-geneve-quartiers/traditions-genevoises/voyages-belle-epoque
 - La flotte Belle Époque de la CGN compte huit bateaux historiques, dont plusieurs à roues à aubes.
   Source : https://www.actunautique.com/2026/10/suisse-la-flotte-belle-epoque-du-leman-cherche-un-financement-perenne-pour-preserver-ses-bateaux-centenaires.html
+- Les bateaux historiques de la CGN ont été mis en service entre 1904 et 1927.
+  Source : https://www.vd.ch/fileadmin/user_upload/themes/culture/patrimoine_bati/56_copie_12032018/JEP/15_jep_programme_11_81.pdf
 - Pêche : la féra (corégone) et la perche sont les deux poissons principaux de la pêche du Léman.
   Source : https://www.ge.ch/actualite/peche-dans-leman-2022-rendement-global-hausse-10-10-2023
 - Plages proches (site) : la Garritte (100 m, galets et pelouse), plage du domaine de Rovorée,
