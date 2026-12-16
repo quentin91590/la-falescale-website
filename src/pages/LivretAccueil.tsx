@@ -20,11 +20,10 @@ import {
   Key,
   Footprints,
   ChevronLeft,
-  ChevronRight
-} from 'lucide-react';
+  ChevronRight, House } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
-import L from "leaflet";
+import { iconeGite } from "../components/marqueursCarte";
 import type { LatLngTuple } from "leaflet";
 import { Link } from "react-router-dom";
 
@@ -42,28 +41,6 @@ import poubelle2 from '../assets/Poubelle 2.webp';
 import poubelle3 from '../assets/Poubelle 3.webp';
 
 const GITE_COORDS: LatLngTuple = [46.368858, 6.329471];
-
-const homeIcon = L.divIcon({
-  className: "emoji-marker-home",
-  html: `
-    <div style="
-      background: #fff;
-      border-radius: 50%;
-      padding: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
-      width: 44px; height: 44px;
-      border: 3px solid #a32b2b;
-    ">
-      <span style="font-size: 2rem; line-height: 1;" title="Le gîte La Falescale">🏡</span>
-    </div>
-  `,
-  iconSize: [44, 44],
-  iconAnchor: [22, 44],
-  popupAnchor: [0, -44],
-});
 
 function RecenterButton({
   coords,
@@ -102,7 +79,7 @@ function RecenterButton({
       }}
       className="hover:shadow-xl"
     >
-      <span style={{ fontSize: "2rem", lineHeight: 1 }}>🏡</span>
+      <House className="w-6 h-6 text-savoyard" aria-hidden="true" />
     </button>
   );
 }
@@ -265,7 +242,7 @@ const LivretAccueil = ({ cle }: { cle: string }) => {
                     url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                     attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                   />
-                  <Marker position={GITE_COORDS} icon={homeIcon} zIndexOffset={1000}>
+                  <Marker position={GITE_COORDS} icon={iconeGite} zIndexOffset={1000}>
                     <Popup>
                       <div
                         className="min-w-[170px] bg-cream/95 rounded-xl px-3 py-2 font-savoyard text-[14px] text-warm-brown shadow-lg"
@@ -464,7 +441,7 @@ const LivretAccueil = ({ cle }: { cle: string }) => {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 bg-warm-brown hover:bg-dark-brown text-cream px-4 py-2 rounded-full font-medium transition-colors text-sm shadow-sm"
                 >
-                  📍 {t('livret.instructions.poubellesBtn')}
+                  <MapPin className="inline w-4 h-4 mr-1 -mt-0.5" aria-hidden="true" />{t('livret.instructions.poubellesBtn')}
                 </a>
               </div>
             </div>
@@ -492,7 +469,7 @@ const LivretAccueil = ({ cle }: { cle: string }) => {
                   rel="noopener noreferrer"
                   className="inline-block bg-warm-brown text-cream px-4 py-2 rounded-full text-xs font-medium hover:bg-dark-brown transition-colors"
                 >
-                  📍 Itinéraire à pied
+                  <MapPin className="inline w-4 h-4 mr-1 -mt-0.5" aria-hidden="true" />Itinéraire à pied
                 </a>
               </div>
               <div className="flex-1 bg-white/60 p-3 rounded-lg">

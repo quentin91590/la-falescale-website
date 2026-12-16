@@ -5,7 +5,7 @@ import { MapPin, Phone, Mail, Send, MessageCircle, Instagram, Facebook, CheckCir
 import { motion, AnimatePresence } from 'framer-motion';
 import { SEO } from '../components/SEO';
 import { prixDesNuits } from '../tarifs';
-import hostImage from '../assets/hosts.png';
+import hostImage from '../assets/hosts.webp';
 
 const Contact = () => {
   const { t } = useTranslation();
@@ -141,7 +141,7 @@ const Contact = () => {
           departure: formData.dateDepart,
           guests: formData.guests + ' personnes',
           estimated_price: estimatedPriceInfo || 'Non calculable (dates invalides ou incomplètes)',
-          message: formData.message,
+          message: formData.message.trim() || '(Pas de message, demande de réservation pour les dates indiquées)',
         }),
       });
 
@@ -216,7 +216,7 @@ const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElemen
         description="Une question ? Besoin d'informations pour votre séjour ? Contactez les hôtes du gîte La Falescale à Yvoire par email, téléphone ou via notre formulaire."
       />
       {/* Header */}
-      <section className="relative w-full h-[60vh] sm:h-[70vh] overflow-hidden">
+      <section className="relative w-full h-[36vh] sm:h-[50vh] overflow-hidden">
         <div className="absolute inset-0">
           <img
             src="https://images.pexels.com/photos/33999/pexels-photo.jpg?auto=compress&cs=tinysrgb&w=1920"
@@ -509,8 +509,7 @@ const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElemen
                   </label>
                   <textarea
                     name="message"
-                    required
-                    rows={5}
+                    rows={4}
                     value={formData.message}
                     onChange={handleChange}
                     className="w-full p-3 border border-soft-green/30 rounded-lg focus:ring-2 focus:ring-savoyard focus:border-transparent resize-none"

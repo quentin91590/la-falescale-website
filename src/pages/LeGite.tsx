@@ -91,7 +91,7 @@ const LeGite = () => {
         description="Découvrez l'intérieur et les équipements du gîte La Falescale à Yvoire. Un hébergement tout confort pour vos vacances en Haute-Savoie près du Lac Léman."
       />
       {/* Header */}
-      <section className="relative w-full h-[60vh] sm:h-[70vh] overflow-hidden">
+      <section className="relative w-full h-[36vh] sm:h-[50vh] overflow-hidden">
         <div className="absolute inset-0">
           <img
             src={heroImageSalon}

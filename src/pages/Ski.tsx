@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
-import L from 'leaflet';
-import { Snowflake, ThermometerSun, Coffee, Car, Map as MapIcon, Ticket } from 'lucide-react';
+import { iconeGite, iconeStation } from '../components/marqueursCarte';
+import { Snowflake, ThermometerSun, Coffee, Car, Map as MapIcon, Ticket, House } from 'lucide-react';
 import { SEO } from '../components/SEO';
 
 // --- ICONES ---
@@ -16,50 +16,6 @@ const iconMap = {
 };
 
 // --- LEAFLET ICONS ---
-const homeIcon = L.divIcon({
-  className: 'emoji-marker-home',
-  html: `
-    <div style="
-      background: #fff;
-      border-radius: 50%;
-      padding: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
-      width: 44px; height: 44px;
-      border: 3px solid #a32b2b;
-    ">
-      <span style="font-size: 2rem; line-height: 1;" title="Le gîte La Falescale">🏡</span>
-    </div>
-  `,
-  iconSize: [44, 44],
-  iconAnchor: [22, 44],
-  popupAnchor: [0, -44]
-});
-
-const skiIcon = L.divIcon({
-  className: 'emoji-marker-ski',
-  html: `
-    <div style="
-      background: #fff;
-      border-radius: 50%;
-      padding: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
-      width: 36px; height: 36px;
-      border: 2px solid #3b82f6;
-    ">
-      <span style="font-size: 1.5rem; line-height: 1;" title="Station de Ski">❄️</span>
-    </div>
-  `,
-  iconSize: [36, 36],
-  iconAnchor: [18, 36],
-  popupAnchor: [0, -36]
-});
-
 // ----------- Bouton recentrer maison ----------- //
 const CenterHomeButton = ({ center, zoom = 10 }: { center: [number, number], zoom?: number }) => {
   const map = useMap();
@@ -94,7 +50,7 @@ const CenterHomeButton = ({ center, zoom = 10 }: { center: [number, number], zoo
       role="button"
       onClick={handleCenter}
     >
-      <span style={{ fontSize: 28, lineHeight: 1 }}>🏡</span>
+      <House className="w-6 h-6 text-savoyard" aria-hidden="true" />
     </div>
   );
 };
@@ -169,7 +125,7 @@ const Ski = () => {
         description="Profitez des stations de ski des Alpes et du Jura à proximité d'Yvoire. Le gîte La Falescale est votre camp de base idéal pour les sports d'hiver."
       />
       {/* Hero Section */}
-      <section className="relative w-full h-[60vh] sm:h-[70vh] overflow-hidden">
+      <section className="relative w-full h-[36vh] sm:h-[50vh] overflow-hidden">
         <div className="absolute inset-0">
           <img
             src="https://images.pexels.com/photos/848599/pexels-photo-848599.jpeg?auto=compress&cs=tinysrgb&w=1920"
@@ -254,7 +210,7 @@ const Ski = () => {
               <CenterHomeButton center={YVOIRE_COORDS} zoom={10} />
 
               {/* Marker Yvoire */}
-              <Marker position={YVOIRE_COORDS} icon={homeIcon}>
+              <Marker position={YVOIRE_COORDS} icon={iconeGite}>
                 <Popup>
                   <div className="min-w-[180px] bg-cream/95 rounded-xl px-4 py-3 font-savoyard text-[15px] text-warm-brown shadow-lg">
                     <div className="font-bold text-warm-brown mb-1">La Falescale</div>
@@ -265,7 +221,7 @@ const Ski = () => {
 
               {/* Markers Resorts */}
               {resorts.map((resort) => (
-                <Marker key={resort.id} position={[resort.lat, resort.lng]} icon={skiIcon}>
+                <Marker key={resort.id} position={[resort.lat, resort.lng]} icon={iconeStation}>
                   <Popup>
                     <ResortPopupContent resort={resort} t={t} />
                   </Popup>

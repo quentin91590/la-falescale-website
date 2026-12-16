@@ -3,8 +3,6 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-const UK_FLAG = "https://flagcdn.com/w40/gb.png";
-const FR_FLAG = "https://flagcdn.com/w40/fr.png";
 import logoSite from '../assets/Logo site.png';
 
 const Header = () => {
@@ -52,12 +50,14 @@ const Header = () => {
     ? "Switch to English"
     : "Passer en français";
 
-  const flagIcons = (
-    <img
-      src={nextLang === 'en' ? UK_FLAG : FR_FLAG}
-      alt={nextLang === 'en' ? "UK" : "FR"}
-      className="w-5 h-5 min-w-[20px] flex-shrink-0 rounded-sm"
-    />
+  // Sélecteur de langue en texte : la langue active est mise en avant
+  const langueActive = i18n.language === 'en' ? 'en' : 'fr';
+  const selecteurLangue = (
+    <span className="text-sm font-semibold tracking-wide" aria-hidden="true">
+      <span className={langueActive === 'fr' ? 'text-savoyard' : 'text-warm-brown/70'}>FR</span>
+      <span className="text-warm-brown/30 mx-1">|</span>
+      <span className={langueActive === 'en' ? 'text-savoyard' : 'text-warm-brown/70'}>EN</span>
+    </span>
   );
   const toggleLanguage = () => {
     i18n.changeLanguage(nextLang);
@@ -92,14 +92,20 @@ const Header = () => {
                 key={path}
                 to={path}
                 onClick={(e) => handleLinkClick(e, path)}
-                className={`relative font-medium transition-colors duration-200 hover:text-savoyard whitespace-nowrap ${
-                  location.pathname === path
-                    ? 'text-savoyard'
-                    : 'text-warm-brown'
-                }`}
+                className={
+                  path === '/reservation'
+                    ? `font-semibold whitespace-nowrap px-5 py-2 rounded-full transition-colors duration-200 ${
+                        location.pathname === path
+                          ? 'bg-dark-brown text-cream'
+                          : 'bg-savoyard text-cream hover:bg-light-savoyard'
+                      }`
+                    : `relative font-medium transition-colors duration-200 hover:text-savoyard whitespace-nowrap ${
+                        location.pathname === path ? 'text-savoyard' : 'text-warm-brown'
+                      }`
+                }
               >
                 {t(labelKey)}
-                {location.pathname === path && (
+                {location.pathname === path && path !== '/reservation' && (
                   <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-savoyard rounded-full"></span>
                 )}
               </Link>
@@ -115,11 +121,11 @@ const Header = () => {
                 flex items-center justify-center px-3 py-2 
                 bg-white rounded-lg shadow hover:bg-savoyard/10 
                 border border-savoyard/30 transition
-                flex-shrink-0 min-w-[40px]
+                flex-shrink-0 min-w-[44px] min-h-[44px]
               `}
               aria-label={ariaLabel}
             >
-              {flagIcons}
+              {selecteurLangue}
             </button>
             {/* Hamburger mobile (lg:hidden) */}
             <button
@@ -148,11 +154,13 @@ const Header = () => {
                     setIsMenuOpen(false);
                     handleLinkClick(e, path);
                   }}
-                  className={`block py-2 font-medium transition-colors duration-200 hover:text-savoyard ${
-                    location.pathname === path
-                      ? 'text-savoyard'
-                      : 'text-warm-brown'
-                  }`}
+                  className={
+                    path === '/reservation'
+                      ? 'block text-center py-3 mt-2 rounded-full font-semibold bg-savoyard text-cream hover:bg-light-savoyard transition-colors'
+                      : `block py-2 font-medium transition-colors duration-200 hover:text-savoyard ${
+                          location.pathname === path ? 'text-savoyard' : 'text-warm-brown'
+                        }`
+                  }
                 >
                   {t(labelKey)}
                 </Link>

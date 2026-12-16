@@ -1,6 +1,7 @@
 import { useEffect, Suspense, lazy } from 'react';
 import 'leaflet/dist/leaflet.css';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import ReservationButton from './components/ReservationButton';
@@ -40,7 +41,8 @@ function AutresPages() {
 function App() {
   return (
     <Suspense fallback={<div className="flex items-center justify-center h-screen bg-cream text-warm-brown font-playfair text-2xl">Chargement...</div>}>
-      {/* C'est ici que la magie opère : le basename a été supprimé 👇 */}
+      {/* Les animations suivent le réglage « réduire les animations » de l'appareil */}
+      <MotionConfig reducedMotion="user">
       <Router>
         <ScrollToTop />
         <div className="min-h-screen bg-cream font-montserrat text-warm-brown">
@@ -61,6 +63,7 @@ function App() {
           <ReservationButton />
         </div>
       </Router>
+      </MotionConfig>
     </Suspense>
   );
 }

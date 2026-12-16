@@ -21,6 +21,12 @@ steps:
     entrypoint: gcloud
     args: ['run', 'deploy', '${_SERVICE}', '--image', '${_IMAGE}:${BUILD_ID}', '--region', '${_REGION}', '--quiet']
 
+  # Envoie tous les visiteurs sur la nouvelle version (utile après un aperçu publié sans trafic)
+  - id: trafic
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    entrypoint: gcloud
+    args: ['run', 'services', 'update-traffic', '${_SERVICE}', '--to-latest', '--region', '${_REGION}', '--quiet']
+
 images: ['${_IMAGE}:${BUILD_ID}']
 
 options:

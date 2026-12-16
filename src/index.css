@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
 
 @font-face {
@@ -12,7 +11,7 @@
   --color-cream: #fdf5e6;
   --color-savoyard: #a62c28;
   --color-warm-brown: #4e342e;
-  --color-soft-green: #8e8d62;
+  --color-soft-green: #67663f; /* contraste 5,5:1 sur le fond crème */
   --color-light-savoyard: #c93f3a;
   --color-dark-brown: #3e2723;
 
@@ -115,4 +114,44 @@ a,
   color: var(--color-warm-brown) !important;
   background-color: transparent !important;
   font-weight: 400;
+}
+
+/* ---- Marqueurs des cartes ---- */
+.fal-marqueur { background: none; border: none; }
+.fal-goutte {
+  width: 34px; height: 34px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: var(--fal-couleur);
+  border: 2px solid #fdf5e6;
+  box-shadow: 0 2px 6px rgba(62, 39, 35, 0.35);
+  display: flex; align-items: center; justify-content: center;
+}
+.fal-goutte svg { width: 17px; height: 17px; transform: rotate(45deg); }
+.fal-gite {
+  width: 46px; height: 46px; border-radius: 50%;
+  background: #fdf5e6; border: 3px solid #a62c28;
+  box-shadow: 0 3px 8px rgba(62, 39, 35, 0.35);
+  display: flex; align-items: center; justify-content: center;
+}
+.fal-gite svg { width: 24px; height: 24px; }
+
+/* ---- Surfaces du navigateur aux couleurs de la charte ---- */
+::selection { background: #a62c28; color: #fdf5e6; }
+html { caret-color: #a62c28; scrollbar-color: #a62c28 #fdf5e6; }
+:focus-visible { outline: 2px solid #a62c28; outline-offset: 2px; }
+
+/* ---- Réglage « réduire les animations » ---- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---- Calendrier : cases un peu plus petites pour que deux mois tiennent sans défilement ---- */
+@media (min-width: 768px) {
+  .rdp-root { --rdp-day-width: 38px; --rdp-day-height: 38px; --rdp-day_button-width: 36px; --rdp-day_button-height: 36px; }
 }

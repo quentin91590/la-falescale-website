@@ -147,7 +147,7 @@ const Reservation = () => {
         description="Réservez votre séjour au gîte La Falescale à Yvoire. Consultez nos tarifs, disponibilités et conditions de réservation pour vos vacances au Lac Léman."
       />
       {/* Header */}
-      <section className="relative w-full h-[60vh] sm:h-[70vh] overflow-hidden">
+      <section className="relative w-full h-[28vh] sm:h-[40vh] overflow-hidden">
         <div className="absolute inset-0">
           <img
             src={imageExterieur2}
@@ -270,6 +270,19 @@ const Reservation = () => {
                   </div>
                 )}
 
+                {/* Bon à savoir : l'essentiel des conditions, visible avant d'envoyer la demande */}
+                <div className="rounded-xl border border-soft-green/30 bg-white p-4 text-sm text-warm-brown">
+                  <p className="font-semibold mb-2">{t('reservationPage.form.goodToKnow')}</p>
+                  <ul className="space-y-1.5 text-soft-green">
+                    <li className="flex gap-2"><Clock className="w-4 h-4 mt-0.5 text-savoyard flex-shrink-0" aria-hidden="true" />{conditions[0]?.title} {conditions[0]?.detail.toLowerCase()}, {conditions[1]?.title.toLowerCase()} {conditions[1]?.detail.toLowerCase()}</li>
+                    <li className="flex gap-2"><CheckCircle className="w-4 h-4 mt-0.5 text-savoyard flex-shrink-0" aria-hidden="true" />{cancellation[0]}</li>
+                    <li className="flex gap-2"><CheckCircle className="w-4 h-4 mt-0.5 text-savoyard flex-shrink-0" aria-hidden="true" />{cancellation[1]}</li>
+                  </ul>
+                  <a href="#conditions" className="inline-block mt-2 text-savoyard font-medium underline underline-offset-2 hover:text-light-savoyard">
+                    {t('reservationPage.form.allConditions')}
+                  </a>
+                </div>
+
                 <button
                   type="button"
                   onClick={handleBookingRequest}
@@ -305,7 +318,7 @@ const Reservation = () => {
                 <div className="space-y-4">
                   <button
                     onClick={openAirbnb}
-                    className="block w-full bg-gradient-to-r from-pink-500 to-pink-600 text-white py-4 px-6 rounded-lg font-semibold text-center hover:from-pink-600 hover:to-pink-700 transition-all cursor-pointer"
+                    className="block w-full border-2 border-warm-brown/30 text-warm-brown bg-white py-3 px-6 rounded-lg font-semibold text-center hover:bg-warm-brown hover:text-cream transition-colors cursor-pointer"
                   >
                     {t('reservationPage.direct.airbnb')}
                   </button>
@@ -373,7 +386,7 @@ const Reservation = () => {
       </section>
 
       {/* Conditions */}
-      <section className="py-16">
+      <section id="conditions" className="py-16 scroll-mt-24">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="font-playfair text-3xl font-bold text-warm-brown mb-4">
@@ -394,7 +407,7 @@ const Reservation = () => {
               {t('reservationPage.cancellationTitle')}
             </h3>
             <ul className="space-y-2 text-soft-green">
-              {cancellation.map((item, idx) => <li key={idx}>• {item}</li>)}
+              {cancellation.map((item, idx) => <li key={idx} className="flex gap-2"><CheckCircle className="w-4 h-4 mt-1 text-savoyard flex-shrink-0" aria-hidden="true" />{item}</li>)}
             </ul>
           </div>
         </div>

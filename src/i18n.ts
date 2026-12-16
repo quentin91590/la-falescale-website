@@ -8,8 +8,8 @@ const resources = {
       // Navigation / Menu (toujours label à la racine)
       accueil: 'Accueil',
       gite: 'Le Gîte',
-      activites: 'Activités',  // 👈 Pour t('activites.label')
-      ski: '❄️ Ski & Hiver',
+      activites: 'Activités',
+      ski: 'Ski & Hiver',
       acces: 'Accès',
       reserver: 'Réserver',
       contact: 'Contact',
@@ -32,39 +32,39 @@ const resources = {
           bikePoetic: "Balade entre lac et montagne avec 2 vélos adultes inclus",
           bikeCaution: "* Caution de 50€/vélo",
           list: [
-            { icon: "🏖️", title: "Baignade", description: "Plongez dans les eaux cristallines du Léman, à deux pas du gîte.", disponibilite: true, category: "Détente" },
-            { icon: "🤿", title: "Snorkeling", description: "Découvrir les secrets sous-marins du Léman avec masque Decathlon à disposition", disponibilite: true, category: "Sport" },
-            { icon: "🚲", title: "Vélos", description: "Balade entre lac et montagnes. Deux vélos adultes à disposition.", disponibilite: true, category: "Sport" },
-            { icon: "🥾", title: "Randonnée", description: "Évasion entre nature et patrimoine. Sentiers accessibles depuis le gîte.", disponibilite: true, category: "Sport" },
-            { icon: "🎾", title: "Tennis", description: "Court de tennis à 15 min à pied et raquettes à disposition.", disponibilite: true, category: "Sport" },
-            { icon: "🏸", title: "Badminton", description: "Filet et raquettes à disposition pour des échanges sportifs.", disponibilite: true, category: "Sport" },
-            { icon: "🎲", title: "Jeux de société", description: "Sélection de jeux pour petits et grands.", disponibilite: true, category: "Famille" },
-            { icon: "🍖", title: "Barbecue", description: "Barbecue à dispo pour vos soirées grillades.", disponibilite: true, category: "Famille" },
-            { icon: "🛶", title: "Kayak", description: "Explore le lac Léman à votre rythme. Kayaks disponibles sur demande.", option: true, category: "Sport" },
-            { icon: "🏄", title: "Paddle", description: "Stand-up paddle pour découvrir le lac en toute tranquillité.", option: true, category: "Sport" }
+            { icon: "baignade", title: "Baignade", description: "Plongez dans les eaux cristallines du Léman, à deux pas du gîte.", disponibilite: true, category: "Détente" },
+            { icon: "snorkeling", title: "Snorkeling", description: "Découvrir les secrets sous-marins du Léman avec masque Decathlon à disposition", disponibilite: true, category: "Sport" },
+            { icon: "velo", title: "Vélos", description: "Balade entre lac et montagnes. Deux vélos adultes à disposition.", disponibilite: true, category: "Sport" },
+            { icon: "randonnee", title: "Randonnée", description: "Évasion entre nature et patrimoine. Sentiers accessibles depuis le gîte.", disponibilite: true, category: "Sport" },
+            { icon: "tennis", title: "Tennis", description: "Court de tennis à 15 min à pied et raquettes à disposition.", disponibilite: true, category: "Sport" },
+            { icon: "badminton", title: "Badminton", description: "Filet et raquettes à disposition pour des échanges sportifs.", disponibilite: true, category: "Sport" },
+            { icon: "jeux", title: "Jeux de société", description: "Sélection de jeux pour petits et grands.", disponibilite: true, category: "Famille" },
+            { icon: "barbecue", title: "Barbecue", description: "Barbecue à dispo pour vos soirées grillades.", disponibilite: true, category: "Famille" },
+            { icon: "kayak", title: "Kayak", description: "Explore le lac Léman à votre rythme. Kayaks disponibles sur demande.", option: true, category: "Sport" },
+            { icon: "paddle", title: "Paddle", description: "Stand-up paddle pour découvrir le lac en toute tranquillité.", option: true, category: "Sport" }
           ]
         },
         poiSection: {
           title: "Points d'intérêt à proximité",
           subtitle: "Explorez les trésors d’Yvoire et de ses environs",
           filters: [
-            { id: "all", label: "Tout voir", icon: "🗺️" },
-            { id: "restaurant", label: "Restaurants", icon: "🍽️" },
-            { id: "detente", label: "Détente", icon: "🏖️" },
-            { id: "culture", label: "Culture", icon: "🏛️" },
-            { id: "nature", label: "Nature", icon: "🌿" },
-            { id: "activite", label: "Activités", icon: "⛵" }
+            { id: "all", label: "Tout voir", icon: "" },
+            { id: "restaurant", label: "Restaurants", icon: "" },
+            { id: "detente", label: "Détente", icon: "" },
+            { id: "culture", label: "Culture", icon: "" },
+            { id: "nature", label: "Nature", icon: "" },
+            { id: "activite", label: "Activités", icon: "" }
           ],
           map: { centerHome: "Recentrer sur le gîte" },
           popup: {
             yourGiteTitle: "Votre Gîte – La Falescale",
             yourGiteHome: "C’est chez vous !",
             yourGiteDesc: "Gîte de charme aux portes d'Yvoire pour 2 à 4 personnes.\nCadre bucolique & accès direct au lac.",
-            seeGitePage: "👉 Voir la page du gîte",
-            call: "📞 06 64 49 84 23"
+            seeGitePage: "Voir la page du gîte",
+            call: "06 64 49 84 23"
           },
           gmapsItineraire: "Itinéraire Google Maps",
-          website: "🌐 Site web"
+          website: "Site web"
         },
         poiList: [
           { id: 1, nom: "Château d'Yvoire", type: "culture", distance: "450m", description: "Château médiéval du 14ᵉ siècle.", rating: 4.6 },
@@ -201,7 +201,15 @@ const resources = {
           title: "La Falescale",
           subtitle: "Un havre de paix à Yvoire au bord du Léman",
           desc: "Gîte de charme à Yvoire, pour 2 à 4 personnes, à 100m de la plage",
-          button: "Voir les disponibilités"
+          button: "Voir les disponibilités",
+          priceFrom: "Dès {{prix}} € la nuit",
+          alt: "Le lac Léman vu de la plage, à 100 m du gîte La Falescale"
+        },
+        hosts: {
+          title: "Quentin & Taïna, vos hôtes",
+          text: "Nous habitons la maison et vous accueillons nous-mêmes. Une question avant ou pendant votre séjour ? Écrivez-nous ou appelez-nous sur WhatsApp : nous répondons vite.",
+          button: "Nous contacter",
+          alt: "Quentin et Taïna, vos hôtes à La Falescale"
         },
         features: [
           { icon: "MapPin", text: "À 100m de la plage" },
@@ -220,33 +228,13 @@ const resources = {
           title: "Nos activités",
           subtitle: "Détente et aventure aux portes de la cité médiévale d'Yvoire",
           items: [
-            { title: "Baignade", status: "compris", emoji: "🏖️" },
-            { title: "Vélo", status: "compris", emoji: "🚲" },
-            { title: "Jeux de société", status: "compris", emoji: "🎲" },
-            { title: "Kayak", status: "optionnel", emoji: "🛶" }
+            { title: "Baignade", status: "compris", icone: "baignade" },
+            { title: "Vélo", status: "compris", icone: "velo" },
+            { title: "Jeux de société", status: "compris", icone: "jeux" },
+            { title: "Kayak", status: "optionnel", icone: "kayak" }
           ],
           button: "Découvrir toutes les activités"
         },
-        testimonials: {
-          title: "Ce que disent nos hôtes",
-          items: [
-            {
-              name: "Marie & Jean",
-              text: "Un séjour magique dans ce gîte de charme ! La vue sur le lac est époustouflante et l'accueil chaleureux.",
-              rating: 5
-            },
-            {
-              name: "Famille Dubois",
-              text: "Parfait pour nos vacances en famille. Les enfants ont adoré la proximité du lac et nous la tranquillité.",
-              rating: 5
-            },
-            {
-              name: "Sophie",
-              text: "Yvoire est un petit bijou et ce gîte en est l'écrin parfait. Nous reviendrons sans hésiter !",
-              rating: 5
-            }
-          ]
-        }
       },
 
       //Le Gite
@@ -382,8 +370,8 @@ const resources = {
             title: "Votre Gîte – La Falescale",
             home: "C’est chez vous !",
             desc: "Gîte chaleureux pour 2 à 4 personnes.\nTerrasse panoramique & accès direct au lac.",
-            seeGite: "👉 Voir la page du gîte",
-            phone: "📞 +33 6 64 49 84 23"
+            seeGite: "Voir la page du gîte",
+            phone: "+33 6 64 49 84 23"
           },
           openGmaps: "Ouvrir dans Google Maps"
         },
@@ -427,7 +415,7 @@ const resources = {
               "Lyon St-Exupéry : <b>~2 h</b> (A40 sortie 13)"
             ],
             geneveBtn: "Aéroport Genève",
-            lyonBtn: "Lyon St-Exupéry ➔ Yvoire"
+            lyonBtn: "De Lyon Saint-Exupéry à Yvoire"
           },
           lac: {
             title: "Par le lac",
@@ -442,13 +430,13 @@ const resources = {
         distances: {
           title: "Temps aux principales villes",
           list: [
-            { ville: "Genève", distance: "45 km", temps: "45 min", type: "Internationale", flag: "🇨🇭" },
-            { ville: "Lausanne", distance: "75 km", temps: "1h15", type: "Suisse", flag: "🇨🇭" },
-            { ville: "Annecy", distance: "75 km", temps: "1h", type: "Touristique", flag: "🇫🇷" },
-            { ville: "Lyon", distance: "150 km", temps: "2h", type: "Métropole", flag: "🇫🇷" },
-            { ville: "Chamonix", distance: "90 km", temps: "1h30", type: "Montagne", flag: "🇫🇷" },
-            { ville: "Thonon-les-Bains", distance: "15 km", temps: "20 min", type: "Locale", flag: "🇫🇷" },
-            { ville: "Évian-les-Bains", distance: "25 km", temps: "30 min", type: "Thermale", flag: "🇫🇷" }
+            { ville: "Genève", distance: "45 km", temps: "45 min", type: "Internationale", flag: "CH" },
+            { ville: "Lausanne", distance: "75 km", temps: "1h15", type: "Suisse", flag: "CH" },
+            { ville: "Annecy", distance: "75 km", temps: "1h", type: "Touristique", flag: "FR" },
+            { ville: "Lyon", distance: "150 km", temps: "2h", type: "Métropole", flag: "FR" },
+            { ville: "Chamonix", distance: "90 km", temps: "1h30", type: "Montagne", flag: "FR" },
+            { ville: "Thonon-les-Bains", distance: "15 km", temps: "20 min", type: "Locale", flag: "FR" },
+            { ville: "Évian-les-Bains", distance: "25 km", temps: "30 min", type: "Thermale", flag: "FR" }
           ],
           itineraireBtn: "Itinerary",
           distance: "Distance :",
@@ -519,13 +507,13 @@ const resources = {
           phonePlaceholder: "+33 6 12 34 56 78",
           arrival: "Date d'arrivée souhaitée",
           departure: "Date de départ souhaitée",
-          message: "Message *",
+          message: "Message (facultatif)",
           messagePlaceholder: "Parlez-nous de votre projet de séjour, vos questions, besoins spécifiques...",
           send: "Envoyer le message",
           success: "Message envoyé ! Nous vous répondrons dans les plus brefs délais.",
           checkCalendar: "Consulter le calendrier",
-          datesAvailable: "✓ Ces dates semblent disponibles !",
-          datesUnavailable: "✗ Ces dates ne sont malheureusement plus disponibles."
+          datesAvailable: "Ces dates semblent disponibles !",
+          datesUnavailable: "Ces dates ne sont malheureusement plus disponibles."
         }
       },
       reservationPage: {
@@ -549,9 +537,11 @@ const resources = {
     noteTitle: "Note :",
     note: "Demande traitée sous 24h. Vous pouvez également passer par notre partenaire Airbnb.",
     missingDates: "Veuillez sélectionner les dates d'arrivée et de départ",
-    success: "✓ Dates disponibles ! Vous pouvez procéder à la réservation via notre partenaire.",
-    unavailable: "✗ Ces dates ne sont malheureusement plus disponibles.",
-    errorCheck: "Erreur lors de la vérification. Veuillez réessayer."
+    success: "Dates disponibles ! Vous pouvez procéder à la réservation via notre partenaire.",
+    unavailable: "Ces dates ne sont malheureusement plus disponibles.",
+    errorCheck: "Erreur lors de la vérification. Veuillez réessayer.",
+    goodToKnow: "Bon à savoir",
+    allConditions: "Voir toutes les conditions"
   },
   priceDetails: {
     title: "Détail du tarif estimé",
@@ -677,7 +667,7 @@ livret: {
     depart5: "Vérifiez que toutes les lumières sont bien éteintes.",
     depart6: "Merci de bien fermer les fenêtres, de verrouiller la porte et de <b>remettre les clés dans la boîte à clés</b> en partant.",
     poubellesTitle: "Gestion des poubelles",
-    poubellesText: "Des bacs de tri (verre, recyclables, ordures ménagères) sont situés à 100m du gîte, sur la route principale. 💡 Astuce : Vous pouvez prendre un raccourci en passant par le parking moto. Merci de déposer vos déchets dans les conteneurs adaptés avant votre départ.",
+    poubellesText: "Des bacs de tri (verre, recyclables, ordures ménagères) sont situés à 100m du gîte, sur la route principale. Astuce : Vous pouvez prendre un raccourci en passant par le parking moto. Merci de déposer vos déchets dans les conteneurs adaptés avant votre départ.",
     poubellesBtn: "Itinéraire à pied"
   },
   equipements: {
@@ -713,7 +703,7 @@ livret: {
       accueil: 'Home',
       gite: 'The Guest apartment',
       activites: 'Activities',
-      ski: '❄️ Ski & Winter',
+      ski: 'Ski & Winter',
       acces: 'Access',
       reserver: 'Book now',
       contact: 'Contact',
@@ -735,39 +725,39 @@ livret: {
           bikePoetic: "Stroll between lake and mountain with 2 adult bikes included",
           bikeCaution: "* 50€ deposit/bike",
           list: [
-            { icon: "🏖️", title: "Swimming", description: "Dive into the crystal-clear waters of Lake Geneva, just steps from the guest apartment.", disponibilite: true, category: "Relaxation" },
-            { icon: "🤿", title: "Snorkeling", description: "Discover the underwater secrets of Lake Geneva with Decathlon mask available", disponibilite: true, category: "Sport" },
-            { icon: "🚲", title: "Bikes", description: "Ride between lake and mountains. Two adult bikes available.", disponibilite: true, category: "Sport" },
-            { icon: "🥾", title: "Hiking", description: "Escape between nature and heritage. Trails accessible from the guest apartment.", disponibilite: true, category: "Sport" },
-            { icon: "🎾", title: "Tennis", description: "Tennis court 15 min walk away, rackets available.", disponibilite: true, category: "Sport" },
-            { icon: "🏸", title: "Badminton", description: "Net and rackets available for sporty exchanges.", disponibilite: true, category: "Sport" },
-            { icon: "🎲", title: "Board games", description: "Selection of games for young and old.", disponibilite: true, category: "Family" },
-            { icon: "🍖", title: "Barbecue", description: "Barbecue available for your grilling evenings.", disponibilite: true, category: "Family" },
-            { icon: "🛶", title: "Kayak", description: "Explore Lake Geneva at your own pace. Kayaks available on request.", option: true, category: "Sport" },
-            { icon: "🏄", title: "Paddle", description: "Stand-up paddle to discover the lake in complete tranquility.", option: true, category: "Sport" }
+            { icon: "baignade", title: "Swimming", description: "Dive into the crystal-clear waters of Lake Geneva, just steps from the guest apartment.", disponibilite: true, category: "Relaxation" },
+            { icon: "snorkeling", title: "Snorkeling", description: "Discover the underwater secrets of Lake Geneva with Decathlon mask available", disponibilite: true, category: "Sport" },
+            { icon: "velo", title: "Bikes", description: "Ride between lake and mountains. Two adult bikes available.", disponibilite: true, category: "Sport" },
+            { icon: "randonnee", title: "Hiking", description: "Escape between nature and heritage. Trails accessible from the guest apartment.", disponibilite: true, category: "Sport" },
+            { icon: "tennis", title: "Tennis", description: "Tennis court 15 min walk away, rackets available.", disponibilite: true, category: "Sport" },
+            { icon: "badminton", title: "Badminton", description: "Net and rackets available for sporty exchanges.", disponibilite: true, category: "Sport" },
+            { icon: "jeux", title: "Board games", description: "Selection of games for young and old.", disponibilite: true, category: "Family" },
+            { icon: "barbecue", title: "Barbecue", description: "Barbecue available for your grilling evenings.", disponibilite: true, category: "Family" },
+            { icon: "kayak", title: "Kayak", description: "Explore Lake Geneva at your own pace. Kayaks available on request.", option: true, category: "Sport" },
+            { icon: "paddle", title: "Paddle", description: "Stand-up paddle to discover the lake in complete tranquility.", option: true, category: "Sport" }
           ]
         },
         poiSection: {
           title: "Nearby points of interest",
           subtitle: "Explore the treasures of Yvoire and its surroundings",
           filters: [
-            { id: "all", label: "Show all", icon: "🗺️" },
-            { id: "restaurant", label: "Restaurants", icon: "🍽️" },
-            { id: "detente", label: "Relaxation", icon: "🏖️" },
-            { id: "culture", label: "Culture", icon: "🏛️" },
-            { id: "nature", label: "Nature", icon: "🌿" },
-            { id: "activite", label: "Activities", icon: "⛵" }
+            { id: "all", label: "Show all", icon: "" },
+            { id: "restaurant", label: "Restaurants", icon: "" },
+            { id: "detente", label: "Relaxation", icon: "" },
+            { id: "culture", label: "Culture", icon: "" },
+            { id: "nature", label: "Nature", icon: "" },
+            { id: "activite", label: "Activities", icon: "" }
           ],
           map: { centerHome: "Recenter on the guest apartment" },
           popup: {
             yourGiteTitle: "Your Guest apartment – La Falescale",
             yourGiteHome: "This is your place!",
             yourGiteDesc: "Charming guest apartment at the gates of Yvoire for 2 to 4 guests.\nBucolic setting & direct access to the lake.",
-            seeGitePage: "👉 See the guest apartment page",
-            call: "📞 +33 6 64 49 84 23"
+            seeGitePage: "See the guest apartment page",
+            call: "+33 6 64 49 84 23"
           },
           gmapsItineraire: "Google Maps Itinerary",
-          website: "🌐 Website"
+          website: "Website"
         },
         poiList: [
           { id: 1, nom: "Yvoire Castle", type: "culture", distance: "450m", description: "14th-century medieval castle.", rating: 4.6 },
@@ -903,7 +893,15 @@ livret: {
           title: "La Falescale",
           subtitle: "A haven of peace in Yvoire by Lake Geneva",
           desc: "Charming guest apartment in Yvoire for 2 to 4 guests, 100m from the beach",
-          button: "Check availability"
+          button: "Check availability",
+          priceFrom: "From €{{prix}} per night",
+          alt: "Lake Geneva seen from the beach, 100 m from La Falescale"
+        },
+        hosts: {
+          title: "Quentin & Taïna, your hosts",
+          text: "We live in the house and welcome you ourselves. A question before or during your stay? Message or call us on WhatsApp: we reply quickly.",
+          button: "Contact us",
+          alt: "Quentin and Taïna, your hosts at La Falescale"
         },
         features: [
           { icon: "MapPin", text: "100m from the beach" },
@@ -922,33 +920,13 @@ livret: {
           title: "Our activities",
           subtitle: "Relaxation and adventure at the gates of the medieval village of Yvoire",
           items: [
-            { title: "Swimming", status: "compris", emoji: "🏖️" },
-            { title: "Bikes", status: "compris", emoji: "🚲" },
-            { title: "Board games", status: "compris", emoji: "🎲" },
-            { title: "Kayak", status: "optionnel", emoji: "🛶" }
+            { title: "Swimming", status: "compris", icone: "baignade" },
+            { title: "Bikes", status: "compris", icone: "velo" },
+            { title: "Board games", status: "compris", icone: "jeux" },
+            { title: "Kayak", status: "optionnel", icone: "kayak" }
           ],
           button: "See all activities"
         },
-        testimonials: {
-          title: "What our guests say",
-          items: [
-            {
-              name: "Marie & Jean",
-              text: "A magical stay in this charming guest apartment! The lake view is breathtaking and the welcome is warm.",
-              rating: 5
-            },
-            {
-              name: "Dubois Family",
-              text: "Perfect for our family holiday. The children loved being so close to the lake, and we enjoyed the peace and quiet.",
-              rating: 5
-            },
-            {
-              name: "Sophie",
-              text: "Yvoire is a real gem and this guest apartment is the perfect setting. We'll definitely be back!",
-              rating: 5
-            }
-          ]
-        }
       },
       //Le Gite
       leGite: {
@@ -1082,8 +1060,8 @@ livret: {
             title: "Your Guest apartment – La Falescale",
             home: "This is your place!",
             desc: "Warm guest apartment for 2 to 4 guests.\nPanoramic terrace & direct access to the lake.",
-            seeGite: "👉 See the guest apartment page",
-            phone: "📞 +33 6 64 49 84 23"
+            seeGite: "See the guest apartment page",
+            phone: "+33 6 64 49 84 23"
           },
           openGmaps: "Open in Google Maps"
         },
@@ -1127,7 +1105,7 @@ livret: {
               "Lyon St-Exupéry: <b>~2 h</b> (A40 exit 13)"
             ],
             geneveBtn: "Geneva Airport",
-            lyonBtn: "Lyon St-Exupéry ➔ Yvoire"
+            lyonBtn: "From Lyon Saint-Exupéry to Yvoire"
           },
           lac: {
             title: "By lake",
@@ -1142,13 +1120,13 @@ livret: {
         distances: {
           title: "Travel time to main cities",
           list: [
-            { ville: "Geneva", distance: "45 km", temps: "45 min", type: "International", flag: "🇨🇭" },
-            { ville: "Lausanne", distance: "75 km", temps: "1h15", type: "Swiss", flag: "🇨🇭" },
-            { ville: "Annecy", distance: "75 km", temps: "1h", type: "Tourist", flag: "🇫🇷" },
-            { ville: "Lyon", distance: "150 km", temps: "2h", type: "Metropolis", flag: "🇫🇷" },
-            { ville: "Chamonix", distance: "90 km", temps: "1h30", type: "Mountain", flag: "🇫🇷" },
-            { ville: "Thonon-les-Bains", distance: "15 km", temps: "20 min", type: "Local", flag: "🇫🇷" },
-            { ville: "Évian-les-Bains", distance: "25 km", temps: "30 min", type: "Spa town", flag: "🇫🇷" }
+            { ville: "Geneva", distance: "45 km", temps: "45 min", type: "International", flag: "CH" },
+            { ville: "Lausanne", distance: "75 km", temps: "1h15", type: "Swiss", flag: "CH" },
+            { ville: "Annecy", distance: "75 km", temps: "1h", type: "Tourist", flag: "FR" },
+            { ville: "Lyon", distance: "150 km", temps: "2h", type: "Metropolis", flag: "FR" },
+            { ville: "Chamonix", distance: "90 km", temps: "1h30", type: "Mountain", flag: "FR" },
+            { ville: "Thonon-les-Bains", distance: "15 km", temps: "20 min", type: "Local", flag: "FR" },
+            { ville: "Évian-les-Bains", distance: "25 km", temps: "30 min", type: "Spa town", flag: "FR" }
           ],
           itineraireBtn: "Itinerary",
           distance: "Distance:",
@@ -1219,13 +1197,13 @@ livret: {
           phonePlaceholder: "+1 555 123 4567",
           arrival: "Desired arrival date",
           departure: "Desired departure date",
-          message: "Message *",
+          message: "Message (optional)",
           messagePlaceholder: "Tell us about your project, your questions or special needs...",
           send: "Send message",
           success: "Message sent! We will reply as soon as possible.",
           checkCalendar: "View the calendar",
-          datesAvailable: "✓ These dates appear to be available!",
-          datesUnavailable: "✗ These dates are unfortunately no longer available."
+          datesAvailable: "These dates appear to be available!",
+          datesUnavailable: "These dates are unfortunately no longer available."
         }
       },
       reservationPage: {
@@ -1249,9 +1227,11 @@ livret: {
     noteTitle: "Note:",
     note: "Request processed within 24h. You can also book via our partner Airbnb.",
     missingDates: "Please select arrival and departure dates",
-    success: "✓ Dates available! You can proceed to book via our partner.",
-    unavailable: "✗ These dates are unfortunately no longer available.",
-    errorCheck: "Error checking availability. Please try again."
+    success: "Dates available! You can proceed to book via our partner.",
+    unavailable: "These dates are unfortunately no longer available.",
+    errorCheck: "Error checking availability. Please try again.",
+    goodToKnow: "Good to know",
+    allConditions: "See all conditions"
   },
   priceDetails: {
     title: "Estimated price details",
@@ -1377,7 +1357,7 @@ livret: {
     depart5: "Check that all lights are turned off.",
     depart6: "Please check that all windows are closed, lock the door, and <b>put the keys back in the lockbox</b> when leaving.",
     poubellesTitle: "Waste management",
-    poubellesText: "Sorting bins (glass, recycling, household waste) are located 100m from the guest apartment, on the main road. 💡 Tip: You can take a shortcut through the motorcycle parking area. Please dispose of your waste in the appropriate containers before you leave.",
+    poubellesText: "Sorting bins (glass, recycling, household waste) are located 100m from the guest apartment, on the main road. Tip: You can take a shortcut through the motorcycle parking area. Please dispose of your waste in the appropriate containers before you leave.",
     poubellesBtn: "Walking route"
   },
   equipements: {

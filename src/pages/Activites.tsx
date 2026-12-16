@@ -2,7 +2,11 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams, useLocation, Link } from 'react-router-dom';
-import { Star, ExternalLink } from 'lucide-react';
+import { Star, ExternalLink, Map as MapIcon, Utensils, Waves, Landmark, Trees, Sailboat } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
+import { iconeCategorie, iconeGite, CATEGORIES_CARTE } from '../components/marqueursCarte';
+import Icone from '../components/Icone';
+import { House, Phone } from 'lucide-react';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import { SEO } from '../components/SEO';
@@ -35,6 +39,30 @@ type Excursion = {
   description: string;
 };
 type Filter = { id: string; label: string; icon: string; };
+
+// Pictogramme de chaque catégorie, identique aux marqueurs de la carte
+const PICTOS_CATEGORIES: Record<string, LucideIcon> = {
+  all: MapIcon,
+  restaurant: Utensils,
+  detente: Waves,
+  culture: Landmark,
+  nature: Trees,
+  activite: Sailboat,
+};
+
+function PastilleCategorie({ type, taille = 26 }: { type: string; taille?: number }) {
+  const Picto = PICTOS_CATEGORIES[type] ?? MapIcon;
+  const couleur = CATEGORIES_CARTE[type]?.couleur ?? '#a62c28';
+  return (
+    <span
+      className="inline-flex items-center justify-center rounded-full flex-shrink-0 border-2 border-cream"
+      style={{ width: taille, height: taille, background: couleur }}
+      aria-hidden="true"
+    >
+      <Picto className="text-cream" style={{ width: taille * 0.55, height: taille * 0.55 }} strokeWidth={2.25} />
+    </span>
+  );
+}
 
 const GITE_COORDS: [number, number] = [46.368858, 6.329471];
 
@@ -95,40 +123,10 @@ const CenterHomeButton = ({ zoom = 15 }: { zoom?: number }) => {
       role="button"
       onClick={handleCenter}
     >
-      <span style={{ fontSize: 28, lineHeight: 1 }}>🏡</span>
+      <House className="w-6 h-6 text-savoyard" aria-hidden="true" />
     </div>
   );
 };
-
-const poiIcon = L.divIcon({
-  className: 'emoji-marker-poi',
-  html: "<div style='font-size: 2rem; line-height: 1;' title='Point d’intérêt'>📍</div>",
-  iconSize: [36, 36],
-  iconAnchor: [18, 36],
-  popupAnchor: [0, -36],
-});
-
-const homeIcon = L.divIcon({
-  className: 'emoji-marker-home',
-  html: `
-    <div style="
-      background: #fff;
-      border-radius: 50%;
-      padding: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
-      width: 44px; height: 44px;
-      border: 3px solid #a32b2b;
-    ">
-      <span style="font-size: 2rem; line-height: 1;" title="Le gîte La Falescale">🏡</span>
-    </div>
-  `,
-  iconSize: [44, 44],
-  iconAnchor: [22, 44],
-  popupAnchor: [0, -44]
-});
 
 const Activites: React.FC = () => {
   const { t, i18n } = useTranslation();
@@ -222,7 +220,7 @@ const Activites: React.FC = () => {
         description="Découvrez les nombreuses activités à faire lors de votre séjour au gîte La Falescale : baignade, visites, restaurants, et excursions autour du Lac Léman."
       />
       {/* Header */}
-      <section className="relative w-full h-[60vh] sm:h-[70vh] overflow-hidden">
+      <section className="relative w-full h-[36vh] sm:h-[50vh] overflow-hidden">
         <div className="absolute inset-0">
           <img
             src="https://images.pexels.com/photos/1632790/pexels-photo-1632790.jpeg?auto=compress&cs=tinysrgb&w=1920"
@@ -284,7 +282,9 @@ const Activites: React.FC = () => {
             {filteredActs.map((a: ActiviteSurPlace, i: number) => {
               const content = (
                 <div className="bg-cream p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col h-full">
-                  <div className="text-4xl mb-4 text-center">{a.icon}</div>
+                  <div className="w-14 h-14 bg-savoyard/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <Icone nom={a.icon} className="w-8 h-8 text-savoyard" />
+                  </div>
                   <h3 className="font-semibold text-warm-brown text-xl mb-2 text-center">
                     {a.title}
                   </h3>
@@ -385,7 +385,7 @@ const Activites: React.FC = () => {
                     : 'bg-cream text-warm-brown hover:bg-savoyard/10'
                 }`}
               >
-                <span>{f.icon}</span>
+                <PastilleCategorie type={f.id} />
                 <span className="font-medium">{f.label}</span>
               </button>
             ))}
@@ -410,7 +410,7 @@ const Activites: React.FC = () => {
                   <Marker
                     key={p.id}
                     position={p.coord ? [p.coord.lat, p.coord.lng] as [number, number] : GITE_COORDS}
-                    icon={poiIcon}
+                    icon={iconeCategorie(p.type)}
                     zIndexOffset={0}
                   >
 <Popup>
@@ -449,7 +449,7 @@ const Activites: React.FC = () => {
     {/* Téléphone */}
     {p.phone && (
       <div className="text-xs text-savoyard mt-1 mb-1">
-        📞 <a href={`tel:${p.phone}`} className="underline hover:text-warm-brown">{p.phone}</a>
+        <Phone className="inline w-3.5 h-3.5 mr-1 -mt-0.5" aria-hidden="true" /><a href={`tel:${p.phone}`} className="underline hover:text-warm-brown">{p.phone}</a>
       </div>
     )}
 
@@ -475,7 +475,7 @@ const Activites: React.FC = () => {
                 <Marker
                   key={'maison-' + selectedPOIFilter}
                   position={GITE_COORDS}
-                  icon={homeIcon}
+                  icon={iconeGite}
                   zIndexOffset={1000}
                 >
                   <Popup>
@@ -523,8 +523,11 @@ const Activites: React.FC = () => {
                 key={p.id}
                 className="bg-cream p-6 rounded-xl shadow-md hover:shadow-lg transition-all duration-300"
               >
-                <div className="flex justify-between items-start mb-3">
-                  <h3 className="font-semibold text-warm-brown text-lg">{p.nom}</h3>
+                <div className="flex justify-between items-start mb-3 gap-3">
+                  <div className="flex items-center gap-2">
+                    <PastilleCategorie type={p.type} taille={28} />
+                    <h3 className="font-semibold text-warm-brown text-lg">{p.nom}</h3>
+                  </div>
                   <span className="text-sm text-savoyard font-medium bg-savoyard/10 px-2 py-1 rounded">
                     {p.distance}
                   </span>
@@ -556,7 +559,7 @@ const Activites: React.FC = () => {
                     )}
                     {p.phone && (
                       <p className="text-sm text-soft-green">
-                        📞 <a href={`tel:${p.phone}`} className="underline hover:text-savoyard">
+                        <Phone className="inline w-3.5 h-3.5 mr-1 -mt-0.5" aria-hidden="true" /><a href={`tel:${p.phone}`} className="underline hover:text-savoyard">
                           {p.phone}
                         </a>
                       </p>

@@ -1,9 +1,6 @@
-import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
-  ChevronLeft,
-  ChevronRight,
   Gamepad2,
   Castle,
   Waves,
@@ -12,11 +9,14 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import heroImage1 from '../assets/Accueil_carrousel_maison.webp';
 import heroImageSalon from '../assets/Salon (1).webp';
 import heroImageChambre from '../assets/Chambre (1).webp';
 import heroExterieurs from '../assets/Extérieurs (1).webp';
+import heroLac from '../assets/Extérieurs (3).webp';
+import photoHotes from '../assets/hosts.webp';
+import { PRIX_NUIT } from '../tarifs';
 import { SEO } from '../components/SEO';
+import Icone from '../components/Icone';
 
 // --- ICONES ---
 const iconMap = {
@@ -33,7 +33,7 @@ interface Feature {
   text: string;
 }
 interface Activity {
-  emoji: string;
+  icone: string;
   title: string;
   status?: 'compris' | 'optionnel';
 }
@@ -41,40 +41,11 @@ interface Activity {
 const Home = () => {
   const { t } = useTranslation();
 
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const touchStartX = useRef(0);
-  const touchEndX = useRef(0);
-  const swipeThreshold = 50;
-
-  const heroImages = [
-    heroImageSalon,
-    heroImageChambre,
-    heroImage1,
-  ];
+  // Respecte le réglage « réduire les animations » du téléphone ou de l'ordinateur
+  const reduireMouvement = useReducedMotion();
 
   const features = t('home.features', { returnObjects: true }) as Feature[];
   const activities = t('home.activities.items', { returnObjects: true }) as Activity[];
-
-  const nextSlide = () => {
-    setCurrentSlide((prev) => (prev + 1) % heroImages.length);
-  };
-
-  const prevSlide = () => {
-    setCurrentSlide(
-      (prev) => (prev - 1 + heroImages.length) % heroImages.length
-    );
-  };
-
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.changedTouches[0].clientX;
-  };
-
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    touchEndX.current = e.changedTouches[0].clientX;
-    const deltaX = touchStartX.current - touchEndX.current;
-    if (deltaX > swipeThreshold) nextSlide();
-    else if (deltaX < -swipeThreshold) prevSlide();
-  };
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -102,59 +73,19 @@ const Home = () => {
         description="La Falescale : l'escale parfaite pour vos vacances à Yvoire (2-4 pers). Un gîte moderne et chaleureux à 100m des rives du lac Léman. Voir les disponibilités."
         jsonLd={jsonLd}
       />
-      {/* Hero Section - IMAGE/CAROUSEL */}
-      <section
-        className="relative w-full h-[60vh] sm:h-[70vh] overflow-hidden"
-        onTouchStart={handleTouchStart}
-        onTouchEnd={handleTouchEnd}
-      >
-        <div className="absolute inset-0">
-          {heroImages.map((image, index) => (
-            <div
-              key={index}
-              className={`absolute inset-0 transition-opacity duration-300 ${index === currentSlide ? 'opacity-100' : 'opacity-0'
-                }`}
-            >
-              <img
-                src={image}
-                alt={`Vue extérieure et intérieure du gîte La Falescale à Yvoire, Haute-Savoie - Image ${index + 1}`}
-                className="w-full h-full object-cover object-center"
-                referrerPolicy="no-referrer"
-                loading={index === 0 ? "eager" : "lazy"}
-                fetchPriority={index === 0 ? "high" : "auto"}
-              />
-              <div className="absolute inset-0 bg-black/30"></div>
-            </div>
-          ))}
-        </div>
-        {/* Navigation arrows */}
-        <button
-          onClick={prevSlide}
-          aria-label="Image précédente"
-          className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 bg-cream/20 hover:bg-cream/30 p-2 sm:p-3 rounded-full transition-colors z-20 cursor-pointer"
-        >
-          <ChevronLeft className="w-4 h-4 sm:w-6 sm:h-6 text-cream" />
-        </button>
-        <button
-          onClick={nextSlide}
-          aria-label="Image suivante"
-          className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 bg-cream/20 hover:bg-cream/30 p-2 sm:p-3 rounded-full transition-colors z-20 cursor-pointer"
-        >
-          <ChevronRight className="w-4 h-4 sm:w-6 sm:h-6 text-cream" />
-        </button>
-        {/* Slide indicators */}
-        <div className="absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 flex space-x-2 z-20">
-          {heroImages.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => setCurrentSlide(index)}
-              aria-label={`Aller à l'image ${index + 1}`}
-              className={`w-2 h-2 sm:w-3 sm:h-3 rounded-full transition-colors cursor-pointer ${index === currentSlide ? 'bg-cream' : 'bg-cream/50'
-                }`}
-            />
-          ))}
-        </div>
-        
+      {/* Bandeau d'accueil : la plage du gîte, avec un zoom très lent (seul effet fort de la page) */}
+      <section className="relative w-full h-[68vh] sm:h-[75vh] overflow-hidden">
+        <motion.img
+          src={heroLac}
+          alt={t('home.hero.alt')}
+          className="absolute inset-0 w-full h-full object-cover object-center"
+          initial={reduireMouvement ? false : { scale: 1.12 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 14, ease: 'easeOut' }}
+          fetchPriority="high"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/30 to-black/55"></div>
+
         {/* Texte + bouton superposés (Mobile + Desktop) */}
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 sm:px-6 lg:px-8 z-10 pointer-events-none">
           <div className="pointer-events-auto flex flex-col items-center justify-center">
@@ -178,9 +109,17 @@ const Home = () => {
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.3 }}
-              className="hidden sm:block text-lg opacity-90 px-2 max-w-2xl mx-auto text-cream"
+              className="text-sm sm:text-lg px-2 max-w-2xl mx-auto text-cream"
             >
               {t('home.hero.desc')}
+            </motion.p>
+            <motion.p
+              initial={{ y: 20, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.8, delay: 0.35 }}
+              className="mt-4 inline-block bg-cream/90 text-warm-brown font-semibold px-4 py-1.5 rounded-full text-sm sm:text-base"
+            >
+              {t('home.hero.priceFrom', { prix: PRIX_NUIT.basse })}
             </motion.p>
             <motion.div
               initial={{ y: 20, opacity: 0 }}
@@ -209,31 +148,14 @@ const Home = () => {
             {features.map((feature: Feature, index: number) => {
               const Icon = iconMap[feature.icon] || Waves;
               return (
-                <motion.div
-                  key={index}
-                  initial={{ y: 40, scale: 0.85, opacity: 0 }}
-                  whileInView={{ y: 0, scale: 1, opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1, type: "spring", stiffness: 380, damping: 16 }}
-                >
-                  <motion.div
-                    className="flex flex-col items-center text-center group cursor-default"
-                    initial={{ rotate: 0, scale: 1 }}
-                    animate={{ rotate: 0, scale: 1 }}
-                    whileHover={{
-                      scale: 1.12,
-                      rotate: [0, 10, -10, 0],
-                      transition: { duration: 0.36, type: "tween" },
-                    }}
-                  >
-                    <div className="w-16 h-16 bg-savoyard/10 rounded-2xl flex items-center justify-center mb-3 shadow-md group-hover:shadow-lg transition-all duration-300">
-                      <Icon className="w-9 h-9 text-savoyard" />
-                    </div>
-                    <p className="text-warm-brown font-semibold text-base sm:text-lg leading-snug mt-1">
-                      {feature.text}
-                    </p>
-                  </motion.div>
-                </motion.div>
+                <div key={index} className="flex flex-col items-center text-center">
+                  <div className="w-16 h-16 bg-savoyard/10 rounded-2xl flex items-center justify-center mb-3">
+                    <Icon className="w-9 h-9 text-savoyard" aria-hidden="true" />
+                  </div>
+                  <p className="text-warm-brown font-semibold text-base sm:text-lg leading-snug mt-1">
+                    {feature.text}
+                  </p>
+                </div>
               );
             })}
           </div>
@@ -283,6 +205,34 @@ const Home = () => {
         </div>
       </section>
 
+      {/* Vos hôtes */}
+      <section className="py-16 bg-cream">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
+          <div className="flex flex-col sm:flex-row items-center gap-8 sm:gap-12">
+            <img
+              src={photoHotes}
+              alt={t('home.hosts.alt')}
+              className="w-40 h-40 sm:w-48 sm:h-48 rounded-full object-cover object-[center_30%] shadow-lg border-4 border-white flex-shrink-0"
+              loading="lazy"
+            />
+            <div className="text-center sm:text-left">
+              <h2 className="font-playfair text-3xl md:text-4xl font-bold text-warm-brown mb-3">
+                {t('home.hosts.title')}
+              </h2>
+              <p className="text-soft-green text-lg leading-relaxed mb-5">
+                {t('home.hosts.text')}
+              </p>
+              <Link
+                to="/contact"
+                className="inline-block border-2 border-warm-brown/30 text-warm-brown hover:bg-warm-brown hover:text-cream px-6 py-2.5 rounded-full font-medium transition-colors"
+              >
+                {t('home.hosts.button')}
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Activities Preview */}
       <section className="py-16 bg-soft-green/10">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -300,7 +250,9 @@ const Home = () => {
                 <div
                   className="bg-cream p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow text-center"
                 >
-                  <div className="text-4xl mb-3">{activity.emoji}</div>
+                  <div className="w-14 h-14 bg-savoyard/10 rounded-2xl flex items-center justify-center mx-auto mb-3">
+                    <Icone nom={activity.icone} className="w-8 h-8 text-savoyard" />
+                  </div>
                   <h3 className="font-semibold text-warm-brown mb-3">
                     {activity.title}
                   </h3>

@@ -1,0 +1,28 @@
+# Aperçu d'une version du site, SANS toucher au site en ligne.
+# La version est publiée sans visiteurs, à une adresse à part :
+#   https://apercu---la-falescale-548163543710.europe-west1.run.app
+# À lancer depuis Cloud Shell : bash scripts/apercu.sh
+substitutions:
+  _REGION: europe-west1
+  _SERVICE: la-falescale
+  _IMAGE: europe-west1-docker.pkg.dev/${PROJECT_ID}/lafalescale/site
+
+steps:
+  - id: construction
+    name: gcr.io/cloud-builders/docker
+    args: ['build', '-t', '${_IMAGE}:${BUILD_ID}', '.']
+
+  - id: envoi
+    name: gcr.io/cloud-builders/docker
+    args: ['push', '${_IMAGE}:${BUILD_ID}']
+
+  - id: apercu
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    entrypoint: gcloud
+    args: ['run', 'deploy', '${_SERVICE}', '--image', '${_IMAGE}:${BUILD_ID}', '--region', '${_REGION}', '--no-traffic', '--tag', 'apercu', '--quiet']
+
+images: ['${_IMAGE}:${BUILD_ID}']
+
+options:
+  dynamicSubstitutions: true
+  logging: CLOUD_LOGGING_ONLY

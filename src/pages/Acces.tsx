@@ -1,36 +1,14 @@
 import { useTranslation } from "react-i18next";
 import { motion } from 'framer-motion';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
-import L from "leaflet";
-import { Bus, Car, Train, Plane, Ship, Clock, Phone, Navigation } from "lucide-react";
+import { iconeGite } from "../components/marqueursCarte";
+import { Bus, Car, Train, Plane, Ship, Clock, Phone, Navigation, House } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { LatLngTuple } from "leaflet";
 import { SEO } from '../components/SEO';
 import imageExterieur3 from '../assets/Extérieurs (3).webp';
 
 const GITE_COORDS: LatLngTuple = [46.368858, 6.329471];
-
-const homeIcon = L.divIcon({
-  className: "emoji-marker-home",
-  html: `
-    <div style="
-      background: #fff;
-      border-radius: 50%;
-      padding: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
-      width: 44px; height: 44px;
-      border: 3px solid #a32b2b;
-    ">
-      <span style="font-size: 2rem; line-height: 1;" title="Le gîte La Falescale">🏡</span>
-    </div>
-  `,
-  iconSize: [44, 44],
-  iconAnchor: [22, 44],
-  popupAnchor: [0, -44],
-});
 
 // Nouveau composant flyTo façon Google Maps
 function RecenterButton({
@@ -70,7 +48,7 @@ function RecenterButton({
       }}
       className="hover:shadow-xl"
     >
-      <span style={{ fontSize: "2rem", lineHeight: 1 }}>🏡</span>
+      <House className="w-6 h-6 text-savoyard" aria-hidden="true" />
     </button>
   );
 }
@@ -101,7 +79,7 @@ const Acces = () => {
         description="Comment venir au gîte La Falescale à Yvoire ? Retrouvez toutes les informations d'accès en voiture, train, avion ou bateau, et notre localisation sur la carte."
       />
       {/* Header */}
-      <section className="relative w-full h-[60vh] sm:h-[70vh] overflow-hidden">
+      <section className="relative w-full h-[36vh] sm:h-[50vh] overflow-hidden">
         <div className="absolute inset-0">
           <img
             src={imageExterieur3}
@@ -156,7 +134,7 @@ const Acces = () => {
                   url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                   attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                 />
-                <Marker position={GITE_COORDS} icon={homeIcon} zIndexOffset={1000}>
+                <Marker position={GITE_COORDS} icon={iconeGite} zIndexOffset={1000}>
                 <Popup>
   <div
     className="min-w-[170px] bg-cream/95 rounded-xl px-3 py-2 font-savoyard text-[14px] text-warm-brown shadow-lg"
@@ -279,7 +257,7 @@ const Acces = () => {
               >
                 <div className="flex justify-between items-center mb-4">
                   <h3 className="font-semibold text-warm-brown text-lg">{destination.ville}</h3>
-                  <span className="text-2xl leading-none" title={destination.type}>{destination.flag}</span>
+                  <span className="text-xs font-semibold tracking-wide text-warm-brown bg-savoyard/10 rounded px-1.5 py-0.5" title={destination.type}>{destination.flag}</span>
                 </div>
                 <div className="space-y-3">
                   <div className="flex justify-between items-center text-sm">
