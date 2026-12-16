@@ -1,16 +1,19 @@
-import { useEffect, Suspense } from 'react';
+import { useEffect, Suspense, lazy } from 'react';
 import 'leaflet/dist/leaflet.css';
-import { HashRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import ReservationButton from './components/ReservationButton';
-import Home from './pages/Home';
-import Reservation from './pages/Reservation';
-import LeGite from './pages/LeGite';
-import Activites from './pages/Activites';
-import Contact from './pages/Contact';
-import Acces from './pages/Acces';
-import './i18n'; // <-- Ajoute ceci !
+import './i18n';
+
+const Home = lazy(() => import('./pages/Home'));
+const Reservation = lazy(() => import('./pages/Reservation'));
+const LeGite = lazy(() => import('./pages/LeGite'));
+const Activites = lazy(() => import('./pages/Activites'));
+const Ski = lazy(() => import('./pages/Ski'));
+const Contact = lazy(() => import('./pages/Contact'));
+const Acces = lazy(() => import('./pages/Acces'));
+const LivretAccueil = lazy(() => import('./pages/LivretAccueil'));
 
 // Composant pour remonter en haut lors du changement de page
 function ScrollToTop() {
@@ -25,10 +28,11 @@ function ScrollToTop() {
 
 function App() {
   return (
-    <Suspense fallback={<div>Loading...</div>}>
+    <Suspense fallback={<div className="flex items-center justify-center h-screen bg-cream text-warm-brown font-playfair text-2xl">Chargement...</div>}>
+      {/* C'est ici que la magie opère : le basename a été supprimé 👇 */}
       <Router>
         <ScrollToTop />
-        <div className="min-h-screen bg-cream font-poppins">
+        <div className="min-h-screen bg-cream font-montserrat text-warm-brown">
           <Header />
           <main>
             <Routes>
@@ -36,8 +40,10 @@ function App() {
               <Route path="/reservation" element={<Reservation />} />
               <Route path="/le-gite" element={<LeGite />} />
               <Route path="/activites" element={<Activites />} />
+              <Route path="/ski" element={<Ski />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/acces" element={<Acces />} />
+              <Route path="/livret-bienvenue-8x2f9q" element={<LivretAccueil />} />
             </Routes>
           </main>
           <Footer />

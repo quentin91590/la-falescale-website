@@ -1,10 +1,12 @@
 import { useTranslation } from "react-i18next";
+import { motion } from 'framer-motion';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import L from "leaflet";
-import "leaflet/dist/leaflet.css";
 import { Bus, Car, Train, Plane, Ship, Clock, Phone, Navigation } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { LatLngTuple } from "leaflet";
+import { SEO } from '../components/SEO';
+import imageExterieur3 from '../assets/Extérieurs (3).webp';
 
 const GITE_COORDS: LatLngTuple = [46.368858, 6.329471];
 
@@ -93,16 +95,40 @@ const Acces = () => {
   const distances = t("accesPage.distances.list", { returnObjects: true }) as any[];
 
   return (
-    <div className="pt-20">
+    <main className="pt-20">
+      <SEO 
+        title="Accès - La Falescale - Gîte à Yvoire"
+        description="Comment venir au gîte La Falescale à Yvoire ? Retrouvez toutes les informations d'accès en voiture, train, avion ou bateau, et notre localisation sur la carte."
+      />
       {/* Header */}
-      <section style={{ backgroundColor: "#a32b2b" }} className="py-16 text-cream">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="font-playfair text-4xl md:text-5xl font-bold mb-4">
+      <section className="relative w-full h-[60vh] sm:h-[70vh] overflow-hidden">
+        <div className="absolute inset-0">
+          <img
+            src={imageExterieur3}
+            alt="Route panoramique pour accéder au gîte La Falescale à Yvoire"
+            className="w-full h-full object-cover object-center"
+            referrerPolicy="no-referrer"
+            fetchPriority="high"
+          />
+          <div className="absolute inset-0 bg-black/40"></div>
+        </div>
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 sm:px-6 lg:px-8 z-10">
+          <motion.h1
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.8 }}
+            className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 leading-tight text-cream"
+          >
             {t("accesPage.header.title")}
-          </h1>
-          <p className="text-xl opacity-90 max-w-3xl mx-auto">
+          </motion.h1>
+          <motion.p
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="text-xl md:text-2xl font-light px-2 text-cream max-w-3xl"
+          >
             {t("accesPage.header.subtitle")}
-          </p>
+          </motion.p>
         </div>
       </section>
 
@@ -117,7 +143,7 @@ const Acces = () => {
               {t("accesPage.localisation.desc")}
             </p>
           </div>
-          <div className="min-w-[170px] bg-cream/95 rounded-xl px-3 py-2 pt-8 font-savoyard text-[14px] text-warm-brown shadow-lg">
+          <div className="bg-cream/95 rounded-xl p-4 font-savoyard text-[14px] text-warm-brown shadow-lg">
             <div className="rounded-xl overflow-hidden w-full h-[400px] relative">
               <MapContainer
                 center={GITE_COORDS}
@@ -134,7 +160,7 @@ const Acces = () => {
                 <Popup>
   <div
     className="min-w-[170px] bg-cream/95 rounded-xl px-3 py-2 font-savoyard text-[14px] text-warm-brown shadow-lg"
-    style={{ paddingRight: "2.5rem" }} // Ajoute ce style
+    style={{ paddingRight: "2.5rem" }}
   >
     <div className="font-bold text-warm-brown mb-0.5">
       {t("accesPage.localisation.popup.title")}
@@ -194,6 +220,7 @@ const Acces = () => {
               list={transport.voiture.infos}
               linkText={transport.voiture.itineraire}
               link="https://www.google.com/maps/dir/?api=1&destination=130+Rue+des+Bouchets,+74140+Yvoire"
+              extraText={transport.voiture.extra}
             />
             {/* Carte train+bateau */}
             <TransportCard
@@ -247,31 +274,25 @@ const Acces = () => {
             {distances.map((destination, index) => (
               <div
                 key={index}
-                className="bg-cream p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow animate-slide-up"
+                className="bg-cream p-5 rounded-xl shadow-sm border border-savoyard/5 hover:shadow-md transition-all animate-slide-up"
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
-                <div className="flex justify-between items-start mb-3">
+                <div className="flex justify-between items-center mb-4">
                   <h3 className="font-semibold text-warm-brown text-lg">{destination.ville}</h3>
-                  <span className="text-xs text-savoyard bg-savoyard/10 px-2 py-1 rounded">
-                    {destination.type}
-                  </span>
+                  <span className="text-2xl leading-none" title={destination.type}>{destination.flag}</span>
                 </div>
-                <div className="space-y-2">
-                  <div className="flex justify-between">
-                    <span className="text-soft-green">{t("accesPage.distances.distance")}</span>
-                    <span className="font-medium text-warm-brown">{destination.distance}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-soft-green">{t("accesPage.distances.time")}</span>
-                    <span className="font-medium text-warm-brown">{destination.temps}</span>
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center text-sm">
+                    <span className="text-soft-green/80 uppercase tracking-wider text-xs font-medium">{t("accesPage.distances.time")}</span>
+                    <span className="font-semibold text-warm-brown">{destination.temps}</span>
                   </div>
                 </div>
                 <button
                   onClick={() => openItinerary(destination.ville)}
-                  className="w-full mt-4 flex items-center justify-center space-x-2 text-savoyard hover:text-light-savoyard transition-colors"
+                  className="w-full mt-5 pt-4 border-t border-savoyard/5 flex items-center justify-center space-x-2 text-savoyard hover:text-light-savoyard transition-colors group"
                 >
-                  <Navigation className="w-4 h-4" />
-                  <span className="text-sm">{t("accesPage.distances.itineraireBtn")}</span>
+                  <Navigation className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  <span className="text-xs font-bold uppercase tracking-widest">{t("accesPage.distances.itineraireBtn")}</span>
                 </button>
               </div>
             ))}
@@ -313,21 +334,21 @@ const Acces = () => {
             <div className="bg-cream/10 rounded-xl p-6 max-w-2xl mx-auto">
               <h3 className="font-semibold mb-3">{t("accesPage.infos.helpBlock.title")}</h3>
               <p className="text-cream/80 mb-4">{t("accesPage.infos.helpBlock.desc")}</p>
-              <a
-                href="/contact"
+              <Link
+                to="/contact"
                 className="inline-block bg-savoyard hover:bg-light-savoyard text-cream px-6 py-3 rounded-full font-medium transition-colors"
               >
                 {t("accesPage.infos.helpBlock.contactBtn")}
-              </a>
+              </Link>
             </div>
           </div>
         </div>
       </section>
-    </div>
+    </main>
   );
 };
 
-function TransportCard({ Icon, title, list, linkText, link, link2Text, link2 }: any) {
+function TransportCard({ Icon, title, list, linkText, link, link2Text, link2, extraText }: any) {
   return (
     <div className="flex flex-col bg-cream p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow animate-slide-up h-full min-h-[380px]">
       <div className="w-16 h-16 bg-savoyard/10 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -340,6 +361,11 @@ function TransportCard({ Icon, title, list, linkText, link, link2Text, link2 }: 
         ))}
       </ul>
       <div className="flex flex-col gap-2 mt-auto">
+        {extraText && (
+          <p className="text-center text-sm font-medium text-savoyard mb-1">
+            {extraText}
+          </p>
+        )}
         {link && (
           <a
             href={link}

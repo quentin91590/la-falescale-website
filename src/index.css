@@ -1,7 +1,42 @@
-/* stylelint-disable at-rule-no-unknown */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Latienne Becker';
+  src: url('./assets/latienne-becker-swash-med-italic.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@theme {
+  --color-cream: #fdf5e6;
+  --color-savoyard: #a62c28;
+  --color-warm-brown: #4e342e;
+  --color-soft-green: #8e8d62;
+  --color-light-savoyard: #c93f3a;
+  --color-dark-brown: #3e2723;
+
+  --font-latienne: "Latienne Becker", serif;
+  --font-playfair: "Latienne Becker", serif; /* Fallback for existing classes */
+  --font-montserrat: "Montserrat", sans-serif;
+
+  --animate-fade-in: fadeIn 0.6s ease-in-out;
+  --animate-slide-up: slideUp 0.8s ease-out;
+  --animate-slide-in: slideIn 0.7s ease-out;
+
+  @keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  @keyframes slideUp {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slideIn {
+    0% { opacity: 0; transform: translateX(-30px); }
+    100% { opacity: 1; transform: translateX(0); }
+  }
+}
 
 /* Forcer Leaflet sous le header */
 .leaflet-container,
@@ -15,9 +50,9 @@
 }
 .leaflet-popup-content-wrapper,
 .leaflet-popup-tip {
-  background: #f9f7f4 !important;   /* remplace #f9f7f4 par ta vraie couleur cream si besoin */
+  background: #fdf5e6 !important;   /* cream */
   border-radius: 1rem !important;    /* coins arrondis */
-  box-shadow: 0 4px 24px rgba(163,43,43,0.12) !important; /* shadow light rouge, optionnel */
+  box-shadow: 0 4px 24px rgba(163,43,43,0.12) !important; /* shadow light rouge */
 }
 .leaflet-popup-content {
   margin: 0 !important;
@@ -27,6 +62,57 @@
 .leaflet-popup-close-button {
   top: 8px !important;
   right: 10px !important;
-  color: #a32b2b !important;         /* croix rouge si tu veux */
+  color: #a32b2b !important;         /* croix rouge */
   font-size: 1.3rem !important;
+}
+
+.leaflet-container a.text-cream {
+  color: #fdf5e6 !important;
+}
+
+button, 
+a, 
+[role="button"] {
+  cursor: pointer !important;
+}
+
+/* React DayPicker custom styles */
+.rdp-root {
+  --rdp-day-height: 44px;
+  --rdp-day-width: 44px;
+  --rdp-day_button-height: 40px;
+  --rdp-day_button-width: 40px;
+
+  /* Colors based on brand */
+  --rdp-accent-color: var(--color-savoyard) !important;
+  --rdp-accent-background-color: rgb(155 34 38 / 12%) !important;
+  --rdp-range_start-date-background-color: var(--color-savoyard) !important;
+  --rdp-range_end-date-background-color: var(--color-savoyard) !important;
+  --rdp-range_middle-background-color: rgb(155 34 38 / 12%) !important;
+  --rdp-today-color: var(--color-warm-brown) !important;
+  --rdp-selected-color: var(--color-cream) !important;
+}
+
+.rdp-months {
+  flex-wrap: nowrap !important;
+}
+
+@media (max-width: 640px) {
+  .rdp-root {
+    --rdp-day-height: 32px;
+    --rdp-day-width: 32px;
+    --rdp-day_button-height: 32px;
+    --rdp-day_button-width: 32px;
+    --rdp-months-gap: 1rem;
+    font-size: 0.85rem;
+  }
+}
+
+.rdp-day_booked:not(.rdp-outside) .rdp-day_button,
+.rdp-day_booked:not(.rdp-outside) {
+  text-decoration: line-through;
+  opacity: 0.3 !important;
+  color: var(--color-warm-brown) !important;
+  background-color: transparent !important;
+  font-weight: 400;
 }

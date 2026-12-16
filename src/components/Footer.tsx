@@ -13,7 +13,7 @@ const Footer = () => {
           {/* Logo et Description */}
           <div className="md:col-span-2">
             <p className="text-cream/90 mb-4 leading-relaxed">
-              {t('footer.desc').split('\n').map((line, idx) => (
+              {t('footer.desc').split('\n').map((line: string, idx: number) => (
                 <React.Fragment key={idx}>
                   {line}
                   <br />
@@ -26,6 +26,7 @@ const Footer = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-cream/70 hover:text-cream transition-colors"
+                aria-label="Visiter notre page Instagram"
               >
                 <Instagram className="w-5 h-5" />
               </a>
@@ -34,6 +35,7 @@ const Footer = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-cream/70 hover:text-cream transition-colors"
+                aria-label="Visiter notre page Facebook"
               >
                 <Facebook className="w-5 h-5" />
               </a>
@@ -66,6 +68,14 @@ const Footer = () => {
                   className="text-cream/80 hover:text-cream transition-colors"
                 >
                   {t('footer.nav.activites')}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/ski"
+                  className="text-cream/80 hover:text-cream transition-colors"
+                >
+                  {t('footer.nav.ski')}
                 </Link>
               </li>
               <li>
@@ -130,7 +140,7 @@ const Footer = () => {
 
         <div className="border-t border-cream/20 mt-8 pt-8 text-center">
           <p className="text-cream/70 text-sm">
-            © 2024 La Falescale. {t('footer.rights')} |
+            © 2026 La Falescale. {t('footer.rights')} |
             <Link
               to="/mentions-legales"
               className="hover:text-cream transition-colors ml-1"

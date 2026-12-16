@@ -1,11 +1,11 @@
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import logo from '../assets/logo.png';
 
 const UK_FLAG = "https://flagcdn.com/w40/gb.png";
 const FR_FLAG = "https://flagcdn.com/w40/fr.png";
+import logoSite from '../assets/Logo site.png';
 
 const Header = () => {
   const { t, i18n } = useTranslation();
@@ -19,10 +19,29 @@ const Header = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (isMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isMenuOpen]);
+
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    if (location.pathname === path) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
   const navItems = [
     { path: '/', labelKey: 'accueil' },
     { path: '/le-gite', labelKey: 'gite' },
     { path: '/activites', labelKey: 'activites' },
+    { path: '/ski', labelKey: 'ski' },
     { path: '/acces', labelKey: 'acces' },
     { path: '/reservation', labelKey: 'reserver' },
     { path: '/contact', labelKey: 'contact' },
@@ -52,24 +71,28 @@ const Header = () => {
         bg-cream ${isScrolled ? 'shadow-lg backdrop-blur-md py-2' : 'py-4'}
       `}
     >
-      <nav className="container mx-auto px-4 sm:px-6 lg:px-8">
+      <nav className="w-full px-4 sm:px-8 lg:px-12">
         <div className="flex justify-between items-center w-full">
           {/* Logo à gauche */}
-          <Link to="/" className="flex items-center">
-            <img
-              src={logo}
-              alt="Logo La Falescale"
-              className="h-16 w-auto object-contain self-center hover:scale-105 transition-transform duration-200 sm:h-16 h-12"
-            />
+          <Link 
+            to="/" 
+            onClick={(e) => {
+              setIsMenuOpen(false);
+              handleLinkClick(e, '/');
+            }} 
+            className="flex items-center"
+          >
+            <img src={logoSite} alt="Logo La Falescale" className="h-12 sm:h-16 w-auto object-contain" />
           </Link>
 
           {/* Navigation Desktop */}
-          <div className="hidden md:flex items-center space-x-8 mr-6">
+          <div className="hidden lg:flex items-center space-x-4 xl:space-x-8 mr-4 xl:mr-6">
             {navItems.map(({ path, labelKey }) => (
               <Link
                 key={path}
                 to={path}
-                className={`relative font-medium transition-colors duration-200 hover:text-savoyard ${
+                onClick={(e) => handleLinkClick(e, path)}
+                className={`relative font-medium transition-colors duration-200 hover:text-savoyard whitespace-nowrap ${
                   location.pathname === path
                     ? 'text-savoyard'
                     : 'text-warm-brown'
@@ -98,10 +121,10 @@ const Header = () => {
             >
               {flagIcons}
             </button>
-            {/* Hamburger mobile (md:hidden) */}
+            {/* Hamburger mobile (lg:hidden) */}
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="md:hidden p-2 rounded-lg hover:bg-savoyard/10 transition-colors"
+              className="lg:hidden p-2 rounded-lg hover:bg-savoyard/10 transition-colors"
               aria-label={isMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
             >
               {isMenuOpen ? (
@@ -115,13 +138,16 @@ const Header = () => {
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <div className="md:hidden absolute top-full left-0 w-full bg-cream/95 backdrop-blur-md shadow-lg border-t border-savoyard/20">
+          <div className="lg:hidden absolute top-full left-0 w-full bg-cream/95 backdrop-blur-md shadow-lg border-t border-savoyard/20 max-h-[calc(100vh-70px)] overflow-y-auto">
             <div className="px-4 py-6 space-y-4">
               {navItems.map(({ path, labelKey }) => (
                 <Link
                   key={path}
                   to={path}
-                  onClick={() => setIsMenuOpen(false)}
+                  onClick={(e) => {
+                    setIsMenuOpen(false);
+                    handleLinkClick(e, path);
+                  }}
                   className={`block py-2 font-medium transition-colors duration-200 hover:text-savoyard ${
                     location.pathname === path
                       ? 'text-savoyard'
@@ -131,7 +157,6 @@ const Header = () => {
                   {t(labelKey)}
                 </Link>
               ))}
-              {/* Retiré : Pas de bouton langue ici */}
             </div>
           </div>
         )}

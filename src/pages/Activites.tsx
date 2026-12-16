@@ -1,8 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
+import { useSearchParams, useLocation, Link } from 'react-router-dom';
 import { Star, ExternalLink } from 'lucide-react';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import L from 'leaflet';
+import { SEO } from '../components/SEO';
 
 // Types
 type ActiviteSurPlace = {
@@ -40,7 +43,8 @@ function FitBoundsIfNeeded({
   points,
   filterKey,
   mapReady,
-}: { points: [number, number][]; filterKey: string; mapReady: boolean }) {
+  maxZoom = 16,
+}: { points: [number, number][]; filterKey: string; mapReady: boolean; maxZoom?: number }) {
   const map = useMap();
   const lastFilter = useRef<string | null>(null);
 
@@ -49,11 +53,11 @@ function FitBoundsIfNeeded({
     // Seulement si le filtre change (pas au premier render)
     if (lastFilter.current !== null && lastFilter.current !== filterKey) {
       if (points.length > 1) {
-        map.fitBounds(points, { padding: [60, 60], maxZoom: 16 });
+        map.fitBounds(points, { padding: [60, 60], maxZoom: maxZoom });
       }
     }
     lastFilter.current = filterKey;
-  }, [points, filterKey, map, mapReady]);
+  }, [points, filterKey, map, mapReady, maxZoom]);
 
   return null;
 }
@@ -87,6 +91,8 @@ const CenterHomeButton = ({ zoom = 15 }: { zoom?: number }) => {
         border: '2px solid #a32b2b'
       }}
       title="Recentrer sur le gîte"
+      aria-label="Recentrer sur le gîte"
+      role="button"
       onClick={handleCenter}
     >
       <span style={{ fontSize: 28, lineHeight: 1 }}>🏡</span>
@@ -149,6 +155,10 @@ const Activites: React.FC = () => {
     15: { lat: 46.369965, lng: 6.326567 },
     16: { lat: 46.362696, lng: 6.326119 },
     17: { lat: 46.362567, lng: 6.331547 },
+    18: { lat: 46.380720, lng: 6.241010 },
+    19: { lat: 46.394444, lng: 6.252222 },
+    20: { lat: 46.4005, lng: 6.5908 },
+    21: { lat: 46.368748, lng: 6.326588 },
   };
   
   const poiListI18n = t('activitesPage.poiList', { returnObjects: true }) as Omit<POI, 'coord'>[];
@@ -157,14 +167,37 @@ const Activites: React.FC = () => {
     coord: POI_COORDS[p.id],
   }));  const excursions = t('activitesPage.excursionsSection.list', { returnObjects: true }) as Excursion[];
 
-  const [selectedActCat, setSelectedActCat] = useState<string>(actCategories[0]);
-  const [selectedPOIFilter, setSelectedPOIFilter] = useState<string>('all');
+  const [searchParams] = useSearchParams();
+  const categoryParam = searchParams.get('category');
+  const poiParam = searchParams.get('poi');
+  const [selectedActCat, setSelectedActCat] = useState<string>(categoryParam || actCategories[0]);
+  const [selectedPOIFilter, setSelectedPOIFilter] = useState<string>(poiParam || 'all');
   const [mapReady, setMapReady] = useState(false);
+  const location = useLocation();
   
   useEffect(() => {
-    setSelectedActCat(actCategories[0]);
-    // eslint-disable-next-line
-  }, [i18n.language]); // Ne dépend plus de actCategories
+    if (location.hash === '#map-section') {
+      const element = document.getElementById('map-section');
+      if (element) {
+        setTimeout(() => {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }, 500); // Small delay to ensure content is rendered
+      }
+    }
+  }, [location.hash]);
+  
+  useEffect(() => {
+    if (categoryParam) {
+      setSelectedActCat(categoryParam);
+    } else {
+      setSelectedActCat(actCategories[0]);
+    }
+    if (poiParam) {
+      setSelectedPOIFilter(poiParam);
+    } else {
+      setSelectedPOIFilter('all');
+    }
+  }, [i18n.language, categoryParam, poiParam]); // Ne dépend plus de actCategories
   // -------- Filtres dynamiques -------- //
   const filteredActs = selectedActCat === actCategories[0]
     ? activitesSurPlace
@@ -174,24 +207,48 @@ const Activites: React.FC = () => {
     ? pointsInteret
     : pointsInteret.filter((p: POI) => p.type === selectedPOIFilter);
 
-  const coordsList: [number, number][] = [
+  const coordsList: [number, number][] = React.useMemo(() => [
     GITE_COORDS,
     ...filteredPOI
       .map((p: POI) => p.coord ? [p.coord.lat, p.coord.lng] as [number, number] : null)
       .filter((c): c is [number, number] => !!c)
-  ];
+  ], [filteredPOI]);
 
   return (
-    <div className="pt-20">
+    <main className="pt-20">
+      <SEO 
+        title="Activités - La Falescale - Gîte à Yvoire"
+        description="Découvrez les nombreuses activités à faire lors de votre séjour au gîte La Falescale : baignade, visites, restaurants, et excursions autour du Lac Léman."
+      />
       {/* Header */}
-      <section style={{ backgroundColor: "#a32b2b" }} className="py-16 text-cream">
-        <div className="container mx-auto px-4 text-center">
-          <h1 className="font-playfair text-4xl md:text-5xl font-bold mb-4">
+      <section className="relative w-full h-[60vh] sm:h-[70vh] overflow-hidden">
+        <div className="absolute inset-0">
+          <img
+            src="https://images.pexels.com/photos/1632790/pexels-photo-1632790.jpeg?auto=compress&cs=tinysrgb&w=1920"
+            alt="Vue magnifique sur le Lac Léman, activités nautiques et paysages autour d'Yvoire"
+            className="w-full h-full object-cover object-center"
+            referrerPolicy="no-referrer"
+            fetchPriority="high"
+          />
+          <div className="absolute inset-0 bg-black/40"></div>
+        </div>
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 sm:px-6 lg:px-8 z-10">
+          <motion.h1
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.8 }}
+            className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 leading-tight text-cream"
+          >
             {t('activitesPage.header.title')}
-          </h1>
-          <p className="text-xl opacity-90 max-w-3xl mx-auto">
+          </motion.h1>
+          <motion.p
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="text-xl md:text-2xl font-light px-2 text-cream max-w-3xl"
+          >
             {t('activitesPage.header.subtitle')}
-          </p>
+          </motion.p>
         </div>
       </section>
 
@@ -212,7 +269,7 @@ const Activites: React.FC = () => {
               <button
                 key={cat}
                 onClick={() => setSelectedActCat(cat)}
-                className={`px-4 py-2 rounded-full transition ${
+                className={`cursor-pointer px-4 py-2 rounded-full transition ${
                   selectedActCat === cat
                     ? 'bg-savoyard text-cream shadow-lg'
                     : 'bg-cream text-warm-brown hover:bg-savoyard/10'
@@ -223,38 +280,90 @@ const Activites: React.FC = () => {
             ))}
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredActs.map((a: ActiviteSurPlace, i: number) => (
-              <div key={i} className="bg-cream p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300">
-                <div className="text-4xl mb-4 text-center">{a.icon}</div>
-                <h3 className="font-semibold text-warm-brown text-xl mb-3 text-center">
-                  {a.title}
-                </h3>
-                <p className="text-soft-green text-center mb-4">{a.description}</p>
-                <div className="text-center">
-                  <span
-                    className={`inline-block px-3 py-1 rounded-full text-sm font-medium ${
-                      a.option
-                        ? 'bg-orange-100 text-orange-800'
+            {filteredActs.map((a: ActiviteSurPlace, i: number) => {
+              const content = (
+                <div className="bg-cream p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col h-full">
+                  <div className="text-4xl mb-4 text-center">{a.icon}</div>
+                  <h3 className="font-semibold text-warm-brown text-xl mb-2 text-center">
+                    {a.title}
+                  </h3>
+                  <div className="min-h-[4rem] flex flex-col items-center justify-center mb-2">
+                    {a.description && (
+                      <p className="text-soft-green text-center text-sm leading-snug">{a.description}</p>
+                    )}
+                    { (a.title === 'Randonnée' || a.title === 'Hiking') && (
+                      <a
+                        href="https://www.alltrails.com/fr/explore?b_br_lat=46.34716116966035&b_br_lng=6.381883553082446&b_tl_lat=46.38103641554329&b_tl_lng=6.287947133239612"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block text-center text-savoyard font-semibold hover:underline text-sm"
+                      >
+                        {t('activitesPage.onSite.allTrails')}
+                      </a>
+                    )}
+                    { (a.title === 'Vélos' || a.title === 'Bikes') && (
+                      <div className="space-y-3 mt-4">
+                        <p className="text-xs text-soft-green text-center">
+                          {t('activitesPage.onSite.bikeCaution')}
+                        </p>
+                        <a
+                          href="https://www.komoot.com/fr-fr/discover/Lieu_s%C3%A9lectionn%C3%A9_sur_la_carte/@46.3655512,6.3324458/tours?sport=touringbicycle&max_distance=4820&pageNumber=1&openSendToDialog=true"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="block text-center text-savoyard font-semibold hover:underline text-sm"
+                        >
+                          {t('activitesPage.onSite.komoot')}
+                        </a>
+                      </div>
+                    )}
+                  </div>
+                  <div className="text-center mt-auto">
+                    <span
+                      className={`inline-block px-3 py-1 rounded-full text-sm font-medium ${
+                        a.option
+                          ? 'bg-orange-100 text-orange-800'
+                          : a.disponibilite
+                            ? 'bg-green-100 text-green-800'
+                            : 'bg-red-100 text-red-800'
+                      }`}
+                    >
+                      {a.option
+                        ? t('activitesPage.onSite.optionnel')
                         : a.disponibilite
-                          ? 'bg-green-100 text-green-800'
-                          : 'bg-red-100 text-red-800'
-                    }`}
-                  >
-                    {a.option
-                      ? t('activitesPage.onSite.optionnel')
-                      : a.disponibilite
-                        ? t('activitesPage.onSite.compris')
-                        : t('activitesPage.onSite.surDemande')}
-                  </span>
+                          ? t('activitesPage.onSite.compris')
+                          : t('activitesPage.onSite.surDemande')}
+                    </span>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+
+              if (a.title === 'Baignade' || a.title === 'Swimming') {
+                return (
+                  <Link 
+                    key={i} 
+                    to="/activites?poi=detente#map-section" 
+                    className="block"
+                    onClick={() => {
+                      setTimeout(() => {
+                        const element = document.getElementById('map-section');
+                        if (element) {
+                          element.scrollIntoView({ behavior: 'smooth' });
+                        }
+                      }, 100);
+                    }}
+                  >
+                    {content}
+                  </Link>
+                );
+              }
+              return <div key={i}>{content}</div>;
+            })}
           </div>
         </div>
       </section>
 
       {/* Points d'intérêt */}
-      <section className="py-16 bg-soft-green/5">
+      <section id="map-section" className="py-16 bg-soft-green/5">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="font-playfair text-3xl font-bold text-warm-brown mb-4">
@@ -269,7 +378,7 @@ const Activites: React.FC = () => {
               <button
                 key={f.id}
                 onClick={() => setSelectedPOIFilter(f.id)}
-                className={`flex items-center space-x-2 px-4 py-2 rounded-full transition ${
+                className={`cursor-pointer flex items-center space-x-2 px-4 py-2 rounded-full transition ${
                   selectedPOIFilter === f.id
                     ? 'bg-savoyard text-cream shadow-lg'
                     : 'bg-cream text-warm-brown hover:bg-savoyard/10'
@@ -344,7 +453,7 @@ const Activites: React.FC = () => {
     {/* === Itinéraire juste après site & téléphone === */}
     {p.hasItinerary !== false && p.coord && (
       <a
-        href={`https://www.google.com/maps/dir/?api=1&origin=130+Rue+des+Bouchets,+Yvoire&destination=${p.coord.lat},${p.coord.lng}&travelmode=${p.nom === "Plage d'Excenevex" ? "bicycling" : "walking"}`}
+        href={`https://www.google.com/maps/dir/?api=1&origin=130+Rue+des+Bouchets,+Yvoire&destination=${p.coord.lat},${p.coord.lng}&travelmode=${p.id === 12 ? "bicycling" : [18, 19].includes(p.id) ? "transit" : p.id === 20 ? "driving" : "walking"}`}
         target="_blank"
         rel="noopener noreferrer"
         className="flex items-center gap-1 text-savoyard hover:text-warm-brown font-medium text-xs mt-1 underline"
@@ -392,6 +501,7 @@ const Activites: React.FC = () => {
                   points={coordsList}
                   filterKey={selectedPOIFilter}
                   mapReady={mapReady}
+                  maxZoom={selectedPOIFilter === 'detente' ? 17 : 16}
                 />
                 <CenterHomeButton />
               </MapContainer>
@@ -399,7 +509,13 @@ const Activites: React.FC = () => {
           </div>
           {/* Cartes POI en dessous */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredPOI.map((p: POI) => (
+            {[...filteredPOI].sort((a, b) => {
+              if (!a.coord) return 1;
+              if (!b.coord) return -1;
+              const distA = L.latLng(GITE_COORDS[0], GITE_COORDS[1]).distanceTo(L.latLng(a.coord.lat, a.coord.lng));
+              const distB = L.latLng(GITE_COORDS[0], GITE_COORDS[1]).distanceTo(L.latLng(b.coord.lat, b.coord.lng));
+              return distA - distB;
+            }).map((p: POI) => (
               <div
                 key={p.id}
                 className="bg-cream p-6 rounded-xl shadow-md hover:shadow-lg transition-all duration-300"
@@ -445,7 +561,7 @@ const Activites: React.FC = () => {
                 {/* Toujours afficher l’itinéraire en dernier */}
                 {p.hasItinerary !== false && p.coord && (
                   <a
-                    href={`https://www.google.com/maps/dir/?api=1&origin=130+Rue+des+Bouchets,+Yvoire&destination=${p.coord.lat},${p.coord.lng}&travelmode=${p.nom === "Plage d'Excenevex" ? "bicycling" : "walking"}`}
+                    href={`https://www.google.com/maps/dir/?api=1&origin=130+Rue+des+Bouchets,+Yvoire&destination=${p.coord.lat},${p.coord.lng}&travelmode=${p.id === 12 ? "bicycling" : [18, 19].includes(p.id) ? "transit" : p.id === 20 ? "driving" : "walking"}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-savoyard underline block mt-2"
@@ -476,7 +592,7 @@ const Activites: React.FC = () => {
                 style={{ animationDelay: `${idx * 0.2}s` }}
               >
                 {ex.image && (
-                  <img src={ex.image} alt={ex.titre} className="w-full h-48 object-cover" />
+                  <img src={ex.image} alt={`Excursion recommandée au départ du gîte La Falescale : ${ex.titre}`} className="w-full h-48 object-cover" referrerPolicy="no-referrer" loading="lazy" />
                 )}
                 <div className="p-6">
                   <h3 className="font-semibold text-warm-brown text-xl mb-2">{ex.titre}</h3>
@@ -488,7 +604,7 @@ const Activites: React.FC = () => {
           </div>
         </div>
       </section>
-    </div>
+    </main>
   );
 };
 

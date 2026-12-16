@@ -1,103 +1,216 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Calendar, Users, Euro, Clock, CheckCircle, AlertCircle } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Calendar as CalendarIcon, Users, Euro, Clock, CheckCircle, AlertCircle, Mail } from 'lucide-react';
+import { SEO } from '../components/SEO';
+import imageExterieur2 from '../assets/Extérieurs (2).webp';
+import { DayPicker, DateRange } from 'react-day-picker';
+import { eachDayOfInterval, format } from 'date-fns';
+import { fr, enUS } from 'date-fns/locale';
+
+interface BlockedRange {
+  start: string;
+  end: string;
+}
 
 const Reservation = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
-  const [selectedDates, setSelectedDates] = useState({ start: '', end: '' });
+  const [dateRange, setDateRange] = useState<DateRange | undefined>();
   const [guests, setGuests] = useState(2);
-  const [isChecking, setIsChecking] = useState(false);
+  const [blockedDates, setBlockedDates] = useState<Date[]>([]);
+  const [isError, setIsError] = useState(false);
+  const [numberOfMonths, setNumberOfMonths] = useState(1);
 
-  // Données dynamiques traduites
+  const handleSelect = (range: DateRange | undefined) => {
+    if (!range) {
+      setDateRange(undefined);
+      return;
+    }
+
+    if (range.from && range.to) {
+      // Validate minimum 2 nights (which means 3 days: from, middle, to)
+      const diffTime = range.to.getTime() - range.from.getTime();
+      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+      
+      // If the selected range is less than 2 nights (2 days difference)
+      if (diffDays > 0 && diffDays < 2) {
+        // Just select the 'from' date to let user pick a correct 'to' date
+        setDateRange({ from: range.from, to: undefined });
+        return;
+      }
+
+      // Check for overlapping blocked dates
+      const isOverlapping = blockedDates.some((blockedDate) => {
+        const blockTime = new Date(blockedDate.getFullYear(), blockedDate.getMonth(), blockedDate.getDate()).getTime();
+        const fromTime = new Date(range.from!.getFullYear(), range.from!.getMonth(), range.from!.getDate()).getTime();
+        const toTime = new Date(range.to!.getFullYear(), range.to!.getMonth(), range.to!.getDate()).getTime();
+        
+        return blockTime >= fromTime && blockTime <= toTime;
+      });
+
+      if (isOverlapping) {
+        // Overlap detected, reset 'to' date
+        setDateRange({ from: range.from, to: undefined });
+        return;
+      }
+    }
+
+    setDateRange(range);
+  };
+
+  // Dynamic translated data
   const tarifs = t('reservationPage.tarifs', { returnObjects: true }) as {
     saison: string;
     prix: number;
-    description: string;
-  }[];
-
-  const conditions = t('reservationPage.conditions', { returnObjects: true }) as {
-    icon: any;
-    title: string;
-    detail: string;
   }[];
 
   const cancellation = t('reservationPage.cancellation', { returnObjects: true }) as string[];
 
-  const handleCheckAvailability = () => {
-    if (!selectedDates.start || !selectedDates.end) {
+  const conditions = t('reservationPage.conditions', { returnObjects: true }) as {
+    icon: string;
+    title: string;
+    detail: string;
+  }[];
+
+  const getIcon = (iconName: string) => {
+    switch (iconName) {
+      case 'Clock': return <Clock className="w-8 h-8 text-savoyard mx-auto mb-3" />;
+      case 'CheckCircle': return <CheckCircle className="w-8 h-8 text-savoyard mx-auto mb-3" />;
+      case 'AlertCircle': return <AlertCircle className="w-8 h-8 text-savoyard mx-auto mb-3" />;
+      default: return null;
+    }
+  };
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth >= 768) setNumberOfMonths(2);
+      else setNumberOfMonths(1);
+    };
+    handleResize(); // Init
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  useEffect(() => {
+    const fetchCalendar = async () => {
+      try {
+        const response = await fetch('/api/calendar');
+        const data = await response.json();
+        
+        if (data.success) {
+          const dates: Date[] = [];
+          data.bookedDates.forEach((range: BlockedRange) => {
+            const start = new Date(range.start);
+            const end = new Date(range.end);
+            end.setDate(end.getDate() - 1); // Checkout day shouldn't be blocked entirely
+            if (!isNaN(start.getTime()) && !isNaN(end.getTime()) && start <= end) {
+              const days = eachDayOfInterval({ start, end });
+              dates.push(...days);
+            }
+          });
+          setBlockedDates(dates);
+        } else {
+          setIsError(true);
+        }
+      } catch (error) {
+        console.error(error);
+        setIsError(true);
+      }
+    };
+    fetchCalendar();
+  }, []);
+
+  const navigate = useNavigate();
+
+  const handleBookingRequest = () => {
+    if (!dateRange || !dateRange.from || !dateRange.to) {
       alert(t('reservationPage.form.missingDates'));
       return;
     }
-    setIsChecking(true);
-    setTimeout(() => {
-      setIsChecking(false);
-      alert(t('reservationPage.form.success'));
-    }, 2000);
+    
+    const startStr = format(dateRange.from, 'dd/MM/yyyy');
+    const endStr = format(dateRange.to, 'dd/MM/yyyy');
+    navigate(`/contact?arrival=${encodeURIComponent(startStr)}&departure=${encodeURIComponent(endStr)}`);
   };
 
   const openAirbnb = () => {
-    window.open('https://www.airbnb.fr/rooms/lafalescale', '_blank');
-  };
-
-  const openBooking = () => {
-    window.open('https://www.booking.com/hotel/fr/la-falescale.html', '_blank');
-  };
-
-  // Pour mapper les icônes dans le tableau de conditions
-  const iconMap = {
-    Clock,
-    CheckCircle,
-    AlertCircle,
+    window.open('https://www.airbnb.fr/rooms/1697694660538040625?unique_share_id=db2171ea-c668-40e3-a031-ffa8be1a8c97&viralityEntryPoint=1&s=76', '_blank');
   };
 
   return (
-    <div className="pt-20">
+    <main className="pt-20">
+      <SEO 
+        title="Réservation - La Falescale - Gîte à Yvoire"
+        description="Réservez votre séjour au gîte La Falescale à Yvoire. Consultez nos tarifs, disponibilités et conditions de réservation pour vos vacances au Lac Léman."
+      />
       {/* Header */}
-      <section style={{ backgroundColor: "#a32b2b" }} className="py-16 text-cream">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="font-playfair text-4xl md:text-5xl font-bold mb-4">
+      <section className="relative w-full h-[60vh] sm:h-[70vh] overflow-hidden">
+        <div className="absolute inset-0">
+          <img
+            src={imageExterieur2}
+            alt="Ambiance détente pour préparer votre réservation au gîte La Falescale"
+            className="w-full h-full object-cover object-center"
+            referrerPolicy="no-referrer"
+            fetchPriority="high"
+          />
+          <div className="absolute inset-0 bg-black/40"></div>
+        </div>
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 sm:px-6 lg:px-8 z-10">
+          <motion.h1
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.8 }}
+            className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 leading-tight text-cream"
+          >
             {t('reservationPage.header.title')}
-          </h1>
-          <p className="text-xl opacity-90 max-w-2xl mx-auto">
+          </motion.h1>
+          <motion.p
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="text-xl md:text-2xl font-light px-2 text-cream max-w-3xl"
+          >
             {t('reservationPage.header.subtitle')}
-          </p>
+          </motion.p>
         </div>
       </section>
 
       {/* Réservation Form */}
       <section className="py-16">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
+          <div className="flex flex-col lg:flex-row gap-8 lg:gap-12">
             {/* Formulaire */}
-            <div className="bg-cream p-8 rounded-2xl shadow-lg">
+            <div className="flex-1 bg-cream p-5 sm:p-8 rounded-2xl shadow-lg w-full overflow-hidden">
               <h2 className="font-playfair text-2xl font-bold text-warm-brown mb-6">
                 {t('reservationPage.form.title')}
               </h2>
+              <p className="text-soft-green mb-6">
+                {t('reservationPage.form.subtitle')}
+              </p>
               <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-warm-brown font-medium mb-2">
-                      {t('reservationPage.form.arrival')}
-                    </label>
-                    <input
-                      type="date"
-                      className="w-full p-3 border border-soft-green/30 rounded-lg focus:ring-2 focus:ring-savoyard focus:border-transparent"
-                      value={selectedDates.start}
-                      onChange={(e) => setSelectedDates({...selectedDates, start: e.target.value})}
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-warm-brown font-medium mb-2">
-                      {t('reservationPage.form.departure')}
-                    </label>
-                    <input
-                      type="date"
-                      className="w-full p-3 border border-soft-green/30 rounded-lg focus:ring-2 focus:ring-savoyard focus:border-transparent"
-                      value={selectedDates.end}
-                      onChange={(e) => setSelectedDates({...selectedDates, end: e.target.value})}
-                    />
-                  </div>
+                <div className="flex justify-center mx-auto bg-white p-2 sm:p-4 rounded-xl border border-soft-green/30 overflow-x-auto max-w-full">
+                  <DayPicker
+                    mode="range"
+                    selected={dateRange}
+                    onSelect={handleSelect}
+                    disabled={[
+                      ...blockedDates,
+                      { before: new Date() }
+                    ]}
+                    modifiers={{ booked: blockedDates }}
+                    locale={i18n.language === 'fr' ? fr : enUS}
+                    numberOfMonths={numberOfMonths}
+                    className="mx-auto"
+                    modifiersClassNames={{
+                      selected: 'bg-savoyard text-cream rounded-md',
+                      range_start: 'bg-savoyard text-cream rounded-l-md',
+                      range_end: 'bg-savoyard text-cream rounded-r-md',
+                      range_middle: 'bg-savoyard/10 text-warm-brown',
+                      booked: 'rdp-day_booked', 
+                    }}
+                  />
                 </div>
 
                 <div>
@@ -116,15 +229,75 @@ const Reservation = () => {
                   </select>
                 </div>
 
+                {dateRange?.from && dateRange?.to && (
+                  <div className="mt-6 p-4 rounded-xl border border-savoyard/20 bg-savoyard/5 text-warm-brown text-sm space-y-2">
+                    <div className="flex justify-between font-semibold text-base mb-3 border-b border-savoyard/10 pb-2">
+                      <span>{t('reservationPage.priceDetails.title', 'Détail du tarif estimé')}</span>
+                    </div>
+                    {(() => {
+                      const from = dateRange.from;
+                      const to = dateRange.to;
+                      const nightsCount = Math.ceil((to.getTime() - from.getTime()) / (1000 * 60 * 60 * 24));
+                      
+                      // Prix par nuit lus dans le tableau des tarifs (i18n) : [haute, moyenne, basse]
+                      const [prixHaute, prixMoyenne, prixBasse] = tarifs.map((tarif) => tarif.prix);
+                      let totalNightsPrice = 0;
+                      let cleaningFee = 30;
+                      let touristTax = nightsCount * guests * 2;
+                      
+                      const current = new Date(from);
+                      while (current < to) {
+                        const month = current.getMonth();
+                        if (month === 6 || month === 7) { // July (6), August (7)
+                          totalNightsPrice += prixHaute;
+                        } else if (month === 4 || month === 5 || month === 8) { // May (4), June (5), Sept (8)
+                          totalNightsPrice += prixMoyenne;
+                        } else {
+                          totalNightsPrice += prixBasse;
+                        }
+                        current.setDate(current.getDate() + 1);
+                      }
+                      
+                      const total = totalNightsPrice + cleaningFee + touristTax;
+                      
+                      return (
+                        <>
+                          <div className="flex justify-between">
+                            <span>{nightsCount} {nightsCount > 1 ? t('reservationPage.priceDetails.nights', 'nuits') : t('reservationPage.priceDetails.night', 'nuit')}</span>
+                            <span>{totalNightsPrice} €</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span>{t('reservationPage.priceDetails.cleaning', 'Frais de ménage')}</span>
+                            <span>{cleaningFee} €</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span>{t('reservationPage.priceDetails.tax', 'Taxes de séjour')} ({guests} pers.)</span>
+                            <span>{touristTax} €</span>
+                          </div>
+                          <div className="flex justify-between font-bold text-base mt-2 pt-2 border-t border-savoyard/10">
+                            <span>{t('reservationPage.priceDetails.total', 'Total estimé')}</span>
+                            <span>{total} €</span>
+                          </div>
+                        </>
+                      );
+                    })()}
+                  </div>
+                )}
+
                 <button
                   type="button"
-                  onClick={handleCheckAvailability}
-                  disabled={isChecking}
-                  className="w-full bg-savoyard hover:bg-light-savoyard text-cream py-3 px-6 rounded-lg font-semibold transition-colors flex items-center justify-center space-x-2 disabled:opacity-50"
+                  onClick={handleBookingRequest}
+                  className="w-full bg-savoyard hover:bg-light-savoyard text-cream py-3 px-6 rounded-lg font-semibold transition-colors flex items-center justify-center space-x-2"
                 >
-                  <Calendar className="w-5 h-5" />
-                  <span>{isChecking ? t('reservationPage.form.checking') : t('reservationPage.form.check')}</span>
+                  <Mail className="w-5 h-5" />
+                  <span>{t('reservationPage.form.send')}</span>
                 </button>
+
+                {isError && (
+                  <div className="p-4 rounded-lg mt-4 text-center font-medium bg-red-100 text-red-800">
+                    {t('reservationPage.form.errorCheck')}
+                  </div>
+                )}
               </form>
 
               <div className="mt-8 p-4 bg-soft-green/10 rounded-lg">
@@ -135,8 +308,8 @@ const Reservation = () => {
             </div>
 
             {/* Réservation directe */}
-            <div>
-              <div className="bg-cream p-8 rounded-2xl shadow-lg mb-6">
+            <div className="w-full lg:w-1/3 lg:max-w-sm flex-shrink-0 space-y-6">
+              <div className="bg-cream p-6 sm:p-8 rounded-2xl shadow-lg">
                 <h3 className="font-playfair text-xl font-bold text-warm-brown mb-4">
                   {t('reservationPage.direct.title')}
                 </h3>
@@ -149,12 +322,6 @@ const Reservation = () => {
                     className="block w-full bg-gradient-to-r from-pink-500 to-pink-600 text-white py-4 px-6 rounded-lg font-semibold text-center hover:from-pink-600 hover:to-pink-700 transition-all cursor-pointer"
                   >
                     {t('reservationPage.direct.airbnb')}
-                  </button>
-                  <button
-                    onClick={openBooking}
-                    className="block w-full bg-gradient-to-r from-blue-600 to-blue-700 text-white py-4 px-6 rounded-lg font-semibold text-center hover:from-blue-700 hover:to-blue-800 transition-all cursor-pointer"
-                  >
-                    {t('reservationPage.direct.booking')}
                   </button>
                 </div>
               </div>
@@ -170,7 +337,7 @@ const Reservation = () => {
                     <p className="text-sm text-soft-green">{t('reservationPage.capacity.max')}</p>
                   </div>
                   <div className="p-4 bg-savoyard/10 rounded-lg">
-                    <Calendar className="w-8 h-8 text-savoyard mx-auto mb-2" />
+                    <CalendarIcon className="w-8 h-8 text-savoyard mx-auto mb-2" />
                     <p className="font-semibold text-warm-brown">{t('reservationPage.capacity.nights')}</p>
                     <p className="text-sm text-soft-green">{t('reservationPage.capacity.min')}</p>
                   </div>
@@ -199,13 +366,15 @@ const Reservation = () => {
                 className="bg-cream p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow animate-slide-up"
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
-                <h3 className="font-semibold text-warm-brown mb-2">{tarif.saison}</h3>
-                <div className="flex items-center justify-center mb-4">
-                  <Euro className="w-6 h-6 text-savoyard mr-1" />
-                  <span className="text-3xl font-bold text-savoyard">{tarif.prix}</span>
-                  <span className="text-soft-green ml-1">{t('reservationPage.night')}</span>
+                <h3 className="font-semibold text-warm-brown text-center mb-2">{tarif.saison}</h3>
+                <div className="flex flex-col items-center justify-center mb-4">
+                  <div className="flex items-center justify-center">
+                    <Euro className="w-6 h-6 text-savoyard mr-1" />
+                    <span className="text-3xl font-bold text-savoyard">{tarif.prix}</span>
+                    <span className="text-soft-green ml-1">{t('reservationPage.night')}</span>
+                  </div>
+                  <p className="text-xs text-warm-brown font-medium opacity-80 mt-1">{t('reservationPage.cleaningFee')}</p>
                 </div>
-                <p className="text-sm text-soft-green text-center">{tarif.description}</p>
               </div>
             ))}
           </div>
@@ -226,20 +395,13 @@ const Reservation = () => {
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
-            {conditions.map((condition, index) => {
-              const Icon = iconMap[condition.icon as keyof typeof iconMap];
-              return (
-                <div
-                  key={index}
-                  className="bg-cream p-6 rounded-xl shadow-md text-center animate-slide-up"
-                  style={{ animationDelay: `${index * 0.1}s` }}
-                >
-                  <Icon className="w-8 h-8 text-savoyard mx-auto mb-3" />
-                  <h3 className="font-semibold text-warm-brown mb-2">{condition.title}</h3>
-                  <p className="text-sm text-soft-green">{condition.detail}</p>
-                </div>
-              );
-            })}
+            {conditions.map((condition, index) => (
+              <div key={index} className="bg-cream p-6 rounded-xl shadow-md text-center animate-slide-up">
+                {getIcon(condition.icon)}
+                <h3 className="font-semibold text-warm-brown mb-2">{condition.title}</h3>
+                <p className="text-sm text-soft-green">{condition.detail}</p>
+              </div>
+            ))}
           </div>
           <div className="max-w-3xl mx-auto mt-12 bg-cream p-8 rounded-xl">
             <h3 className="font-playfair text-xl font-bold text-warm-brown mb-4">
@@ -251,7 +413,7 @@ const Reservation = () => {
           </div>
         </div>
       </section>
-    </div>
+    </main>
   );
 };
 
