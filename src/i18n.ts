@@ -629,13 +629,16 @@ livret: {
     guideTitle: "Vers l'entrée du gîte",
     guideDesc: "Depuis la cour, laissez-vous guider vers l'entrée.",
     keyTitle: "Boîte à clés",
-    keyDesc: "Elle se trouve juste au niveau de la porte d'entrée du gîte. Le code d'ouverture est 7654."
+    keyDesc: "Elle se trouve juste au niveau de la porte d'entrée du gîte.",
+    keyCodeLabel: "Code d'ouverture :",
+    codeSurDemande: "communiqué par message avant votre arrivée"
   },
   wifi: {
     title: "Réseau Wi-Fi",
     ssidLabel: "Nom du réseau (SSID) :",
     passwordLabel: "Mot de passe :",
-    copyTitle: "Copier le mot de passe"
+    copyTitle: "Copier le mot de passe",
+    surDemande: "communiqué par message avant votre arrivée"
   },
   securite: {
     title: "Sécurité",
@@ -1326,13 +1329,16 @@ livret: {
     guideTitle: "Towards the entrance",
     guideDesc: "From the courtyard, follow the path to the entrance.",
     keyTitle: "Key box",
-    keyDesc: "Located just by the entrance door of the guest apartment. The access code is 7654."
+    keyDesc: "Located just by the entrance door of the guest apartment.",
+    keyCodeLabel: "Access code:",
+    codeSurDemande: "sent to you by message before your arrival"
   },
   wifi: {
     title: "Wi-Fi Network",
     ssidLabel: "Network name (SSID):",
     passwordLabel: "Password:",
-    copyTitle: "Copy password"
+    copyTitle: "Copy password",
+    surDemande: "sent to you by message before your arrival"
   },
   securite: {
     title: "Safety",

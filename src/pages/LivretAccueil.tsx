@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { SEO } from '../components/SEO';
 import { useTranslation, Trans } from 'react-i18next';
 import {
@@ -186,12 +186,28 @@ const ImageCarousel = ({ images, altPrefix }: { images: string[], altPrefix: str
   );
 }
 
-const LivretAccueil = () => {
+type CodesAcces = { codeBoite: string | null; wifiMotDePasse: string | null };
+
+const LivretAccueil = ({ cle }: { cle: string }) => {
   const { t } = useTranslation();
   const [copied, setCopied] = useState(false);
-  const wifiPassword = "yvoire_lafalescale";
+  // Codes demandés au serveur avec la clé du lien (null tant que la réponse n'est pas arrivée)
+  const [acces, setAcces] = useState<CodesAcces | null>(null);
+
+  useEffect(() => {
+    const aucun: CodesAcces = { codeBoite: null, wifiMotDePasse: null };
+    fetch(`/api/livret?cle=${encodeURIComponent(cle)}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => setAcces(d && d.success ? d : aucun))
+      .catch(() => setAcces(aucun));
+  }, [cle]);
+
+  const wifiPassword = acces?.wifiMotDePasse ?? '';
+  const afficherCode = (valeur: string | null | undefined, cleTexte: string) =>
+    valeur ?? (acces ? t(cleTexte) : '…');
 
   const handleCopy = () => {
+    if (!wifiPassword) return;
     navigator.clipboard.writeText(wifiPassword);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
@@ -333,7 +349,11 @@ const LivretAccueil = () => {
 
               <div>
                 <h3 className="font-semibold text-warm-brown mb-2">{t('livret.arrivee.keyTitle')}</h3>
-                <p className="text-sm mb-3">{t('livret.arrivee.keyDesc')}</p>
+                <p className="text-sm mb-1">{t('livret.arrivee.keyDesc')}</p>
+                <p className="text-sm mb-3">
+                  {t('livret.arrivee.keyCodeLabel')}{' '}
+                  <strong className="font-mono text-warm-brown">{afficherCode(acces?.codeBoite, 'livret.arrivee.codeSurDemande')}</strong>
+                </p>
                 <ImageCarousel images={[boiteCles]} altPrefix="Boîte à clés" />
               </div>
             </div>
@@ -359,10 +379,11 @@ const LivretAccueil = () => {
                 <p className="text-sm text-soft-green mb-1">{t('livret.wifi.passwordLabel')}</p>
                 <div className="flex items-center gap-3">
                   <code className="bg-cream px-3 py-2 rounded-lg text-warm-brown font-mono font-medium flex-1">
-                    {wifiPassword}
+                    {afficherCode(acces?.wifiMotDePasse, 'livret.wifi.surDemande')}
                   </code>
                   <button
                     onClick={handleCopy}
+                    disabled={!wifiPassword}
                     className="bg-savoyard hover:bg-light-savoyard text-cream p-2 rounded-lg transition-colors flex items-center justify-center min-w-[40px]"
                     title={t('livret.wifi.copyTitle')}
                   >

@@ -26,6 +26,17 @@ function ScrollToTop() {
   return null;
 }
 
+// Le livret d'accueil s'ouvre avec le lien personnel envoyé aux voyageurs
+// (/livret-bienvenue-<clé>) : la clé n'est écrite nulle part dans le code du site.
+const PREFIXE_LIVRET = '/livret-bienvenue-';
+function AutresPages() {
+  const { pathname } = useLocation();
+  if (pathname.startsWith(PREFIXE_LIVRET)) {
+    return <LivretAccueil cle={pathname.slice(PREFIXE_LIVRET.length)} />;
+  }
+  return null;
+}
+
 function App() {
   return (
     <Suspense fallback={<div className="flex items-center justify-center h-screen bg-cream text-warm-brown font-playfair text-2xl">Chargement...</div>}>
@@ -43,7 +54,7 @@ function App() {
               <Route path="/ski" element={<Ski />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/acces" element={<Acces />} />
-              <Route path="/livret-bienvenue-8x2f9q" element={<LivretAccueil />} />
+              <Route path="*" element={<AutresPages />} />
             </Routes>
           </main>
           <Footer />
