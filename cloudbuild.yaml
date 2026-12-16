@@ -1,0 +1,28 @@
+# Publication de lafalescale.fr par Google Cloud Build.
+# Lancé automatiquement à chaque envoi sur la branche main (déclencheur Cloud Build),
+# ou à la main depuis Cloud Shell : bash scripts/publier.sh
+# Si la nouvelle version ne démarre pas, Cloud Run garde l'ancienne en ligne.
+substitutions:
+  _REGION: europe-west1
+  _SERVICE: la-falescale
+  _IMAGE: europe-west1-docker.pkg.dev/${PROJECT_ID}/lafalescale/site
+
+steps:
+  - id: construction
+    name: gcr.io/cloud-builders/docker
+    args: ['build', '-t', '${_IMAGE}:${BUILD_ID}', '.']
+
+  - id: envoi
+    name: gcr.io/cloud-builders/docker
+    args: ['push', '${_IMAGE}:${BUILD_ID}']
+
+  - id: publication
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    entrypoint: gcloud
+    args: ['run', 'deploy', '${_SERVICE}', '--image', '${_IMAGE}:${BUILD_ID}', '--region', '${_REGION}', '--quiet']
+
+images: ['${_IMAGE}:${BUILD_ID}']
+
+options:
+  dynamicSubstitutions: true
+  logging: CLOUD_LOGGING_ONLY

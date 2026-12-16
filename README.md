@@ -1,20 +1,41 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# La Falescale — site du gîte à Yvoire
 
-# Run and deploy your AI Studio app
+Site en ligne : https://lafalescale.fr
 
-This contains everything you need to run your app locally.
+## Ce qu'il y a dedans
 
-View your app in AI Studio: https://ai.studio/apps/e7cffb4c-186f-4810-9483-dcf3ba865951
+- **Site** : React + TypeScript + Vite + Tailwind CSS, dans `src/`
+  - pages dans `src/pages/`, textes français et anglais dans `src/i18n.ts`
+  - **tarifs dans `src/tarifs.ts`** : le seul fichier à modifier pour changer les prix
+    (tableau des tarifs, prix estimé des pages Réservation et Contact)
+- **Serveur** : Express, dans `server.ts`
+  - sert le site
+  - `/api/calendar` : dates déjà réservées, lues dans le calendrier Airbnb (iCal)
+- **Formulaire de contact et demandes de réservation** : envoyés par Web3Forms,
+  directement depuis la page Contact (clé publique dans `src/pages/Contact.tsx`)
 
-## Run Locally
+## Travailler en local
 
-**Prerequisites:**  Node.js
+```bash
+npm install
+cp .env.example .env   # puis mettre le lien iCal Airbnb dans .env
+npm run dev            # http://localhost:3000
+npm run lint           # vérification TypeScript
+npm run build && npm start   # version de production
+```
 
+## Mise en ligne
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+Hébergement : Google Cloud Run, projet « La Falescale » (`gen-lang-client-0940394872`),
+service `la-falescale`, région `europe-west1` (Belgique), relié au domaine lafalescale.fr
+(DNS chez GoDaddy).
+
+- **Automatique** : chaque envoi sur la branche `main` déclenche Cloud Build
+  (`cloudbuild.yaml`), qui construit l'image (`Dockerfile`) et publie le site.
+  Si la nouvelle version ne démarre pas, l'ancienne reste en ligne.
+- **À la main** (secours), dans Cloud Shell : `git pull && bash scripts/publier.sh`
+- Le lien iCal Airbnb est enregistré dans le service Cloud Run (variable `AIRBNB_ICAL_URL`),
+  jamais dans le code.
+
+Le site a été créé avec Google AI Studio, puis repris ici en décembre 2026 :
+**ne plus le publier depuis AI Studio.**
