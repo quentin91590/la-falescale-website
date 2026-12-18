@@ -1,0 +1,70 @@
+{
+  "id": "2027-01-19-jardin-cinq-sens",
+  "date": "2027-01-19",
+  "heure": "18:00",
+  "statut": "planifie",
+  "pilier": "patrimoine",
+  "sujet": "Le Jardin des Cinq Sens",
+  "legende": "Un labyrinthe végétal au cœur d'Yvoire.\n\nLe Jardin des Cinq Sens s'inspire des labyrinthes médiévaux. Il a été créé en 1986 par les propriétaires du château et porte le label Jardin remarquable depuis 2004. Plus de 1 500 variétés de plantes y sont réparties selon les sens : odorat, goût, toucher, vue, ouïe.\n\nLe jardin est fermé l'hiver. Il rouvre d'habitude à la mi-avril : une belle idée pour un week-end de printemps.\n\nRéservation : lien en bio.\n\nEN: The Garden of Five Senses, a medieval-style maze garden in the heart of Yvoire, reopens each spring around mid-April.",
+  "hashtags": [
+    "yvoire",
+    "lacleman",
+    "hautesavoie",
+    "jardinremarquable",
+    "jardindescinqsens",
+    "jardin",
+    "villagemedieval",
+    "printemps",
+    "plusbeauxvillagesdefrance",
+    "lakegeneva"
+  ],
+  "slides": [
+    {
+      "modele": "texte-illustre",
+      "fond": "sapin",
+      "illustration": "labyrinthe",
+      "titre": "Le Jardin des Cinq Sens",
+      "texte": "Un labyrinthe végétal au cœur du village."
+    },
+    {
+      "modele": "liste",
+      "fond": "sapin",
+      "titre": "En bref",
+      "elements": [
+        {
+          "repere": "1986",
+          "texte": "Création par les propriétaires du château"
+        },
+        {
+          "repere": "2004",
+          "texte": "Label Jardin remarquable"
+        },
+        {
+          "repere": "1 500",
+          "texte": "Variétés de plantes, et même plus"
+        },
+        {
+          "repere": "5 sens",
+          "texte": "Odorat, goût, toucher, vue, ouïe"
+        }
+      ]
+    },
+    {
+      "modele": "texte-illustre",
+      "fond": "papier",
+      "illustration": "fleur",
+      "titre": "Bon à savoir",
+      "texte": "Le jardin ferme l'hiver et rouvre d'habitude à la mi-avril. Une belle idée pour un week-end de printemps."
+    },
+    {
+      "modele": "reserver",
+      "fond": "savoyard",
+      "titre": "Le printemps à Yvoire",
+      "texte": "Le gîte est à quelques minutes à pied du jardin."
+    }
+  ],
+  "canaux": [
+    "instagram",
+    "google"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "id": "2027-01-10-sans-voiture",
+  "date": "2027-01-10",
+  "heure": "18:00",
+  "statut": "planifie",
+  "pilier": "pratique",
+  "sujet": "Venir de Genève sans voiture",
+  "legende": "Venir de Genève sans voiture ? C'est possible, et c'est même une jolie traversée.\n\nPrenez le train de Genève-Cornavin jusqu'à Nyon, puis le bateau CGN de la ligne N3 : environ 20 minutes sur le lac jusqu'à Yvoire. Comptez environ 50 minutes depuis l'aéroport de Genève.\n\nLa ligne circule toute l'année, mais pas les week-ends hors saison : pensez à vérifier les horaires avant de partir.\n\nEn voiture, Genève centre est à 30-40 minutes, et le gîte a sa place de parking.\n\nRéservation : lien en bio.\n\nEN: No car needed: take the train from Geneva to Nyon, then a 20-minute CGN boat ride across the lake to Yvoire.",
+  "hashtags": [
+    "yvoire",
+    "lacleman",
+    "hautesavoie",
+    "geneve",
+    "nyon",
+    "cgn",
+    "lakegeneva",
+    "weekendgeneve",
+    "slowtravel",
+    "mobilitedouce"
+  ],
+  "slides": [
+    {
+      "modele": "texte-illustre",
+      "fond": "sable",
+      "illustration": "trajet",
+      "titre": "Genève, Yvoire, sans voiture",
+      "texte": "Le train, puis le bateau : environ 50 minutes depuis l'aéroport."
+    },
+    {
+      "modele": "liste",
+      "fond": "lac",
+      "titre": "Le trajet",
+      "elements": [
+        {
+          "repere": "Train",
+          "texte": "Genève-Cornavin vers Nyon<small>un train toutes les 10 à 15 minutes</small>"
+        },
+        {
+          "repere": "Bateau",
+          "texte": "Nyon vers Yvoire, ligne CGN N3<small>environ 20 minutes de traversée</small>"
+        },
+        {
+          "repere": "À pied",
+          "texte": "Du port d'Yvoire au gîte<small>une courte marche à travers le village</small>"
+        }
+      ]
+    },
+    {
+      "modele": "texte-illustre",
+      "fond": "sable",
+      "illustration": "bateau",
+      "titre": "Bon à savoir",
+      "texte": "La ligne N3 circule toute l'année, mais pas les week-ends hors saison. Pensez à vérifier les horaires CGN."
+    },
+    {
+      "modele": "reserver",
+      "fond": "savoyard"
+    }
+  ],
+  "canaux": [
+    "instagram",
+    "google"
+  ]
+}

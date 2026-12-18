@@ -4,3 +4,7 @@ dist/
 .env.*
 !.env.example
 .git/
+
+# Contenus marketing : pas utiles au site
+marketing/
+.github/

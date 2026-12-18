@@ -1,0 +1,53 @@
+{
+  "id": "2027-01-31-dunes-geoparc",
+  "date": "2027-01-31",
+  "heure": "18:00",
+  "statut": "planifie",
+  "pilier": "lac-nature",
+  "sujet": "Dunes d'Excenevex et Géoparc",
+  "legende": "Des dunes au bord d'un lac ? Oui, à Excenevex, à 4 km du gîte.\n\nCes dunes lacustres sont un phénomène rare. Elles font partie du Géoparc mondial UNESCO du Chablais, labellisé depuis 2012 pour ses paysages et sa géologie. Le Géoparc réunit 62 communes, dont Yvoire.\n\nL'été, des balades guidées gratuites racontent l'origine des dunes, avec un médiateur du Géoparc. Les dates sont publiées par l'office de tourisme.\n\nRéservation : lien en bio.\n\nEN: Lake dunes at Excenevex, part of the Chablais UNESCO Global Geopark, 4 km from our gîte.",
+  "hashtags": [
+    "yvoire",
+    "lacleman",
+    "hautesavoie",
+    "excenevex",
+    "geoparkchablais",
+    "unesco",
+    "chablais",
+    "nature",
+    "geologie",
+    "lakegeneva"
+  ],
+  "slides": [
+    {
+      "modele": "texte-illustre",
+      "fond": "sable",
+      "illustration": "dunes",
+      "titre": "Des dunes au bord d'un lac",
+      "texte": "À Excenevex, à 4 km du gîte, une curiosité rare."
+    },
+    {
+      "modele": "grand-chiffre",
+      "fond": "sapin",
+      "chiffre": "2012",
+      "titre": "Géoparc mondial UNESCO",
+      "texte": "Le Chablais est labellisé pour sa géologie et ses paysages. 62 communes, dont Yvoire.",
+      "illustration": "montagne"
+    },
+    {
+      "modele": "texte-illustre",
+      "fond": "sapin",
+      "illustration": "soleil",
+      "titre": "En été",
+      "texte": "Des balades guidées gratuites racontent l'origine des dunes."
+    },
+    {
+      "modele": "reserver",
+      "fond": "lac"
+    }
+  ],
+  "canaux": [
+    "instagram",
+    "google"
+  ]
+}

@@ -1,0 +1,43 @@
+# Publie chaque jour le post prévu (Instagram, et fiche Google si elle est branchée).
+# Lancement à la main : onglet Actions > Publication marketing > Run workflow.
+name: Publication marketing
+
+on:
+  schedule:
+    - cron: "5 17 * * *"   # 18 h 05 à Paris en hiver, 19 h 05 en été
+  workflow_dispatch:
+    inputs:
+      simulation:
+        description: "Simulation : afficher ce qui serait publié, sans rien publier"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publication-marketing
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Vérifier les posts
+        run: python marketing/outils/verifier.py
+      - name: Publier le post du jour
+        run: python marketing/outils/publier.py
+        env:
+          SIMULATION: ${{ (github.event_name == 'workflow_dispatch' && inputs.simulation) && '1' || '' }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          GBP_CLIENT_ID: ${{ secrets.GBP_CLIENT_ID }}
+          GBP_CLIENT_SECRET: ${{ secrets.GBP_CLIENT_SECRET }}
+          GBP_REFRESH_TOKEN: ${{ secrets.GBP_REFRESH_TOKEN }}
+          GBP_ACCOUNT_ID: ${{ secrets.GBP_ACCOUNT_ID }}
+          GBP_LOCATION_ID: ${{ secrets.GBP_LOCATION_ID }}
+          LIEN_RESERVATION: ${{ vars.LIEN_RESERVATION }}

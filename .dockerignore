@@ -5,3 +5,7 @@ dist
 !.env.example
 .git
 scripts
+
+# Contenus marketing : pas utiles au site
+marketing
+.github

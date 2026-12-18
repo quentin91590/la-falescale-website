@@ -1,0 +1,30 @@
+# Renouvelle chaque semaine le jeton Instagram (valable 60 jours) et l'enregistre
+# dans le secret IG_ACCESS_TOKEN. Demande le secret GH_SECRETS_TOKEN (voir marketing/README.md).
+name: Renouvellement du jeton Instagram
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"   # chaque lundi matin
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  renouveler:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Renouveler et enregistrer le jeton
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
+        run: |
+          if [ -z "$IG_ACCESS_TOKEN" ] || [ -z "$GH_TOKEN" ]; then
+            echo "Secrets IG_ACCESS_TOKEN ou GH_SECRETS_TOKEN absents : rien à renouveler."
+            exit 0
+          fi
+          NOUVEAU=$(curl -sf "https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${IG_ACCESS_TOKEN}" \
+            | python3 -c "import sys, json; print(json.load(sys.stdin)['access_token'])")
+          echo "::add-mask::${NOUVEAU}"
+          gh secret set IG_ACCESS_TOKEN --repo "$GITHUB_REPOSITORY" --body "$NOUVEAU"
+          echo "Jeton Instagram renouvelé pour 60 jours."

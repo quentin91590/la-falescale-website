@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M100 28 H172 V172 H28 V28 H84"/>
+<path d="M116 48 H152 V152 H48 V48 H100"/>
+<path d="M100 68 H132 V132 H68 V68 H84"/>
+<path d="M88 88 H112 V112 H88 Z" />
+<path d="M84 28 V48 M116 48 V68 M68 100 H48 M152 100 H132 M100 132 V152"/>
+<circle class="accent" cx="100" cy="100" r="5" fill="currentColor"/>
+</svg>
